@@ -1,0 +1,615 @@
+{
+  "language": "pt",
+  "duration": 729.0,
+  "segments": [
+    {
+      "start": 3339.49,
+      "end": 3354.64,
+      "start_fmt": "55:39",
+      "end_fmt": "55:55",
+      "text": "O próximo é do Gabriel e do Gianlucca, do Adaptive DTV Plus AI, a ideia de,"
+    },
+    {
+      "start": 3355.84,
+      "end": 3362.16,
+      "start_fmt": "55:56",
+      "end_fmt": "56:02",
+      "text": "também achei bem interessante, traz uma perspectiva que é uma preocupação grande, né, tem uma"
+    },
+    {
+      "start": 3362.16,
+      "end": 3369.84,
+      "start_fmt": "56:02",
+      "end_fmt": "56:10",
+      "text": "conjunto de receptores super heterogélicos, né, algum de, um compara a capacidade de"
+    },
+    {
+      "start": 3369.92,
+      "end": 3376.24,
+      "start_fmt": "56:10",
+      "end_fmt": "56:16",
+      "text": "dentro, outros com alta capacidade, alguns sem certos recursos avançados, outros com mais"
+    },
+    {
+      "start": 3376.24,
+      "end": 3383.48,
+      "start_fmt": "56:16",
+      "end_fmt": "56:23",
+      "text": "recursos avançados e gerar uma aplicação e considere tudo isso, já não conjunte"
+    },
+    {
+      "start": 3383.48,
+      "end": 3387.88,
+      "start_fmt": "56:23",
+      "end_fmt": "56:28",
+      "text": "regras muito grandes e que, na verdade, adiciona mais complexidade a aplicação e"
+    },
+    {
+      "start": 3387.88,
+      "end": 3394.52,
+      "start_fmt": "56:28",
+      "end_fmt": "56:35",
+      "text": "faz ela rodar pior nos dispositivos que são mais limitados, né. Então a ideia é de"
+    },
+    {
+      "start": 3394.52,
+      "end": 3407.04,
+      "start_fmt": "56:35",
+      "end_fmt": "56:47",
+      "text": "aí ajudar em entregar os recursos de acordo com as capacidades dos receptores."
+    },
+    {
+      "start": 3407.04,
+      "end": 3414.56,
+      "start_fmt": "56:47",
+      "end_fmt": "56:55",
+      "text": "Então, conhecendo as características daquele receptor e também o conteúdo, você"
+    },
+    {
+      "start": 3415.36,
+      "end": 3422.08,
+      "start_fmt": "56:55",
+      "end_fmt": "57:02",
+      "text": "pode lá a gente ir para aqui, seja montar um layout com recursos dinamicamente,"
+    },
+    {
+      "start": 3422.08,
+      "end": 3430.99,
+      "start_fmt": "57:02",
+      "end_fmt": "57:11",
+      "text": "então, para aquele receptor específico. Então, o que ele está chamando de"
+    },
+    {
+      "start": 3430.99,
+      "end": 3439.55,
+      "start_fmt": "57:11",
+      "end_fmt": "57:20",
+      "text": "orquestração das aplicações por meio de IA. São três frentes diferentes em termos de"
+    },
+    {
+      "start": 3439.55,
+      "end": 3445.47,
+      "start_fmt": "57:20",
+      "end_fmt": "57:25",
+      "text": "recursos que vão ser considerados, recursos de vídeo, de interação multimodal e"
+    },
+    {
+      "start": 3446.47,
+      "end": 3453.19,
+      "start_fmt": "57:26",
+      "end_fmt": "57:33",
+      "text": "efeitos sensoriais, que são sintéticos, não precisa a emissora de programado isso antes."
+    },
+    {
+      "start": 3453.19,
+      "end": 3459.59,
+      "start_fmt": "57:33",
+      "end_fmt": "57:40",
+      "text": "A interação multimodal vai para saber se vai ter que interagir com contor remoto, vai poder"
+    },
+    {
+      "start": 3459.59,
+      "end": 3467.47,
+      "start_fmt": "57:40",
+      "end_fmt": "57:47",
+      "text": "interagir com voz, com gesso, a aplicação gerada dinamicamente é que vai já estar"
+    },
+    {
+      "start": 3467.47,
+      "end": 3472.99,
+      "start_fmt": "57:47",
+      "end_fmt": "57:53",
+      "text": "preparada para aquele recurso multimodal que está disponível. Da mesma forma, se"
+    },
+    {
+      "start": 3472.99,
+      "end": 3480.79,
+      "start_fmt": "57:53",
+      "end_fmt": "58:01",
+      "text": "você tem uma conexão com atuadores aí de efeitos sensoriais, os efeitos não"
+    },
+    {
+      "start": 3480.79,
+      "end": 3489.11,
+      "start_fmt": "58:01",
+      "end_fmt": "58:09",
+      "text": "precisam ter sido feitos pela emissora, são feitos também com análise então do conteúdo, não é?"
+    },
+    {
+      "start": 3490.15,
+      "end": 3498.51,
+      "start_fmt": "58:10",
+      "end_fmt": "58:19",
+      "text": "Beleza. E melhor resolução possível, adaptação então do vídeo de acordo com a"
+    },
+    {
+      "start": 3498.51,
+      "end": 3505.55,
+      "start_fmt": "58:19",
+      "end_fmt": "58:26",
+      "text": "facilidade do receptor para ter da resolução do vídeo até para múltiplos vídeos, falou do"
+    },
+    {
+      "start": 3505.55,
+      "end": 3514.7,
+      "start_fmt": "58:26",
+      "end_fmt": "58:35",
+      "text": "multivil também. Beleza. Então é também bastante interessante porque facilita agora não"
+    },
+    {
+      "start": 3514.7,
+      "end": 3521.14,
+      "start_fmt": "58:35",
+      "end_fmt": "58:41",
+      "text": "só ter uma experiência melhor para o usuário porque ele tem a aplicação mais adequada para o"
+    },
+    {
+      "start": 3521.14,
+      "end": 3530.62,
+      "start_fmt": "58:41",
+      "end_fmt": "58:51",
+      "text": "receptor, como facilita para a emissora, como na hora de desenvolver os aplicativos não ter que"
+    },
+    {
+      "start": 3530.62,
+      "end": 3545.86,
+      "start_fmt": "58:51",
+      "end_fmt": "59:06",
+      "text": "fazer esse novo vídeo. Aí eu fico com uma dúvida, Jandoka e Gabriel, sobre como é que é gerado"
+    },
+    {
+      "start": 3545.86,
+      "end": 3552.34,
+      "start_fmt": "59:06",
+      "end_fmt": "59:12",
+      "text": "então a aplicação, quer dizer, se tem uma aplicação base e você monta como se fosse um"
+    },
+    {
+      "start": 3552.34,
+      "end": 3561.98,
+      "start_fmt": "59:12",
+      "end_fmt": "59:22",
+      "text": "quebra-cabeça, do tipo, como se tivesse o template, de qual é aquele caso de uso específico, só que ele"
+    },
+    {
+      "start": 3561.98,
+      "end": 3569.46,
+      "start_fmt": "59:22",
+      "end_fmt": "59:29",
+      "text": "tem opções diferentes de implementação e eu monto isso a partir desses templates ou tudo é"
+    },
+    {
+      "start": 3569.46,
+      "end": 3575.1,
+      "start_fmt": "59:29",
+      "end_fmt": "59:35",
+      "text": "gerado por i.e.final do tipo, deixa ela gerar, eu passo o próprio de completo para ela. Como é que"
+    },
+    {
+      "start": 3575.1,
+      "end": 3582.94,
+      "start_fmt": "59:35",
+      "end_fmt": "59:43",
+      "text": "você está pensando nisso? Não para o próprio de conceito, é mais para a proposição de uma forma"
+    },
+    {
+      "start": 3582.94,
+      "end": 3590.66,
+      "start_fmt": "59:43",
+      "end_fmt": "59:51",
+      "text": "completa. Você está pensando, é a gera a criativa inteira ou ela parte de uma base para colocar os"
+    },
+    {
+      "start": 3590.66,
+      "end": 3601.71,
+      "start_fmt": "59:51",
+      "end_fmt": "01:00:02",
+      "text": "recursos de acordo com o receptor? Então, professor, é cega lógica de quebra-cabeça, mas a ideia"
+    },
+    {
+      "start": 3601.83,
+      "end": 3610.71,
+      "start_fmt": "01:00:02",
+      "end_fmt": "01:00:11",
+      "text": "que, por exemplo, a emissora, ela enviaria um banco de metadados e esse metadado seria interpretado pela"
+    },
+    {
+      "start": 3610.71,
+      "end": 3619.91,
+      "start_fmt": "01:00:11",
+      "end_fmt": "01:00:20",
+      "text": "EA e ela veria como base na capacidade do hardware, da televisão em si, do aparelho receptor, se é"
+    },
+    {
+      "start": 3619.91,
+      "end": 3626.79,
+      "start_fmt": "01:00:20",
+      "end_fmt": "01:00:27",
+      "text": "disponível um lealt mais avançado ou se é um lealt mais modo econômico. Então, a gente talvez"
+    },
+    {
+      "start": 3626.79,
+      "end": 3635.87,
+      "start_fmt": "01:00:27",
+      "end_fmt": "01:00:36",
+      "text": "até pegaria bases para montar, basado no lealt mais potente, um lealt mais fraco e adecuando com uma"
+    },
+    {
+      "start": 3635.87,
+      "end": 3641.87,
+      "start_fmt": "01:00:36",
+      "end_fmt": "01:00:42",
+      "text": "base, mas depois poderia evoluir com a própria auxílio da EA nesse quesito para definir uma configuração"
+    },
+    {
+      "start": 3641.87,
+      "end": 3650.0,
+      "start_fmt": "01:00:42",
+      "end_fmt": "01:00:50",
+      "text": "mais personalizada. Legal, eu estava realmente preocupado de ser considerado do zero, sempre"
+    },
+    {
+      "start": 3650.0,
+      "end": 3656.92,
+      "start_fmt": "01:00:50",
+      "end_fmt": "01:00:57",
+      "text": "quanto a coisa ia divergir da intenção que a emissora tem com aquela aplicação. Tem que"
+    },
+    {
+      "start": 3656.92,
+      "end": 3666.32,
+      "start_fmt": "01:00:57",
+      "end_fmt": "01:01:06",
+      "text": "ter uma intenção do que ela quer entregar, só que para as alternativas a ser entregues ela"
+    },
+    {
+      "start": 3666.32,
+      "end": 3672.68,
+      "start_fmt": "01:01:06",
+      "end_fmt": "01:01:13",
+      "text": "contar com o apoio da EA para montar aquilo que é melhor para aquele facado receptor. Não, perfeito,"
+    },
+    {
+      "start": 3672.68,
+      "end": 3685.28,
+      "start_fmt": "01:01:13",
+      "end_fmt": "01:01:25",
+      "text": "ainda ficou bem interessante, então é uma proposta. É, rapaz, ela me preocupou. Vamos fazer"
+    },
+    {
+      "start": 3685.96,
+      "end": 3698.05,
+      "start_fmt": "01:01:26",
+      "end_fmt": "01:01:38",
+      "text": "isso, porque assim, essas três frentes juntas são complicadas porque você vai ter que ir para cada"
+    },
+    {
+      "start": 3698.05,
+      "end": 3705.53,
+      "start_fmt": "01:01:38",
+      "end_fmt": "01:01:46",
+      "text": "conteúdo gravado ao vivo, está gerando as alternativas, dependendo da interação que você quer dar,"
+    },
+    {
+      "start": 3705.53,
+      "end": 3714.17,
+      "start_fmt": "01:01:46",
+      "end_fmt": "01:01:54",
+      "text": "são na verdade tomadas de câmeras diferentes para fazer aquele multivio. Então, tem bocadas de"
+    },
+    {
+      "start": 3714.17,
+      "end": 3724.71,
+      "start_fmt": "01:01:54",
+      "end_fmt": "01:02:05",
+      "text": "coisa para desenvolver aqui. Na interação multimodal fazê-la funcionar, de fato, também"
+    },
+    {
+      "start": 3724.71,
+      "end": 3753.32,
+      "start_fmt": "01:02:05",
+      "end_fmt": "01:02:33",
+      "text": "pode ser uma barreira. E efeitos sensoriais também se pôs para demonstrar com o que ela está fazendo,"
+    },
+    {
+      "start": 3753.32,
+      "end": 3761.04,
+      "start_fmt": "01:02:33",
+      "end_fmt": "01:02:41",
+      "text": "ao invés de fazer. Ela escreva, estou fazendo isso, tipo, estou mandando uma mensagem de setar a"
+    },
+    {
+      "start": 3761.04,
+      "end": 3771.92,
+      "start_fmt": "01:02:41",
+      "end_fmt": "01:02:52",
+      "text": "estrutura para 15 graus, né? Estou aceitando um comando de voz. Como você talvez dê para fazer,"
+    },
+    {
+      "start": 3771.92,
+      "end": 3777.8,
+      "start_fmt": "01:02:52",
+      "end_fmt": "01:02:58",
+      "text": "mas acho que é complicado você setar um ambiente, porque tem muita pecinha para juntar. Entendeu? É"
+    },
+    {
+      "start": 3777.8,
+      "end": 3784.72,
+      "start_fmt": "01:02:58",
+      "end_fmt": "01:03:05",
+      "text": "que a prova de conceito, escolha uma das frentes para implementar direitinho assim para mostrar,"
+    },
+    {
+      "start": 3784.72,
+      "end": 3796.56,
+      "start_fmt": "01:03:05",
+      "end_fmt": "01:03:17",
+      "text": "a coisa do vídeo seja mais fácil, tá? Implementar. As outras, coloca como um módulo que a IA encaixou e,"
+    },
+    {
+      "start": 3796.56,
+      "end": 3803.16,
+      "start_fmt": "01:03:17",
+      "end_fmt": "01:03:23",
+      "text": "na verdade, só sinaliza e mandei comando tal para para para a iluminação inteligente, né?"
+    },
+    {
+      "start": 3803.16,
+      "end": 3812.32,
+      "start_fmt": "01:03:23",
+      "end_fmt": "01:03:32",
+      "text": "Recebi um comando de voz tal, né? Isso só vai acontecer para que ele só pode acontecer se"
+    },
+    {
+      "start": 3812.32,
+      "end": 3823.04,
+      "start_fmt": "01:03:32",
+      "end_fmt": "01:03:43",
+      "text": "eu tiver esse recurso de interação por voz e de conexão com a IOTI com efeitos sensoriais,"
+    },
+    {
+      "start": 3823.04,
+      "end": 3829.72,
+      "start_fmt": "01:03:43",
+      "end_fmt": "01:03:50",
+      "text": "né? Entende que aí na própria conceito você fica no nível de, olha, como é que eu consegui com"
+    },
+    {
+      "start": 3829.72,
+      "end": 3836.6,
+      "start_fmt": "01:03:50",
+      "end_fmt": "01:03:57",
+      "text": "que a IA colocar esse módulo de comunicação efeitos sensoriais nesse receptor e nesse outro"
+    },
+    {
+      "start": 3837.6,
+      "end": 3844.8,
+      "start_fmt": "01:03:58",
+      "end_fmt": "01:04:05",
+      "text": "tá sem para tentar de faque, né? O que vocês acham? Então, você simulou uma lampadinha como"
+    },
+    {
+      "start": 3844.8,
+      "end": 3851.84,
+      "start_fmt": "01:04:05",
+      "end_fmt": "01:04:12",
+      "text": "programinha à parte ali no computador, sabe? Uma janelinha à parte ali, a lâmpada inteligente"
+    },
+    {
+      "start": 3851.84,
+      "end": 3858.12,
+      "start_fmt": "01:04:12",
+      "end_fmt": "01:04:18",
+      "text": "que aciona, né? Porque está nesse receptor que tem a lâmpada inteligente conectada, também"
+    },
+    {
+      "start": 3858.12,
+      "end": 3869.68,
+      "start_fmt": "01:04:18",
+      "end_fmt": "01:04:30",
+      "text": "uma opção legal, a vete só lançar a mensagem, recebe uma mensagem do esse receptor para um"
+    },
+    {
+      "start": 3869.68,
+      "end": 3877.63,
+      "start_fmt": "01:04:30",
+      "end_fmt": "01:04:38",
+      "text": "outro aplicativo rodando aí na tua máquina e acende a luz em uma certa cor. Entendeu?"
+    },
+    {
+      "start": 3877.63,
+      "end": 3884.75,
+      "start_fmt": "01:04:38",
+      "end_fmt": "01:04:45",
+      "text": "Espetar se ficar para hora, a gente não pode implementar esse fim a fim todo aqui também"
+    },
+    {
+      "start": 3884.75,
+      "end": 3895.15,
+      "start_fmt": "01:04:45",
+      "end_fmt": "01:04:55",
+      "text": "né? Mas que já mostra bem a essa potencialidade aqui da proposta, eu acho que seria bem legal."
+    },
+    {
+      "start": 3895.15,
+      "end": 3902.55,
+      "start_fmt": "01:04:55",
+      "end_fmt": "01:05:03",
+      "text": "Vocês já tinham pensado alguma outra circunsticação? Então, a gente até pensou nessa questão,"
+    },
+    {
+      "start": 3902.55,
+      "end": 3907.47,
+      "start_fmt": "01:05:03",
+      "end_fmt": "01:05:07",
+      "text": "por exemplo, de simular essa lâmpada inteligente com tipo, como a gente provavelmente a gente vai"
+    },
+    {
+      "start": 3907.47,
+      "end": 3913.11,
+      "start_fmt": "01:05:07",
+      "end_fmt": "01:05:13",
+      "text": "fazer o utilizando no TypeScript, como o React, né, para gerar o protótipo, a gente pensou"
+    },
+    {
+      "start": 3913.11,
+      "end": 3918.63,
+      "start_fmt": "01:05:13",
+      "end_fmt": "01:05:19",
+      "text": "simplesmente ou fazer tipo uma animação de cor mesmo, assim, numa trilha, assim,"
+    },
+    {
+      "start": 3918.63,
+      "end": 3923.99,
+      "start_fmt": "01:05:19",
+      "end_fmt": "01:05:24",
+      "text": "React que dá para montar com um colo assim e aí mudar ali simultaneamente, dependendo do"
+    },
+    {
+      "start": 3923.99,
+      "end": 3931.39,
+      "start_fmt": "01:05:24",
+      "end_fmt": "01:05:31",
+      "text": "conteúdo ou mesmo até botar tipo um toggle ali de lâmpada que é ativado, por exemplo,"
+    },
+    {
+      "start": 3931.39,
+      "end": 3938.43,
+      "start_fmt": "01:05:31",
+      "end_fmt": "01:05:38",
+      "text": "com essa questão do momento ali, por exemplo, de um vídeo ali que teria e aí a gente até"
+    },
+    {
+      "start": 3938.43,
+      "end": 3943.07,
+      "start_fmt": "01:05:38",
+      "end_fmt": "01:05:43",
+      "text": "pensou nisso, a ideia é fazer mais simples mesmo, é porque a ideia em si ficou complexa,"
+    },
+    {
+      "start": 3943.11,
+      "end": 3949.83,
+      "start_fmt": "01:05:43",
+      "end_fmt": "01:05:50",
+      "text": "a gente já tinha planejado a fazer cortes já depois, até mesmo, da sua revisão."
+    },
+    {
+      "start": 3949.83,
+      "end": 3960.39,
+      "start_fmt": "01:05:50",
+      "end_fmt": "01:06:00",
+      "text": "Beleza, então. O interessante é se essa representação do dispositivo inteligente,"
+    },
+    {
+      "start": 3960.39,
+      "end": 3967.63,
+      "start_fmt": "01:06:00",
+      "end_fmt": "01:06:08",
+      "text": "da lâmpada, da temperatura do ar-condicionado e tal, do ar-condicionado ser separado do que é"
+    },
+    {
+      "start": 3967.63,
+      "end": 3974.11,
+      "start_fmt": "01:06:08",
+      "end_fmt": "01:06:14",
+      "text": "o serviço do receptor, tal que a aplicação realmente manda essa mensagem separada, não"
+    },
+    {
+      "start": 3974.11,
+      "end": 3980.11,
+      "start_fmt": "01:06:14",
+      "end_fmt": "01:06:20",
+      "text": "está integrada para mostrar essa ideia de um receptor que realmente tem presentes"
+    },
+    {
+      "start": 3980.11,
+      "end": 3992.19,
+      "start_fmt": "01:06:20",
+      "end_fmt": "01:06:32",
+      "text": "aqueles recursos, né, mas estão realmente foda do ambiente desse receptor. E claramente"
+    },
+    {
+      "start": 3992.19,
+      "end": 3997.99,
+      "start_fmt": "01:06:32",
+      "end_fmt": "01:06:38",
+      "text": "já que a carga de aplicação que foi feita num receptor de um perfil específico"
+    },
+    {
+      "start": 3997.99,
+      "end": 4005.51,
+      "start_fmt": "01:06:38",
+      "end_fmt": "01:06:46",
+      "text": "avançado, mediano, faz dois perfis, eu acho que o limitado médio e o avançado já"
+    },
+    {
+      "start": 4005.51,
+      "end": 4014.15,
+      "start_fmt": "01:06:46",
+      "end_fmt": "01:06:54",
+      "text": "seria suficiente para mostrar como é que a mesma aplicação ia ter uma configuração"
+    },
+    {
+      "start": 4014.15,
+      "end": 4021.59,
+      "start_fmt": "01:06:54",
+      "end_fmt": "01:07:02",
+      "text": "adaptada a todo o conjunto de módulos adaptado a cada um desses três perfis,"
+    },
+    {
+      "start": 4021.59,
+      "end": 4026.71,
+      "start_fmt": "01:07:02",
+      "end_fmt": "01:07:07",
+      "text": "você já consegue demonstrar tudo, sempre ficando nessa parte de como é que,"
+    },
+    {
+      "start": 4026.71,
+      "end": 4031.31,
+      "start_fmt": "01:07:07",
+      "end_fmt": "01:07:11",
+      "text": "como é o efeito de fato, o efeito a gente não está interessado no efeito de sensor,"
+    },
+    {
+      "start": 4031.31,
+      "end": 4046.23,
+      "start_fmt": "01:07:11",
+      "end_fmt": "01:07:26",
+      "text": "a gente está interessado em ver a aplicação se adaptando pela IA, não é isso? Beleza."
+    },
+    {
+      "start": 4046.23,
+      "end": 4056.95,
+      "start_fmt": "01:07:26",
+      "end_fmt": "01:07:37",
+      "text": "Então pessoal, não fica esperando que Gabriel e Jean Lucas vão começar a fazer a casa deles"
+    },
+    {
+      "start": 4056.95,
+      "end": 4066.95,
+      "start_fmt": "01:07:37",
+      "end_fmt": "01:07:47",
+      "text": "piscar, começar a mudar a temperatura, isso dá uma ideia aqui, é fazer a demonstração das funcionalidades."
+    }
+  ]
+}

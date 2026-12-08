@@ -1,0 +1,87 @@
+[55:39 - 55:55] O próximo é do Gabriel e do Gianlucca, do Adaptive DTV Plus AI, a ideia de,
+[55:56 - 56:02] também achei bem interessante, traz uma perspectiva que é uma preocupação grande, né, tem uma
+[56:02 - 56:10] conjunto de receptores super heterogélicos, né, algum de, um compara a capacidade de
+[56:10 - 56:16] dentro, outros com alta capacidade, alguns sem certos recursos avançados, outros com mais
+[56:16 - 56:23] recursos avançados e gerar uma aplicação e considere tudo isso, já não conjunte
+[56:23 - 56:28] regras muito grandes e que, na verdade, adiciona mais complexidade a aplicação e
+[56:28 - 56:35] faz ela rodar pior nos dispositivos que são mais limitados, né. Então a ideia é de
+[56:35 - 56:47] aí ajudar em entregar os recursos de acordo com as capacidades dos receptores.
+[56:47 - 56:55] Então, conhecendo as características daquele receptor e também o conteúdo, você
+[56:55 - 57:02] pode lá a gente ir para aqui, seja montar um layout com recursos dinamicamente,
+[57:02 - 57:11] então, para aquele receptor específico. Então, o que ele está chamando de
+[57:11 - 57:20] orquestração das aplicações por meio de IA. São três frentes diferentes em termos de
+[57:20 - 57:25] recursos que vão ser considerados, recursos de vídeo, de interação multimodal e
+[57:26 - 57:33] efeitos sensoriais, que são sintéticos, não precisa a emissora de programado isso antes.
+[57:33 - 57:40] A interação multimodal vai para saber se vai ter que interagir com contor remoto, vai poder
+[57:40 - 57:47] interagir com voz, com gesso, a aplicação gerada dinamicamente é que vai já estar
+[57:47 - 57:53] preparada para aquele recurso multimodal que está disponível. Da mesma forma, se
+[57:53 - 58:01] você tem uma conexão com atuadores aí de efeitos sensoriais, os efeitos não
+[58:01 - 58:09] precisam ter sido feitos pela emissora, são feitos também com análise então do conteúdo, não é?
+[58:10 - 58:19] Beleza. E melhor resolução possível, adaptação então do vídeo de acordo com a
+[58:19 - 58:26] facilidade do receptor para ter da resolução do vídeo até para múltiplos vídeos, falou do
+[58:26 - 58:35] multivil também. Beleza. Então é também bastante interessante porque facilita agora não
+[58:35 - 58:41] só ter uma experiência melhor para o usuário porque ele tem a aplicação mais adequada para o
+[58:41 - 58:51] receptor, como facilita para a emissora, como na hora de desenvolver os aplicativos não ter que
+[58:51 - 59:06] fazer esse novo vídeo. Aí eu fico com uma dúvida, Jandoka e Gabriel, sobre como é que é gerado
+[59:06 - 59:12] então a aplicação, quer dizer, se tem uma aplicação base e você monta como se fosse um
+[59:12 - 59:22] quebra-cabeça, do tipo, como se tivesse o template, de qual é aquele caso de uso específico, só que ele
+[59:22 - 59:29] tem opções diferentes de implementação e eu monto isso a partir desses templates ou tudo é
+[59:29 - 59:35] gerado por i.e.final do tipo, deixa ela gerar, eu passo o próprio de completo para ela. Como é que
+[59:35 - 59:43] você está pensando nisso? Não para o próprio de conceito, é mais para a proposição de uma forma
+[59:43 - 59:51] completa. Você está pensando, é a gera a criativa inteira ou ela parte de uma base para colocar os
+[59:51 - 01:00:02] recursos de acordo com o receptor? Então, professor, é cega lógica de quebra-cabeça, mas a ideia
+[01:00:02 - 01:00:11] que, por exemplo, a emissora, ela enviaria um banco de metadados e esse metadado seria interpretado pela
+[01:00:11 - 01:00:20] EA e ela veria como base na capacidade do hardware, da televisão em si, do aparelho receptor, se é
+[01:00:20 - 01:00:27] disponível um lealt mais avançado ou se é um lealt mais modo econômico. Então, a gente talvez
+[01:00:27 - 01:00:36] até pegaria bases para montar, basado no lealt mais potente, um lealt mais fraco e adecuando com uma
+[01:00:36 - 01:00:42] base, mas depois poderia evoluir com a própria auxílio da EA nesse quesito para definir uma configuração
+[01:00:42 - 01:00:50] mais personalizada. Legal, eu estava realmente preocupado de ser considerado do zero, sempre
+[01:00:50 - 01:00:57] quanto a coisa ia divergir da intenção que a emissora tem com aquela aplicação. Tem que
+[01:00:57 - 01:01:06] ter uma intenção do que ela quer entregar, só que para as alternativas a ser entregues ela
+[01:01:06 - 01:01:13] contar com o apoio da EA para montar aquilo que é melhor para aquele facado receptor. Não, perfeito,
+[01:01:13 - 01:01:25] ainda ficou bem interessante, então é uma proposta. É, rapaz, ela me preocupou. Vamos fazer
+[01:01:26 - 01:01:38] isso, porque assim, essas três frentes juntas são complicadas porque você vai ter que ir para cada
+[01:01:38 - 01:01:46] conteúdo gravado ao vivo, está gerando as alternativas, dependendo da interação que você quer dar,
+[01:01:46 - 01:01:54] são na verdade tomadas de câmeras diferentes para fazer aquele multivio. Então, tem bocadas de
+[01:01:54 - 01:02:05] coisa para desenvolver aqui. Na interação multimodal fazê-la funcionar, de fato, também
+[01:02:05 - 01:02:33] pode ser uma barreira. E efeitos sensoriais também se pôs para demonstrar com o que ela está fazendo,
+[01:02:33 - 01:02:41] ao invés de fazer. Ela escreva, estou fazendo isso, tipo, estou mandando uma mensagem de setar a
+[01:02:41 - 01:02:52] estrutura para 15 graus, né? Estou aceitando um comando de voz. Como você talvez dê para fazer,
+[01:02:52 - 01:02:58] mas acho que é complicado você setar um ambiente, porque tem muita pecinha para juntar. Entendeu? É
+[01:02:58 - 01:03:05] que a prova de conceito, escolha uma das frentes para implementar direitinho assim para mostrar,
+[01:03:05 - 01:03:17] a coisa do vídeo seja mais fácil, tá? Implementar. As outras, coloca como um módulo que a IA encaixou e,
+[01:03:17 - 01:03:23] na verdade, só sinaliza e mandei comando tal para para para a iluminação inteligente, né?
+[01:03:23 - 01:03:32] Recebi um comando de voz tal, né? Isso só vai acontecer para que ele só pode acontecer se
+[01:03:32 - 01:03:43] eu tiver esse recurso de interação por voz e de conexão com a IOTI com efeitos sensoriais,
+[01:03:43 - 01:03:50] né? Entende que aí na própria conceito você fica no nível de, olha, como é que eu consegui com
+[01:03:50 - 01:03:57] que a IA colocar esse módulo de comunicação efeitos sensoriais nesse receptor e nesse outro
+[01:03:58 - 01:04:05] tá sem para tentar de faque, né? O que vocês acham? Então, você simulou uma lampadinha como
+[01:04:05 - 01:04:12] programinha à parte ali no computador, sabe? Uma janelinha à parte ali, a lâmpada inteligente
+[01:04:12 - 01:04:18] que aciona, né? Porque está nesse receptor que tem a lâmpada inteligente conectada, também
+[01:04:18 - 01:04:30] uma opção legal, a vete só lançar a mensagem, recebe uma mensagem do esse receptor para um
+[01:04:30 - 01:04:38] outro aplicativo rodando aí na tua máquina e acende a luz em uma certa cor. Entendeu?
+[01:04:38 - 01:04:45] Espetar se ficar para hora, a gente não pode implementar esse fim a fim todo aqui também
+[01:04:45 - 01:04:55] né? Mas que já mostra bem a essa potencialidade aqui da proposta, eu acho que seria bem legal.
+[01:04:55 - 01:05:03] Vocês já tinham pensado alguma outra circunsticação? Então, a gente até pensou nessa questão,
+[01:05:03 - 01:05:07] por exemplo, de simular essa lâmpada inteligente com tipo, como a gente provavelmente a gente vai
+[01:05:07 - 01:05:13] fazer o utilizando no TypeScript, como o React, né, para gerar o protótipo, a gente pensou
+[01:05:13 - 01:05:19] simplesmente ou fazer tipo uma animação de cor mesmo, assim, numa trilha, assim,
+[01:05:19 - 01:05:24] React que dá para montar com um colo assim e aí mudar ali simultaneamente, dependendo do
+[01:05:24 - 01:05:31] conteúdo ou mesmo até botar tipo um toggle ali de lâmpada que é ativado, por exemplo,
+[01:05:31 - 01:05:38] com essa questão do momento ali, por exemplo, de um vídeo ali que teria e aí a gente até
+[01:05:38 - 01:05:43] pensou nisso, a ideia é fazer mais simples mesmo, é porque a ideia em si ficou complexa,
+[01:05:43 - 01:05:50] a gente já tinha planejado a fazer cortes já depois, até mesmo, da sua revisão.
+[01:05:50 - 01:06:00] Beleza, então. O interessante é se essa representação do dispositivo inteligente,
+[01:06:00 - 01:06:08] da lâmpada, da temperatura do ar-condicionado e tal, do ar-condicionado ser separado do que é
+[01:06:08 - 01:06:14] o serviço do receptor, tal que a aplicação realmente manda essa mensagem separada, não
+[01:06:14 - 01:06:20] está integrada para mostrar essa ideia de um receptor que realmente tem presentes
+[01:06:20 - 01:06:32] aqueles recursos, né, mas estão realmente foda do ambiente desse receptor. E claramente
+[01:06:32 - 01:06:38] já que a carga de aplicação que foi feita num receptor de um perfil específico
+[01:06:38 - 01:06:46] avançado, mediano, faz dois perfis, eu acho que o limitado médio e o avançado já
+[01:06:46 - 01:06:54] seria suficiente para mostrar como é que a mesma aplicação ia ter uma configuração
+[01:06:54 - 01:07:02] adaptada a todo o conjunto de módulos adaptado a cada um desses três perfis,
+[01:07:02 - 01:07:07] você já consegue demonstrar tudo, sempre ficando nessa parte de como é que,
+[01:07:07 - 01:07:11] como é o efeito de fato, o efeito a gente não está interessado no efeito de sensor,
+[01:07:11 - 01:07:26] a gente está interessado em ver a aplicação se adaptando pela IA, não é isso? Beleza.
+[01:07:26 - 01:07:37] Então pessoal, não fica esperando que Gabriel e Jean Lucas vão começar a fazer a casa deles
+[01:07:37 - 01:07:47] piscar, começar a mudar a temperatura, isso dá uma ideia aqui, é fazer a demonstração das funcionalidades.

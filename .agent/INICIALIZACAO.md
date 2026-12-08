@@ -1,7 +1,7 @@
 # 🚀 Inicialização e Índice Mestre (`.agent/INICIALIZACAO.md`)
 
 - **Projeto:** `Projeto-seminario` (`projeto-seminario`)
-- **Stack Detectada:** React `19.3.1` + React DOM `19.3.1` + TypeScript `~7.0.2` + Vite `8.4.0` + Oxlint `1.94.0`
+- **Stack Detectada:** React `19.3.1` + React DOM `19.3.1` + TypeScript `~7.0.2` + Vite `8.4.0` + Tailwind CSS `^4.3.5` (`@tailwindcss/vite`) + shadcn/ui `^4.24.1` (`base-nova`, `@base-ui/react`, `lucide-react`) + Oxlint `1.94.0`
 - **Modo Operacional:** Greenfield (template inicial Vite + React + TypeScript)
 - **Branch Ativa:** `main`
 - **Plataforma Alvo:** Web (DOM / Browser)
@@ -26,6 +26,7 @@
 | `troubleshooting/` | Registro de erros operacionais, build e causas raiz | [`.agent/troubleshooting/`](troubleshooting/) |
 | `subagents/` | Definição do auditor `verificador-documentacao` | [`.agent/subagents/verificador-documentacao.md`](subagents/verificador-documentacao.md) |
 | `skills/` | Skills locais do workspace | [`.agent/skills/verificador-documentacao/SKILL.md`](skills/verificador-documentacao/SKILL.md) |
+| `condicoes-trab-estabelecidas/` | Condições estabelecidas do trabalho (enunciado, ideia, resumos) | [`.agent/condicoes-trab-estabelecidas/`](condicoes-trab-estabelecidas/) |
 
 ---
 
@@ -33,6 +34,7 @@
 | Feature | Status | Risco (RBT) | Especificação |
 |:---|:---|:---|:---|
 | Inicialização do Projeto (Template React + Vite + TS) | Concluído | Nível 1 | `src/App.tsx`, `src/main.tsx` |
+| Setup Tailwind CSS v4 + shadcn/ui + Governança `.agent/` | Concluído | Nível 1 | [`.agent/features/setup-tailwind-shadcn.md`](features/setup-tailwind-shadcn.md) |
 
 ---
 

@@ -4,7 +4,7 @@
 
 ## Stack & Ambiente
 - **Projeto:** `Projeto-seminario`
-- **Stack:** React `19.3.1` + React DOM `19.3.1` + TypeScript `~7.0.2` + Vite `8.4.0` + Oxlint `1.94.0`
+- **Stack:** React `19.3.1` + React DOM `19.3.1` + TypeScript `~7.0.2` + Vite `8.4.0` + Tailwind CSS `^4.3.5` (`@tailwindcss/vite`) + shadcn/ui `^4.24.1` (`base-nova`, `@base-ui/react`, `lucide-react`) + Oxlint `1.94.0`
 - **Plataforma Alvo:** Web (Browser / DOM)
 - **Validação de Código Obrigatória:** Execute `npx tsc -b --noEmit && npm run lint` (ou `npm run build && npm run lint`) exclusivamente após alterações em arquivos de código da stack (`.ts`, `.tsx`, `.css`). É expressamente proibido executar o compilador após edições exclusivas em arquivos de documentação Markdown (`.md`).
 
@@ -29,4 +29,5 @@
 | `.agent/troubleshooting/` | Erros de build, TypeScript, Vite ou lint |
 | `.agent/subagents/` | Especificação e prompt do subagente `verificador-documentacao` |
 | `.agent/skills/` | Skills locais do projeto (`verificador-documentacao/SKILL.md`) |
+| `.agent/condicoes-trab-estabelecidas/` | Condições estabelecidas do trabalho (enunciado, ideia e transcrições/resumos) |
 | `relatorios/` | Fim de sessão (nunca commitar no Git) |
