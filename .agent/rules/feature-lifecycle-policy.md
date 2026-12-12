@@ -15,12 +15,13 @@ Toda feature relevante implementada no projeto deve seguir o ciclo:
    - Para ajustes pequenos em comportamento já existente, basta nota breve no registro existente (documentação proporcional).
 
 2. **Em Andamento:**
-   - Atualizar o status para `Em Andamento` na spec e em `.agent/INICIALIZACAO.md`.
+   - Atualizar o status para `Em Andamento` na spec, em `.agent/INICIALIZACAO.md` e na Tabela de Rastreamento de `.agent/docs/plano-implementacao-poc.md`.
    - Implementar respeitando `.agent/rules/code-guidelines.md` e `.agent/rules/security-policy.md`.
+   - Ao concluir cada subfase, marcar em tempo real os checkboxes `[x]` e atualizar a linha da subfase na Tabela de Rastreamento de `.agent/docs/plano-implementacao-poc.md`.
 
 3. **Concluído:**
    - Executar validação estática (`npx tsc -b --noEmit` ou `npm run build`) e linter (`npm run lint`) após alterações em código `.ts`/`.tsx`. Nunca rodar build/compilador após edições exclusivas em `.md`.
    - Executar testes proporcionais ao nível RBT (quando aplicável).
    - Executar auditoria rápida de segurança (`@audit-fast` da skill `security-audit`) sobre o delta dos arquivos tocados e registrar o resultado.
    - Invocar o subagente somente leitura `verificador-documentacao` (`.agent/subagents/verificador-documentacao.md`) e corrigir qualquer pendência até obter `STATUS: APROVADO`.
-   - Só então marcar a feature como `Concluído` na spec e em `.agent/INICIALIZACAO.md`.
+   - Marcar a feature/fase como `Concluído` na spec, em `.agent/INICIALIZACAO.md` e em `.agent/docs/plano-implementacao-poc.md`, gerando o relatório de sessão em `relatorios/YYYY-MM/` conforme `.agent/rules/reporting-policy.md`.

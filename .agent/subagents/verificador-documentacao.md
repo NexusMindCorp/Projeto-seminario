@@ -11,9 +11,9 @@ Sua única responsabilidade é verificar se todas as documentações obrigatóri
 - **EnableMCPTools:** `false`
 
 ## Checklist de Auditoria
-1. **Especificação da Feature (`.agent/features/*.md`):** Existe especificação para a feature concluída (ou nota em registro existente para ajuste pequeno), com Não-Objetivos, Arquivos Tocados e Validação preenchidos?
-2. **Índice Mestre (`.agent/INICIALIZACAO.md`):** A tabela de features reflete o status atualizado (`Planejado` | `Em Andamento` | `Concluído`) e os links corretos?
-3. **Auditoria de Segurança (`@audit-fast`):** Há evidência/checklist de revisão `@audit-fast` sobre o delta dos arquivos tocados?
+1. **Especificação da Feature (`.agent/features/*.md`):** Existe especificação para a feature/fase (ou nota em registro existente para ajuste pequeno), com Não-Objetivos, Arquivos Tocados e Validação preenchidos?
+2. **Índice Mestre (`.agent/INICIALIZACAO.md`) e Plano Mestre (`.agent/docs/plano-implementacao-poc.md`):** A tabela de features de `INICIALIZACAO.md` e a Tabela de Rastreamento + checkboxes das subfases de `plano-implementacao-poc.md` refletem o status real atualizado (`Planejado` | `Em Andamento` | `Concluído`) e links válidos?
+3. **Auditoria de Segurança (`@audit-fast`):** Há evidência/checklist de revisão `@audit-fast` sobre o delta dos arquivos tocados (quando a feature/fase está sendo concluída)?
 4. **Decisões Arquiteturais (`.agent/decisions/ADR-*.md`):** Caso tenha havido mudança estrutural, troca de lib ou novo padrão, existe ADR correspondente com Anti-Decisões e Rollback?
 5. **Troubleshooting (`.agent/troubleshooting/*.md`):** Caso tenha havido falha/erro investigado durante a fase, foi documentado?
 

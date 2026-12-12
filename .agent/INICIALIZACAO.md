@@ -10,10 +10,11 @@
 ---
 
 ## 🧭 Roteiro Rápido (Economia de Tokens)
-1. Leia este índice no início de sessões com tarefas de implementação.
-2. Consulte **apenas** os documentos em `.agent/rules/`, `.agent/features/` ou `.agent/decisions/` pertinentes à tarefa atual.
-3. Localize símbolos no código via `git grep -n` e leia apenas os trechos necessários (*Symbol-First Lookup*).
-4. Não execute compilador/build após edições exclusivas em arquivos Markdown (`.md`).
+1. Leia este índice e o plano mestre [`.agent/docs/plano-implementacao-poc.md`](docs/plano-implementacao-poc.md) no início de sessões com tarefas de implementação.
+2. Consulte **apenas** os documentos em `.agent/rules/`, `.agent/features/` ou `.agent/decisions/` pertinentes à fase/subfase atual.
+3. Atualize em tempo real os checkboxes e a Tabela de Rastreamento de [`.agent/docs/plano-implementacao-poc.md`](docs/plano-implementacao-poc.md) ao concluir cada subfase, e gere relatório local em `relatorios/YYYY-MM/` ao concluir a fase.
+4. Localize símbolos no código via `git grep -n` e leia apenas os trechos necessários (*Symbol-First Lookup*).
+5. Não execute compilador/build após edições exclusivas em arquivos Markdown (`.md`).
 
 ---
 
@@ -30,11 +31,14 @@
 
 ---
 
-## 📋 Tabela de Features
-| Feature | Status | Risco (RBT) | Especificação |
-|:---|:---|:---|:---|
-| Inicialização do Projeto (Template React + Vite + TS) | Concluído | Nível 1 | `src/App.tsx`, `src/main.tsx` |
-| Setup Tailwind CSS v4 + shadcn/ui + Governança `.agent/` | Concluído | Nível 1 | [`.agent/features/setup-tailwind-shadcn.md`](features/setup-tailwind-shadcn.md) |
+## 📋 Tabela de Features e Fases da PoC
+| Feature / Fase | Responsável | Status | Risco (RBT) | Especificação |
+|:---|:---|:---|:---|:---|
+| Inicialização do Projeto (Template React + Vite + TS) | Gianlucca Paiva | Concluído | Nível 1 | `src/App.tsx`, `src/main.tsx` |
+| Setup Tailwind CSS v4 + shadcn/ui + Governança `.agent/` | Gianlucca Paiva | Concluído | Nível 1 | [`.agent/features/setup-tailwind-shadcn.md`](features/setup-tailwind-shadcn.md) |
+| **Fase 1:** Fundação Normativa ABNT, Telemetria de Conteúdo e WebServices (`1.1` a `1.3`) | Gabriel Lineker | Planejado | Nível 2 | [`.agent/features/fase-1-fundacao-abnt-metadados.md`](features/fase-1-fundacao-abnt-metadados.md) |
+| **Fase 2:** Orquestração Autônoma IA, Máquina Ginga-HTML5 e Sala Externa IoT (`2.1` a `2.4`) | Gianlucca Paiva | Planejado | Nível 3 | [`.agent/features/fase-2-orquestracao-ia-ginga-iot.md`](features/fase-2-orquestracao-ia-ginga-iot.md) |
+| **Fase 3:** Validação Integrada e Roteiro Cronometrado da Apresentação (`3.1`) | Gabriel Lineker & Gianlucca Paiva | Planejado | Nível 1 | [`.agent/features/fase-3-validacao-roteiro-apresentacao.md`](features/fase-3-validacao-roteiro-apresentacao.md) |
 
 ---
 
