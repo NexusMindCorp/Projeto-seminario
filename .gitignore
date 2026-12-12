@@ -13,12 +13,6 @@ dist-ssr
 
 *.local
 
-# Relatórios locais de sessão (nunca commitar novos relatórios)
-relatorios/
-
-# Arquivos binários pesados de vídeo local da PoC
-public/videos/*.mp4
-
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
