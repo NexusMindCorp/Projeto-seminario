@@ -29,5 +29,5 @@
 | `.agent/troubleshooting/` | Erros de build, TypeScript, Vite ou lint |
 | `.agent/subagents/` | Especificação e prompt do subagente `verificador-documentacao` |
 | `.agent/skills/` | Skills locais do projeto (`verificador-documentacao/SKILL.md`) |
-| `.agent/condicoes-trab-estabelecidas/` | Condições estabelecidas do trabalho (enunciado, ideia e transcrições/resumos) |
+| `.agent/docs/` | Documentação consolidada do trabalho (enunciado, ideia, pitch Seminário 2, vídeos e transcrições/resumos) |
 | `relatorios/` | Fim de sessão (nunca commitar no Git) |

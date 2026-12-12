@@ -26,7 +26,7 @@
 | `troubleshooting/` | Registro de erros operacionais, build e causas raiz | [`.agent/troubleshooting/`](troubleshooting/) |
 | `subagents/` | Definição do auditor `verificador-documentacao` | [`.agent/subagents/verificador-documentacao.md`](subagents/verificador-documentacao.md) |
 | `skills/` | Skills locais do workspace | [`.agent/skills/verificador-documentacao/SKILL.md`](skills/verificador-documentacao/SKILL.md) |
-| `condicoes-trab-estabelecidas/` | Condições estabelecidas do trabalho (enunciado, ideia, resumos) | [`.agent/condicoes-trab-estabelecidas/`](condicoes-trab-estabelecidas/) |
+| `docs/` | Documentação consolidada do trabalho (enunciado, ideia, pitch Seminário 2, vídeos e resumos) | [`.agent/docs/`](docs/) |
 
 ---
 

@@ -13,7 +13,7 @@ Guia de consulta rápida para humanos sobre o que fica em cada pasta da governan
 | `.agent/troubleshooting/` | Causas raiz e soluções de erros (`slug-kebab-case.md`) | Após resolver bugs/erros de build |
 | `.agent/subagents/` | Prompt do subagente `verificador-documentacao` | Auditoria documental antes de concluir fase |
 | `.agent/skills/` | Skills locais do projeto | Ativação do `verificador-documentacao` |
-| `.agent/condicoes-trab-estabelecidas/` | Enunciado, ideia do projeto e transcrições/resumos | Consultar requisitos e escopo estabelecido |
+| `.agent/docs/` | Enunciado, ideia do projeto, pitch/roteiro do Seminário 2, vídeos e transcrições/resumos | Consultar requisitos, materiais de referência e escopo estabelecido |
 
 ## Nomenclatura Recomendada
 - Use **`kebab-case`** para todos os arquivos `.md` dentro de `.agent/` (exceto `INICIALIZACAO.md`, `ESTRUTURA_AGENT.md`, `SKILL.md` e `AGENTS.md`).

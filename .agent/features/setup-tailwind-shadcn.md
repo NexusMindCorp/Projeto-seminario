@@ -59,3 +59,6 @@ Adição da pasta `.agent/condicoes-trab-estabelecidas/` na documentação de go
 ## 9. Procedimento de Rollback
 1. Reverter os arquivos listados na seção 6 ou seguir a seção 8 de `.agent/decisions/ADR-001-tailwind-shadcn-ui.md`.
 2. Reexecutar `npm run build && npm run lint` para confirmar integridade.
+
+## 10. Histórico de Ajustes Proporcionais
+- **2026-12-12 — Unificação da documentação do trabalho em `.agent/docs/`:** Consolidados os subdiretórios `documentacao-trab/` e `comentado-video/` (antes em `.agent/condicoes-trab-estabelecidas/`) junto aos materiais do Seminário 2 (`AdaptiveDTV+ AI - Pitch Seminário 2.pdf`, `Roteiro_Pitch_Seminario2_AdaptiveDTV_AI.pdf` e `Links video.txt`) em `.agent/docs/`, atualizando os ponteiros em `AGENTS.md`, `.agent/INICIALIZACAO.md` e `.agent/ESTRUTURA_AGENT.md`. Revisão `@audit-fast`: apenas movimentação documental e edição Markdown, sem segredos, URLs inseguras ou alterações em código executável (**APROVADO — 0 achados**).
