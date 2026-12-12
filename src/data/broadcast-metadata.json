@@ -1,0 +1,283 @@
+{
+  "matchTitle": "Flamengo 2 x 1 River Plate — Final CONMEBOL Libertadores 2019",
+  "competition": "CONMEBOL Libertadores 2019 (Final Única — Lima)",
+  "primaryVideo": {
+    "id": "libertadores-2019-main",
+    "label": "Sinal Principal da Emissora (1080p)",
+    "src": "/videos/libertadores-2019-1080p.mp4",
+    "resolution": "1920x1080",
+    "codec": "h264/aac",
+    "durationSec": 158.31
+  },
+  "fallbackVideo": {
+    "id": "chelsea-goal-fallback",
+    "label": "Fluxo Secundário / Contingência (720p)",
+    "src": "/videos/golchelsea720p.mp4",
+    "resolution": "1280x720",
+    "codec": "h264/aac",
+    "durationSec": 60.23,
+    "isFallback": true
+  },
+  "quickJumps": [
+    {
+      "id": "jump-normal",
+      "label": "Ir para Jogo Normal",
+      "timeSec": 58,
+      "sceneId": "scene-04-flamengo-buildup-1"
+    },
+    {
+      "id": "jump-river-goal",
+      "label": "Gol River (14')",
+      "timeSec": 8,
+      "sceneId": "scene-02-river-goal"
+    },
+    {
+      "id": "jump-flamengo-equalizer",
+      "label": "Gol Empate (89')",
+      "timeSec": 66,
+      "sceneId": "scene-05-flamengo-equalizer"
+    },
+    {
+      "id": "jump-flamengo-winner",
+      "label": "Disparar Momento do Gol (Virada)",
+      "timeSec": 129,
+      "sceneId": "scene-08-flamengo-comeback-goal"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-01-river-buildup",
+      "startTimeSec": 0,
+      "endTimeSec": 8,
+      "title": "Construção Ofensiva — River Plate",
+      "teamFocus": "River Plate",
+      "eventType": "normal_play",
+      "intensityLevel": "low",
+      "tacticalSummary": "Transição ofensiva pela direita do River Plate buscando infiltração entre linhas.",
+      "keyMetrics": {
+        "possessionHint": "RIV 54% × 46% FLA",
+        "xgDelta": "+0.08 xG",
+        "momentum": "Equilibrado"
+      },
+      "secondaryCameraAvailable": true,
+      "secondaryOffsetSec": 36,
+      "secondaryLabel": "Câmera Tática Alta",
+      "editorialSensoryHint": {
+        "lightColorHex": "#38BDF8",
+        "lightPattern": "steady",
+        "lightIntensity": 35,
+        "targetTemperatureC": 23,
+        "acMode": "eco",
+        "description": "Iluminação neutra de transmissão e climatização econômica durante posse inicial."
+      }
+    },
+    {
+      "id": "scene-02-river-goal",
+      "startTimeSec": 8,
+      "endTimeSec": 35,
+      "title": "GOL! Rafael Santos Borré (River Plate 1 x 0)",
+      "teamFocus": "River Plate",
+      "eventType": "goal_climax",
+      "intensityLevel": "high",
+      "tacticalSummary": "Cruzamento rasteiro da direita encontra Borré livre na marca do pênalti para abrir o placar.",
+      "keyMetrics": {
+        "possessionHint": "RIV 56% × 44% FLA",
+        "xgDelta": "+0.46 xG",
+        "momentum": "Pressão River Plate"
+      },
+      "secondaryCameraAvailable": true,
+      "secondaryOffsetSec": 46,
+      "secondaryLabel": "Câmera de Linha de Fundo",
+      "editorialSensoryHint": {
+        "lightColorHex": "#FB7185",
+        "lightPattern": "pulse",
+        "lightIntensity": 82,
+        "targetTemperatureC": 21,
+        "acMode": "cool",
+        "description": "Pulso luminoso rubi/branco e resfriamento moderado na abertura do placar."
+      }
+    },
+    {
+      "id": "scene-03-river-replay",
+      "startTimeSec": 35,
+      "endTimeSec": 58,
+      "title": "Análise de Replay — Gol do River Plate",
+      "teamFocus": "River Plate",
+      "eventType": "replay_analysis",
+      "intensityLevel": "medium",
+      "tacticalSummary": "Repetição tática aberta e ângulo atrás do gol evidenciando falha de cobertura na entrada da área.",
+      "keyMetrics": {
+        "possessionHint": "RIV 55% × 45% FLA",
+        "xgDelta": "0.46 xG (Lance)",
+        "momentum": "Revisão Tática"
+      },
+      "secondaryCameraAvailable": true,
+      "secondaryOffsetSec": 4,
+      "secondaryLabel": "Sinal Ao Vivo Original",
+      "editorialSensoryHint": {
+        "lightColorHex": "#38BDF8",
+        "lightPattern": "steady",
+        "lightIntensity": 45,
+        "targetTemperatureC": 22,
+        "acMode": "eco",
+        "description": "Retorno gradual à iluminação fria analítica durante o bloco de replay."
+      }
+    },
+    {
+      "id": "scene-04-flamengo-buildup-1",
+      "startTimeSec": 58,
+      "endTimeSec": 66,
+      "title": "Jogo Normal — Contra-Ataque do Flamengo",
+      "teamFocus": "Flamengo",
+      "eventType": "normal_play",
+      "intensityLevel": "medium",
+      "tacticalSummary": "Bruno Henrique conduz em velocidade pela esquerda após recuperação no meio-campo e aciona Arrascaeta.",
+      "keyMetrics": {
+        "possessionHint": "FLA 58% × 42% RIV",
+        "xgDelta": "+0.14 xG",
+        "momentum": "Aceleração Flamengo"
+      },
+      "secondaryCameraAvailable": true,
+      "secondaryOffsetSec": 88,
+      "secondaryLabel": "Câmera Tática Alta",
+      "editorialSensoryHint": {
+        "lightColorHex": "#22C55E",
+        "lightPattern": "steady",
+        "lightIntensity": 40,
+        "targetTemperatureC": 23,
+        "acMode": "eco",
+        "description": "Luz ambiente estável de campo aberto antes da conclusão da jogada."
+      }
+    },
+    {
+      "id": "scene-05-flamengo-equalizer",
+      "startTimeSec": 66,
+      "endTimeSec": 88,
+      "title": "GOL! Gabigol Empata (Flamengo 1 x 1 River)",
+      "teamFocus": "Flamengo",
+      "eventType": "goal_climax",
+      "intensityLevel": "high",
+      "tacticalSummary": "Arrascaeta cruza na segunda trave e Gabigol completa para o gol vazio empatando a final aos 89'.",
+      "keyMetrics": {
+        "possessionHint": "FLA 61% × 39% RIV",
+        "xgDelta": "+0.78 xG",
+        "momentum": "Explosão Rubro-Negra"
+      },
+      "secondaryCameraAvailable": true,
+      "secondaryOffsetSec": 94,
+      "secondaryLabel": "Câmera Atrás do Gol",
+      "editorialSensoryHint": {
+        "lightColorHex": "#EF4444",
+        "lightPattern": "pulse",
+        "lightIntensity": 92,
+        "targetTemperatureC": 20,
+        "acMode": "cool",
+        "description": "Pulso intenso rubro-negro na sala e redução térmica para compensar clímax da partida."
+      }
+    },
+    {
+      "id": "scene-06-flamengo-replay-1",
+      "startTimeSec": 88,
+      "endTimeSec": 111,
+      "title": "Replay Multi-Ângulo — Empate do Flamengo",
+      "teamFocus": "Flamengo",
+      "eventType": "replay_analysis",
+      "intensityLevel": "medium",
+      "tacticalSummary": "Visão panorâmica da tabela na esquerda seguida pelo ângulo de fundo comprovando posição legal.",
+      "keyMetrics": {
+        "possessionHint": "FLA 60% × 40% RIV",
+        "xgDelta": "0.78 xG (Lance)",
+        "momentum": "Reorganização Tática"
+      },
+      "secondaryCameraAvailable": true,
+      "secondaryOffsetSec": 62,
+      "secondaryLabel": "Ângulo Principal do Ataque",
+      "editorialSensoryHint": {
+        "lightColorHex": "#F97316",
+        "lightPattern": "steady",
+        "lightIntensity": 55,
+        "targetTemperatureC": 21,
+        "acMode": "cool",
+        "description": "Luminosidade âmbar estabilizada durante a revisão do gol de empate."
+      }
+    },
+    {
+      "id": "scene-07-flamengo-buildup-2",
+      "startTimeSec": 111,
+      "endTimeSec": 129,
+      "title": "Pressão Final — Lançamento para Gabigol",
+      "teamFocus": "Flamengo",
+      "eventType": "attack_buildup",
+      "intensityLevel": "medium",
+      "tacticalSummary": "Lançamento longo de Diego Ribas força disputa física entre zagueiros do River na entrada da área.",
+      "keyMetrics": {
+        "possessionHint": "FLA 63% × 37% RIV",
+        "xgDelta": "+0.22 xG",
+        "momentum": "Auge da Tensão"
+      },
+      "secondaryCameraAvailable": true,
+      "secondaryOffsetSec": 134,
+      "secondaryLabel": "Câmera de Fundo (Área)",
+      "editorialSensoryHint": {
+        "lightColorHex": "#F59E0B",
+        "lightPattern": "steady",
+        "lightIntensity": 55,
+        "targetTemperatureC": 21,
+        "acMode": "eco",
+        "description": "Tom âmbar de alerta preparatório antes do lance decisivo."
+      }
+    },
+    {
+      "id": "scene-08-flamengo-comeback-goal",
+      "startTimeSec": 129,
+      "endTimeSec": 152,
+      "title": "GOL DA VIRADA! Gabigol (Flamengo 2 x 1 River)",
+      "teamFocus": "Flamengo",
+      "eventType": "goal_climax",
+      "intensityLevel": "high",
+      "tacticalSummary": "Gabigol vence a disputa com Pinola e finaliza forte de esquerda no ângulo para selar a virada histórica.",
+      "keyMetrics": {
+        "possessionHint": "FLA 64% × 36% RIV",
+        "xgDelta": "+0.62 xG",
+        "momentum": "Clímax Máximo — Virada"
+      },
+      "secondaryCameraAvailable": true,
+      "secondaryOffsetSec": 134,
+      "secondaryLabel": "Replay Ângulo do Gol",
+      "editorialSensoryHint": {
+        "lightColorHex": "#DC2626",
+        "lightPattern": "flash",
+        "lightIntensity": 100,
+        "targetTemperatureC": 19,
+        "acMode": "boost",
+        "description": "Flash rubro-negro em intensidade máxima e climatização turbo no gol do título."
+      }
+    },
+    {
+      "id": "scene-09-match-summary",
+      "startTimeSec": 152,
+      "endTimeSec": 159,
+      "title": "Encerramento — Campeão da Libertadores",
+      "teamFocus": "Flamengo",
+      "eventType": "match_summary",
+      "intensityLevel": "low",
+      "tacticalSummary": "Vinheta oficial pós-jogo consolidando o placar final de 2 x 1 em Lima.",
+      "keyMetrics": {
+        "possessionHint": "FLA 62% × 38% RIV",
+        "xgDelta": "Final 2 x 1",
+        "momentum": "Encerramento"
+      },
+      "secondaryCameraAvailable": false,
+      "secondaryOffsetSec": 0,
+      "secondaryLabel": "Indisponível na Vinheta",
+      "editorialSensoryHint": {
+        "lightColorHex": "#EAB308",
+        "lightPattern": "steady",
+        "lightIntensity": 60,
+        "targetTemperatureC": 22,
+        "acMode": "eco",
+        "description": "Iluminação dourada comemorativa suave e retorno ao modo econômico."
+      }
+    }
+  ]
+}
