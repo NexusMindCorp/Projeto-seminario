@@ -17,7 +17,7 @@ always_on: true
    - **Nível 3 — Fronteira Crítica (Alto Risco):** Fluxos de formulário críticos, integração HTTP/API, autenticação e persistência. Testes de integração direcionados mockando apenas a borda externa.
 
 3. **Padrões Práticos para Vitest (quando adotado no projeto):**
-   - **Nota de Setup Atual:** O projeto ainda não possui test runner (`vitest` / `@testing-library/react`) instalado em `package.json`. Caso testes automatizados sejam solicitados, alinhar a escolha do runner (preferência por **Vitest** pela integração nativa com Vite 8) via ADR antes de instalar.
+   - **Nota de Setup Atual:** O projeto ainda não possui `vitest` / `@testing-library/react` instalado em `package.json`. Testes de lógica pura e fronteira HTTP sem DOM (Níveis 2 e 3 RBT) podem utilizar o runner nativo do Node 24 (`node --test tests/*.test.ts` com `node:test` e `node:assert/strict`) sem dependências externas. Caso testes de hooks/DOM em React sejam solicitados (ex.: na Fase 2), alinhar a adoção do **Vitest** (preferência pela integração nativa com Vite 8) via ADR antes de instalar.
    - **Execução Cirúrgica e Tempo Determinístico:** Rodar apenas o arquivo afetado (`npx vitest run <arquivo> --silent`) após validar `tsc`. Usar `vi.useFakeTimers()` para backoff/datas em vez de `sleep`/`setTimeout` real.
    - **Isolamento de Globais Vite:** Isolar globais injetadas via `define` no `vite.config.ts` dentro de `setupTests.ts` usando `vi.stubGlobal(...)` e manter chaves reais fora dos testes.
    - **Cobertura Focada (`@vitest/coverage-v8`):** Manter `@vitest/coverage-v8` na mesma versão major/minor do `vitest` e restringir `test.coverage.include` apenas às camadas de lógica pura/domínio (Níveis 2 e 3 RBT), nunca medindo cobertura global de UI Nível 1.

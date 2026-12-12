@@ -36,7 +36,7 @@
 |:---|:---|:---|:---|:---|
 | Inicialização do Projeto (Template React + Vite + TS) | Gianlucca Paiva | Concluído | Nível 1 | `src/App.tsx`, `src/main.tsx` |
 | Setup Tailwind CSS v4 + shadcn/ui + Governança `.agent/` | Gianlucca Paiva | Concluído | Nível 1 | [`.agent/features/setup-tailwind-shadcn.md`](features/setup-tailwind-shadcn.md) |
-| **Fase 1:** Fundação Normativa ABNT, Telemetria de Conteúdo e WebServices (`1.1` a `1.3`) | Gabriel Lineker | Planejado | Nível 2 | [`.agent/features/fase-1-fundacao-abnt-metadados.md`](features/fase-1-fundacao-abnt-metadados.md) |
+| **Fase 1:** Fundação Normativa ABNT, Telemetria de Conteúdo e WebServices (`1.1` a `1.3`) | Gabriel Lineker | Concluído | Nível 2 | [`.agent/features/fase-1-fundacao-abnt-metadados.md`](features/fase-1-fundacao-abnt-metadados.md) |
 | **Fase 2:** Orquestração Autônoma IA, Máquina Ginga-HTML5 e Sala Externa IoT (`2.1` a `2.4`) | Gianlucca Paiva | Planejado | Nível 3 | [`.agent/features/fase-2-orquestracao-ia-ginga-iot.md`](features/fase-2-orquestracao-ia-ginga-iot.md) |
 | **Fase 3:** Validação Integrada e Roteiro Cronometrado da Apresentação (`3.1`) | Gabriel Lineker & Gianlucca Paiva | Planejado | Nível 1 | [`.agent/features/fase-3-validacao-roteiro-apresentacao.md`](features/fase-3-validacao-roteiro-apresentacao.md) |
 
@@ -49,4 +49,5 @@
 | Typecheck estático | `npx tsc -b --noEmit` |
 | Build de produção (Typecheck + Vite) | `npm run build` |
 | Linter (`oxlint`) | `npm run lint` |
+| Testes automatizados (RBT Nível 2/3, `node:test`) | `node --test tests/*.test.ts` |
 | Preview do build | `npm run preview` |

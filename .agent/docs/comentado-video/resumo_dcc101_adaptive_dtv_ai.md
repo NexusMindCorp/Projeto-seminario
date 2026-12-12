@@ -3,7 +3,7 @@
 - **Arquivo de origem:** `public/[DCC101] Aula Presencial - 2026_12_04 15_57 GMT-03_00 - Recording.mp4`
 - **Trecho analisado:** `55:38` a `01:07:47` (12 min 09 s)
 - **Integrantes:** Gianlucca e Gabriel
-- **Transcrição completa:** [`transcricoes/dcc101_55m38s_1h07m47s.txt`](../transcricoes/dcc101_55m38s_1h07m47s.txt) (e [`transcricoes/dcc101_55m38s_1h07m47s.json`](../transcricoes/dcc101_55m38s_1h07m47s.json))
+- **Transcrição completa:** [`dcc101_55m38s_1h07m47s.txt`](dcc101_55m38s_1h07m47s.txt) (e [`dcc101_55m38s_1h07m47s.json`](dcc101_55m38s_1h07m47s.json))
 
 ---
 

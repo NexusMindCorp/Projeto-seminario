@@ -32,10 +32,10 @@
 
 | Código | Fase / Subfase | Responsável | Status | Data Conclusão | Especificação `.agent/` |
 |:---|:---|:---|:---|:---|:---|
-| **Fase 1** | **Fundação Normativa ABNT, Telemetria de Conteúdo e WebServices do Receptor** | **Gabriel Lineker** | `Planejado` | — | [`fase-1-fundacao-abnt-metadados.md`](../features/fase-1-fundacao-abnt-metadados.md) |
-| `1.1` | Contratos Tipados ABNT, Catálogo Modular e Configuração de Ambiente | Gabriel Lineker | `Planejado` | — | [`fase-1-fundacao-abnt-metadados.md`](../features/fase-1-fundacao-abnt-metadados.md) |
-| `1.2` | Presets dos 3 Receptores e Endpoint `GET /tv3/platform-capabilities` | Gabriel Lineker | `Planejado` | — | [`fase-1-fundacao-abnt-metadados.md`](../features/fase-1-fundacao-abnt-metadados.md) |
-| `1.3` | Curadoria de Mídia (`.mp4`) e Banco de Metadados da Emissora | Gabriel Lineker | `Planejado` | — | [`fase-1-fundacao-abnt-metadados.md`](../features/fase-1-fundacao-abnt-metadados.md) |
+| **Fase 1** | **Fundação Normativa ABNT, Telemetria de Conteúdo e WebServices do Receptor** | **Gabriel Lineker** | `Concluído` | `2026-12-12` | [`fase-1-fundacao-abnt-metadados.md`](../features/fase-1-fundacao-abnt-metadados.md) |
+| `1.1` | Contratos Tipados ABNT, Catálogo Modular e Configuração de Ambiente | Gabriel Lineker | `Concluído` | `2026-12-12` | [`fase-1-fundacao-abnt-metadados.md`](../features/fase-1-fundacao-abnt-metadados.md) |
+| `1.2` | Presets dos 3 Receptores e Endpoint `GET /tv3/platform-capabilities` | Gabriel Lineker | `Concluído` | `2026-12-12` | [`fase-1-fundacao-abnt-metadados.md`](../features/fase-1-fundacao-abnt-metadados.md) |
+| `1.3` | Curadoria de Mídia (`.mp4`) e Banco de Metadados da Emissora | Gabriel Lineker | `Concluído` | `2026-12-12` | [`fase-1-fundacao-abnt-metadados.md`](../features/fase-1-fundacao-abnt-metadados.md) |
 | **Fase 2** | **Orquestração Autônoma via IA, Máquina Ginga-HTML5 e Ecossistema Externo IoT** | **Gianlucca Paiva** | `Planejado` | — | [`fase-2-orquestracao-ia-ginga-iot.md`](../features/fase-2-orquestracao-ia-ginga-iot.md) |
 | `2.1` | Motor de Orquestração IA (`POST /api/orchestrate`) e Resiliência Multi-Camada | Gianlucca Paiva | `Planejado` | — | [`fase-2-orquestracao-ia-ginga-iot.md`](../features/fase-2-orquestracao-ia-ginga-iot.md) |
 | `2.2` | Runtime de Vídeo Adaptativo e Sincronização Multiview (`displayLayers[video]`) | Gianlucca Paiva | `Planejado` | — | [`fase-2-orquestracao-ia-ginga-iot.md`](../features/fase-2-orquestracao-ia-ginga-iot.md) |
@@ -132,28 +132,28 @@ Para garantir independência total entre a Fase 1 e a Fase 2, os módulos abaixo
 - **Especificação Vinculada:** [`.agent/features/fase-1-fundacao-abnt-metadados.md`](../features/fase-1-fundacao-abnt-metadados.md)
 
 #### Subfase 1.1 — Contratos Tipados ABNT, Catálogo Modular e Configuração de Ambiente
-- [ ] Criar `src/types/tv3.ts` com tipagem estrita (`ReceiverProfileId = 'limited' | 'medium' | 'advanced'`, `DisplayLayer`, `NetworkInterfaceInfo`, `PlatformCapabilities`, `PlatformCapabilitiesResponse` e `Tv3ApiErrorResponse` para código `107`), marcando `physicalScreenSize` e `videoRefreshRate` como opcionais exclusivos de `builtInDisplay`.
-- [ ] Criar `src/types/broadcast.ts` definindo a estrutura do manifesto de mídia e dos eventos temporais de metadados da emissora (`BroadcastManifest`, `BroadcastVideoSource`, `BroadcastSceneEvent`).
-- [ ] Criar `src/types/orchestration.ts` definindo o contrato modular do "quebra-cabeça" (`VideoLayoutMode`: `'single_saving' | 'pip_hd' | 'multiview_uhd'`, `GraphicsOverlayMode`, `MultimodalMode`, `SensoryCommandPayload`, `OrchestrationRequest`, `OrchestrationPlan` e `SensoryBusMessage`).
-- [ ] Criar `.env.example` na raiz documentando `GEMINI_API_KEY=` e variáveis opcionais do provedor alternativo (`ALT_LLM_API_KEY=`, `ALT_LLM_BASE_URL=`, `ALT_LLM_MODEL=`) sem valores sensíveis.
-- [ ] Garantir que `public/videos/*.mp4` e `relatorios/` estejam protegidos no `.gitignore`.
+- [x] Criar `src/types/tv3.ts` com tipagem estrita (`ReceiverProfileId = 'limited' | 'medium' | 'advanced'`, `DisplayLayer`, `NetworkInterfaceInfo`, `PlatformCapabilities`, `PlatformCapabilitiesResponse` e `Tv3ApiErrorResponse` para código `107`), marcando `physicalScreenSize` e `videoRefreshRate` como opcionais exclusivos de `builtInDisplay`.
+- [x] Criar `src/types/broadcast.ts` definindo a estrutura do manifesto de mídia e dos eventos temporais de metadados da emissora (`BroadcastManifest`, `BroadcastVideoSource`, `BroadcastSceneEvent`).
+- [x] Criar `src/types/orchestration.ts` definindo o contrato modular do "quebra-cabeça" (`VideoLayoutMode`: `'single_saving' | 'pip_hd' | 'multiview_uhd'`, `GraphicsOverlayMode`, `MultimodalMode`, `SensoryCommandPayload`, `OrchestrationRequest`, `OrchestrationPlan` e `SensoryBusMessage`).
+- [x] Criar `.env.example` na raiz documentando `GEMINI_API_KEY=` e variáveis opcionais do provedor alternativo (`ALT_LLM_API_KEY=`, `ALT_LLM_BASE_URL=`, `ALT_LLM_MODEL=`) sem valores sensíveis.
+- [x] Garantir que `public/videos/*.mp4` e `relatorios/` estejam protegidos no `.gitignore`.
 
 #### Subfase 1.2 — Presets dos 3 Receptores e Endpoint `GET /tv3/platform-capabilities`
-- [ ] Criar `src/data/receiver-presets.ts` exportando os 3 objetos `PlatformCapabilities` completos e fiéis à ABNT NBR 25608:2025 / NBR 25609:2025 (`limited`, `medium`, `advanced`), conforme a Matriz Normativa da Seção 2.
-- [ ] Implementar plugin local Vite (ex.: `src/server/tv3MockPlugin.ts` registrado em `vite.config.ts`) interceptando `GET /tv3/platform-capabilities`:
+- [x] Criar `src/data/receiver-presets.ts` exportando os 3 objetos `PlatformCapabilities` completos e fiéis à ABNT NBR 25608:2025 / NBR 25609:2025 (`limited`, `medium`, `advanced`), conforme a Matriz Normativa da Seção 2.
+- [x] Implementar plugin local Vite (ex.: `src/server/tv3MockPlugin.ts` registrado em `vite.config.ts`) interceptando `GET /tv3/platform-capabilities`:
   - Validar `Accept-Version: 2.0` (e permitir simulação opcional do erro normativo `404` / `code: 107`);
   - Retornar `200 OK` com `Content-Type: application/json` e `{ platformCapabilities }` referente ao perfil solicitado (`limited` | `medium` | `advanced`).
-- [ ] Criar o cliente HTTP frontend desacoplado `src/services/tv3CapabilitiesService.ts` (seguindo separação entre UI e camada HTTP de `.agent/rules/code-guidelines.md`) com tratamento padronizado de erros.
+- [x] Criar o cliente HTTP frontend desacoplado `src/services/tv3CapabilitiesService.ts` (seguindo separação entre UI e camada HTTP de `.agent/rules/code-guidelines.md`) com tratamento padronizado de erros.
 
 #### Subfase 1.3 — Curadoria de Mídia (`.mp4`) e Banco de Metadados Semânticos da Emissora
-- [ ] Analisar os vídeos candidatos baixados em `public/videos/`, selecionar a combinação mais adequada para demonstrar o lance normal e o clímax (gol + replay/ângulo secundário) e padronizar os nomes referenciados pelo manifesto (mantendo instrução de como obter/posicionar os `.mp4` locais caso ignorados no Git).
-- [ ] Criar `src/data/broadcast-metadata.json` (e helper tipado `src/services/broadcastMetadataService.ts` para resolver a cena ativa dado `currentTime`) com os *timestamps* reais do vídeo selecionado, textos táticos do lance e pistas editoriais da emissora.
+- [x] Analisar os vídeos candidatos baixados em `public/videos/`, selecionar a combinação mais adequada para demonstrar o lance normal e o clímax (gol + replay/ângulo secundário) e padronizar os nomes referenciados pelo manifesto (mantendo instrução de como obter/posicionar os `.mp4` locais caso ignorados no Git).
+- [x] Criar `src/data/broadcast-metadata.json` (e helper tipado `src/services/broadcastMetadataService.ts` para resolver a cena ativa dado `currentTime`) com os *timestamps* reais do vídeo selecionado, textos táticos do lance e pistas editoriais da emissora.
 
 #### Critério de Conclusão e Handoff da Fase 1
-- [ ] `npx tsc -b --noEmit && npm run lint` executados com 0 erros.
-- [ ] Endpoint `GET /tv3/platform-capabilities` validado para `limited`, `medium` e `advanced`.
-- [ ] Auditoria `@audit-fast` registrada em `.agent/features/fase-1-fundacao-abnt-metadados.md` e `verificador-documentacao` com `STATUS: APROVADO`.
-- [ ] Tabela de Rastreamento (Seção 1), `.agent/INICIALIZACAO.md` e relatório de sessão em `relatorios/` atualizados.
+- [x] `npx tsc -b --noEmit && npm run lint` executados com 0 erros.
+- [x] Endpoint `GET /tv3/platform-capabilities` validado para `limited`, `medium` e `advanced`.
+- [x] Auditoria `@audit-fast` registrada em `.agent/features/fase-1-fundacao-abnt-metadados.md` e `verificador-documentacao` com `STATUS: APROVADO`.
+- [x] Tabela de Rastreamento (Seção 1), `.agent/INICIALIZACAO.md` e relatório de sessão em `relatorios/` atualizados.
 
 ---
 
