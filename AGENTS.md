@@ -31,4 +31,4 @@
 | `.agent/subagents/` | Especificação e prompt do subagente `verificador-documentacao` |
 | `.agent/skills/` | Skills locais do projeto (`verificador-documentacao/SKILL.md`) |
 | `.agent/docs/` | Documentação consolidada do trabalho (enunciado, ideia, pitch Seminário 2, vídeos e transcrições/resumos) |
-| `relatorios/` | Fim de sessão (nunca commitar no Git) |
+| `relatorios/` | Fim de sessão (versionado neste projeto por decisão explícita da equipe) |

@@ -18,7 +18,7 @@ Implementar a fundação normativa e de dados da PoC **AdaptiveDTV+ AI** (Subfas
 ## 2. Não-Objetivos (Non-Goals)
 - [ ] Não instalar nem integrar a SDK `@google/genai` nem implementar `POST /api/orchestrate` (escopo da Fase 2).
 - [ ] Não implementar a interface visual da Bancada Broadcast, players Multiview ou janela externa `/?view=iot` (escopo da Fase 2).
-- [ ] Não commitar chaves reais (`.env.local`) nem arquivos binários pesados `.mp4` no repositório Git.
+- [x] Não commitar chaves reais (`.env.local`); os arquivos `public/videos/*.mp4` e `relatorios/` passaram a ser versionados no Git por decisão explícita da equipe em 2026-12-12 para facilitar o handoff da Fase 2.
 
 ## 3. UI/UX e Consistência Arquitetural
 - Fase focada em contratos de domínio, dados e camada HTTP/middleware.
@@ -46,8 +46,9 @@ Implementar a fundação normativa e de dados da PoC **AdaptiveDTV+ AI** (Subfas
 - `src/services/tv3CapabilitiesService.ts`
 - `src/services/broadcastMetadataService.ts`
 - `tests/fase-1.test.ts` *(suíte RBT Nível 2 e 3 via `node:test`, zero dependências externas)*
-- `.gitignore` *(conferido: já protegia `relatorios/` e `public/videos/*.mp4`)*
-- `public/videos/libertadores-2019-1080p.mp4` *(renomeado localmente a partir do arquivo original da Libertadores 2019; `golchelsea720p.mp4` preservado como fallback)*
+- `.gitignore` *(atualizado em 2026-12-12 por decisão da equipe para versionar `relatorios/` e `public/videos/*.mp4`)*
+- `public/videos/libertadores-2019-1080p.mp4` *(renomeado a partir do arquivo original da Libertadores 2019 e versionado no Git)*
+- `public/videos/golchelsea720p.mp4` *(preservado como fallback e versionado no Git)*
 
 ## 7. Matriz de Risco
 | Componente / Fluxo Afetado | Impacto | Mitigação |

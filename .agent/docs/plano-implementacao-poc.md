@@ -24,7 +24,7 @@
    - Executar a revisão diferencial de segurança (`@audit-fast` da skill `security-audit`) sobre os arquivos alterados e registrar o resultado na spec em `.agent/features/`.
    - Invocar o subagente somente leitura `verificador-documentacao` até obter `STATUS: APROVADO`.
    - Marcar a Fase como `Concluído` neste plano, na spec em `.agent/features/` e em [`.agent/INICIALIZACAO.md`](../INICIALIZACAO.md).
-   - Gerar o **Relatório de Sessão** em `relatorios/YYYY-MM/sessao-YYYY-MM-DD-fase-<N>-<slug>.md` (pasta local ignorada no Git, conforme `.agent/rules/reporting-policy.md`) resumindo o que foi entregue, validações executadas e estado de handoff para a próxima fase.
+   - Gerar o **Relatório de Sessão** em `relatorios/YYYY-MM/sessao-YYYY-MM-DD-fase-<N>-<slug>.md` (versionado neste repositório conforme `.agent/rules/reporting-policy.md` para facilitar o handoff) resumindo o que foi entregue, validações executadas e estado de handoff para a próxima fase.
 
 ---
 
@@ -136,7 +136,7 @@ Para garantir independência total entre a Fase 1 e a Fase 2, os módulos abaixo
 - [x] Criar `src/types/broadcast.ts` definindo a estrutura do manifesto de mídia e dos eventos temporais de metadados da emissora (`BroadcastManifest`, `BroadcastVideoSource`, `BroadcastSceneEvent`).
 - [x] Criar `src/types/orchestration.ts` definindo o contrato modular do "quebra-cabeça" (`VideoLayoutMode`: `'single_saving' | 'pip_hd' | 'multiview_uhd'`, `GraphicsOverlayMode`, `MultimodalMode`, `SensoryCommandPayload`, `OrchestrationRequest`, `OrchestrationPlan` e `SensoryBusMessage`).
 - [x] Criar `.env.example` na raiz documentando `GEMINI_API_KEY=` e variáveis opcionais do provedor alternativo (`ALT_LLM_API_KEY=`, `ALT_LLM_BASE_URL=`, `ALT_LLM_MODEL=`) sem valores sensíveis.
-- [x] Garantir que `public/videos/*.mp4` e `relatorios/` estejam protegidos no `.gitignore`.
+- [x] Disponibilizar `public/videos/*.mp4` e `relatorios/` versionados no repositório (por decisão explícita da equipe em 2026-12-12, mantendo apenas `*.local`, `dist/` e `node_modules/` no `.gitignore`).
 
 #### Subfase 1.2 — Presets dos 3 Receptores e Endpoint `GET /tv3/platform-capabilities`
 - [x] Criar `src/data/receiver-presets.ts` exportando os 3 objetos `PlatformCapabilities` completos e fiéis à ABNT NBR 25608:2025 / NBR 25609:2025 (`limited`, `medium`, `advanced`), conforme a Matriz Normativa da Seção 2.
