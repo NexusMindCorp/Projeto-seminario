@@ -39,5 +39,7 @@
 ---
 
 ## 3. Handoff para a Fase 3
-- Toda a PoC está executável em processo único via `npm run dev` (com chave opcional `GEMINI_API_KEY` em `.env.local` para modo `Gemini Live`, ou operando instantaneamente em `Contingência Local`).
+- Toda a PoC está executável em processo único via `npm run dev` (com `LLM_PRIMARY=gemini` usando `gemini-3.5-flash-lite`, backup automático em Ollama local `qwen2.5:3b` auto-iniciado no `npm run dev` e Camada 3 determinística).
+- Guia de setup para sincronização da equipe salvo em [`.agent/docs/guia-setup-ambiente.md`](../../.agent/docs/guia-setup-ambiente.md).
+- Commit principal da Fase 2 publicado em `origin/main` (`af7bf8c`).
 - Próximo passo: **Fase 3 (`3.1`)** — ensaio ponta a ponta dos 3 perfis lado a lado com `/?view=iot` e elaboração do roteiro cronometrado de 15 minutos em `.agent/docs/roteiro-apresentacao-seminario3.md`.
