@@ -60,7 +60,7 @@
         "momentum": "Equilibrado"
       },
       "secondaryCameraAvailable": true,
-      "secondaryOffsetSec": 36,
+      "secondaryOffsetSec": 0,
       "secondaryLabel": "Câmera Tática Alta",
       "editorialSensoryHint": {
         "lightColorHex": "#38BDF8",
@@ -86,8 +86,8 @@
         "momentum": "Pressão River Plate"
       },
       "secondaryCameraAvailable": true,
-      "secondaryOffsetSec": 46,
-      "secondaryLabel": "Câmera de Linha de Fundo",
+      "secondaryOffsetSec": 5,
+      "secondaryLabel": "Replay Instantâneo (-3s)",
       "editorialSensoryHint": {
         "lightColorHex": "#FB7185",
         "lightPattern": "pulse",
@@ -112,7 +112,7 @@
         "momentum": "Revisão Tática"
       },
       "secondaryCameraAvailable": true,
-      "secondaryOffsetSec": 4,
+      "secondaryOffsetSec": 8,
       "secondaryLabel": "Sinal Ao Vivo Original",
       "editorialSensoryHint": {
         "lightColorHex": "#38BDF8",
@@ -138,8 +138,8 @@
         "momentum": "Aceleração Flamengo"
       },
       "secondaryCameraAvailable": true,
-      "secondaryOffsetSec": 88,
-      "secondaryLabel": "Câmera Tática Alta",
+      "secondaryOffsetSec": 55,
+      "secondaryLabel": "Câmera Tática (-3s)",
       "editorialSensoryHint": {
         "lightColorHex": "#22C55E",
         "lightPattern": "steady",
@@ -164,8 +164,8 @@
         "momentum": "Explosão Rubro-Negra"
       },
       "secondaryCameraAvailable": true,
-      "secondaryOffsetSec": 94,
-      "secondaryLabel": "Câmera Atrás do Gol",
+      "secondaryOffsetSec": 63,
+      "secondaryLabel": "Replay Instantâneo (-3s)",
       "editorialSensoryHint": {
         "lightColorHex": "#EF4444",
         "lightPattern": "pulse",
@@ -190,7 +190,7 @@
         "momentum": "Reorganização Tática"
       },
       "secondaryCameraAvailable": true,
-      "secondaryOffsetSec": 62,
+      "secondaryOffsetSec": 66,
       "secondaryLabel": "Ângulo Principal do Ataque",
       "editorialSensoryHint": {
         "lightColorHex": "#F97316",
@@ -216,8 +216,8 @@
         "momentum": "Auge da Tensão"
       },
       "secondaryCameraAvailable": true,
-      "secondaryOffsetSec": 134,
-      "secondaryLabel": "Câmera de Fundo (Área)",
+      "secondaryOffsetSec": 108,
+      "secondaryLabel": "Câmera Tática (-3s)",
       "editorialSensoryHint": {
         "lightColorHex": "#F59E0B",
         "lightPattern": "steady",
@@ -242,8 +242,8 @@
         "momentum": "Clímax Máximo — Virada"
       },
       "secondaryCameraAvailable": true,
-      "secondaryOffsetSec": 134,
-      "secondaryLabel": "Replay Ângulo do Gol",
+      "secondaryOffsetSec": 126,
+      "secondaryLabel": "Replay Instantâneo (-3s)",
       "editorialSensoryHint": {
         "lightColorHex": "#DC2626",
         "lightPattern": "flash",

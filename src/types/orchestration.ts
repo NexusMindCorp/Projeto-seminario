@@ -40,6 +40,8 @@ export interface OrchestrationPlan {
   secondaryVideoQuality: 'disabled' | 'hd' | 'uhd'
   graphicsMode: GraphicsOverlayMode
   multimodalMode: MultimodalMode
+  aiHeadline: string
+  aiTacticalNote: string
   enabledPieces: string[]
   blockedPieces: string[]
   sensoryModule: SensoryCommandPayload

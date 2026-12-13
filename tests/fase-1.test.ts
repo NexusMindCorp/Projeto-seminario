@@ -97,6 +97,7 @@ describe('Fase 1 — Curadoria de Mídia e Metadados da Emissora (RBT Nível 2)'
     for (let i = 0; i < manifest.scenes.length; i += 1) {
       const current = manifest.scenes[i]
       assert.ok(current.endTimeSec > current.startTimeSec)
+      assert.ok(current.secondaryOffsetSec <= current.startTimeSec)
       assert.match(current.editorialSensoryHint.lightColorHex, /^#[0-9A-Fa-f]{6}$/)
       if (i > 0) {
         assert.equal(current.startTimeSec, manifest.scenes[i - 1].endTimeSec)
@@ -111,7 +112,8 @@ describe('Fase 1 — Curadoria de Mídia e Metadados da Emissora (RBT Nível 2)'
 
     const goalScene = resolveSceneAtTime(131)
     const secondaryTime = resolveSecondaryVideoTime(goalScene, 131, 158.31)
-    assert.equal(secondaryTime, 136)
+    assert.equal(secondaryTime, 128)
+    assert.ok(secondaryTime <= 131)
 
     const outroScene = resolveSceneAtTime(155)
     assert.equal(resolveSecondaryVideoTime(outroScene, 155, 158.31), 0)

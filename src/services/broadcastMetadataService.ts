@@ -35,7 +35,8 @@ export function resolveSceneAtTime(
 
 /**
  * Calcula o tempo alvo do fluxo secundário (`PiP` / `Multiview`) para a cena ativa,
- * mantendo o segundo player dentro da duração válida do vídeo.
+ * garantindo que o replay/câmera secundária nunca avance para o futuro (`<= primaryTimeSec`)
+ * e permaneça dentro da duração válida do vídeo.
  */
 export function resolveSecondaryVideoTime(
   scene: BroadcastSceneEvent,
@@ -46,9 +47,13 @@ export function resolveSecondaryVideoTime(
     return 0
   }
 
-  const elapsedInScene = Math.max(0, primaryTimeSec - scene.startTimeSec)
-  const target = scene.secondaryOffsetSec + elapsedInScene
+  const safePrimary = Number.isFinite(primaryTimeSec)
+    ? Math.max(0, primaryTimeSec)
+    : 0
+  const elapsedInScene = Math.max(0, safePrimary - scene.startTimeSec)
+  const rawTarget = Math.max(0, scene.secondaryOffsetSec + elapsedInScene)
+  const nonFutureTarget = Math.min(rawTarget, safePrimary)
   const maxDuration = Math.max(1, videoDurationSec - 0.5)
 
-  return target % maxDuration
+  return Math.min(nonFutureTarget, maxDuration)
 }
