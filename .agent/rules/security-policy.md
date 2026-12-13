@@ -17,3 +17,7 @@ always_on: true
 5. **Higiene de Produção e Auditoria:**
    - Remover logs de debug sensíveis antes de concluir.
    - Executar `@audit-fast` (skill `security-audit`) sobre o delta dos arquivos tocados ao concluir cada feature.
+6. **Segurança de Integrações LLM e Mensageria Cross-Window:**
+   - Manter chaves de API LLM (`GEMINI_API_KEY`, `ALT_LLM_API_KEY`) exclusivamente no lado Node (`vite.config.ts` via `loadEnv` sem prefixo `VITE_`), impondo limite de tamanho de corpo (ex.: `64 KB`) e allowlist de protocolo (`https:` ou `http://localhost|127.0.0.1`) contra SSRF.
+   - Validar toda saída estruturada da LLM contra limites físicos reais do receptor e faixas seguras (`#RRGGBB`, números finitos), atribuindo metadados de telemetria (`providerSource`, `latencyMs`) exclusivamente no servidor.
+   - Validar mensagens recebidas via `BroadcastChannel` / `localStorage` com type guard estrito antes de renderizar estilos dinâmicos e usar `noopener,noreferrer` em `window.open`.

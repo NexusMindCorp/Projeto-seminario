@@ -41,8 +41,8 @@
 | `2.2` | Runtime de Vídeo Adaptativo e Sincronização Multiview (`displayLayers[video]`) | Gianlucca Paiva | `Concluído` | `2026-12-13` | [`fase-2-orquestracao-ia-ginga-iot.md`](../features/fase-2-orquestracao-ia-ginga-iot.md) |
 | `2.3` | Camada Gráfica Modular (`displayLayers[graphics]`) e Bancada Broadcast | Gianlucca Paiva | `Concluído` | `2026-12-13` | [`fase-2-orquestracao-ia-ginga-iot.md`](../features/fase-2-orquestracao-ia-ginga-iot.md) |
 | `2.4` | Simulador Desacoplado de Atuadores da Sala (`?view=iot` via `BroadcastChannel`) | Gianlucca Paiva | `Concluído` | `2026-12-13` | [`fase-2-orquestracao-ia-ginga-iot.md`](../features/fase-2-orquestracao-ia-ginga-iot.md) |
-| **Fase 3** | **Validação Integrada e Roteiro Cronometrado da Apresentação** | **Gabriel Lineker & Gianlucca Paiva** | `Planejado` | — | [`fase-3-validacao-roteiro-apresentacao.md`](../features/fase-3-validacao-roteiro-apresentacao.md) |
-| `3.1` | Ensaio Ponta a Ponta dos 3 Perfis e Roteiro Síncrono (15 min) | Gabriel Lineker & Gianlucca Paiva | `Planejado` | — | [`fase-3-validacao-roteiro-apresentacao.md`](../features/fase-3-validacao-roteiro-apresentacao.md) |
+| **Fase 3** | **Validação Integrada e Roteiro Cronometrado da Apresentação** | **Gabriel Lineker & Gianlucca Paiva** | `Em Andamento` | — | [`fase-3-validacao-roteiro-apresentacao.md`](../features/fase-3-validacao-roteiro-apresentacao.md) |
+| `3.1` | Ensaio Ponta a Ponta dos 3 Perfis e Roteiro Síncrono (15 min) | Gabriel Lineker & Gianlucca Paiva | `Em Andamento` | — | [`fase-3-validacao-roteiro-apresentacao.md`](../features/fase-3-validacao-roteiro-apresentacao.md) |
 
 ---
 
@@ -209,10 +209,10 @@ Para garantir independência total entre a Fase 1 e a Fase 2, os módulos abaixo
 - **Especificação Vinculada:** [`.agent/features/fase-3-validacao-roteiro-apresentacao.md`](../features/fase-3-validacao-roteiro-apresentacao.md)
 
 #### Subfase 3.1 — Ensaio Ponta a Ponta dos 3 Perfis e Roteiro Síncrono (15 min)
-- [ ] Validar a jornada completa de demonstração ao vivo (abertura da janela `/?view=iot` lado a lado, execução do lance nos perfis Limitado, Médio e Avançado com Gemini Live e teste de contingência).
-- [ ] Elaborar `.agent/docs/roteiro-apresentacao-seminario3.md` seguindo o formato cronometrado do Seminário 2 (máximo estrito de **15 minutos**), contendo:
+- [x] Validar a jornada completa de demonstração ao vivo (abertura da janela `/?view=iot` lado a lado, execução do lance nos perfis Limitado, Médio e Avançado com Gemini Live e teste de contingência).
+- [x] Elaborar `.agent/docs/roteiro-apresentacao-seminario3.md` seguindo o formato cronometrado do Seminário 2 (máximo estrito de **15 minutos**), contendo:
   - Divisão equilibrada de falas entre Gabriel Lineker e Gianlucca Paiva;
   - Passo a passo exato de tela (o que clicar e o que apontar na UI em cada minuto);
   - Explicação objetiva da arquitetura, API ABNT NBR 25608:2025, lógica modular ("quebra-cabeça") com Google Gemini Structured Outputs e `BroadcastChannel`;
   - Transparência explícita exigida pelo enunciado sobre o que é real (fluxos de vídeo, metadados da emissora e inferência da IA) versus o que é simulado/mockado (endpoint de hardware do receptor, captura física multimodal e atuadores IoT).
-- [ ] Atualizar Tabela de Rastreamento (Seção 1), `.agent/INICIALIZACAO.md`, passar pelo `verificador-documentacao` (`STATUS: APROVADO`) e gerar relatório final de sessão em `relatorios/`.
+- [ ] Revisão conjunta do roteiro/slides e ensaio cronometrado com Gabriel Lineker para fechamento definitivo da Fase 3.

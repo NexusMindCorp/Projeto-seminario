@@ -18,7 +18,7 @@ always_on: true
 2. **`verbatimModuleSyntax` e `erasableSyntaxOnly`:**
    - Use `import type { ... }` para importações exclusivamente de tipos.
    - Evite recursos TS não apagáveis (como `enum` tradicional ou parameter properties em construtores); prefira `as const` objects e union types.
-3. **Nomenclatura:** Componentes React em `PascalCase` (`NomeComponente.tsx`), hooks customizados em `camelCase` prefixados com `use` (`useNomeHook.ts`), utilitários/serviços em `camelCase`.
+3. **Nomenclatura e Isomorfismo:** Componentes React em `PascalCase`, hooks customizados prefixados com `use` (`useTransmissaoAdaptativa`), utilitários/serviços em `camelCase`. Na Fase 2+, adotar identificadores de domínio/componentes em português claro, preservando estritamente em inglês os atributos normativos da ABNT NBR 25608:2025. Em serviços compartilhados entre testes Node (`tsconfig.node.json` sem DOM) e browser, usar `globalThis` em vez de `window`.
 
 ## Regras de React 19 e UI/UX
 1. **Regras de Hooks (`oxlint`):** Respeite estritamente `react/rules-of-hooks` e `react/only-export-components`.
