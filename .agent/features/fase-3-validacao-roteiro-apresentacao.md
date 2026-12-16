@@ -35,6 +35,7 @@ Executar o ensaio integrado da PoC nos 3 perfis de receptor com a janela externa
 - `.agent/INICIALIZACAO.md`
 - `relatorios/2026-12/sessao-2026-12-13-fase-3-validacao-roteiro.md`
 - `relatorios/2026-12/sessao-2026-12-16-fase-3-fechamento.md`
+- `relatorios/2026-12/sessao-2026-12-16-slides-visuais-e-validacao-final.md`
 - `README.md`
 
 ## 7. Matriz de Risco
