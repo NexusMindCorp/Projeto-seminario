@@ -30,6 +30,7 @@ Executar o ensaio integrado da PoC nos 3 perfis de receptor com a janela externa
 - `.agent/docs/slides-apresentacao-seminario3.md`
 - `.agent/docs/AdaptiveDTV+ AI - Apresentacao Seminario 3.pptx`
 - `.agent/docs/AdaptiveDTV+ AI - Apresentacao Seminario 3.pdf`
+- `.agent/docs/backup-slides/` (cópia integral de backup da versão textual anterior dos slides)
 - `.agent/docs/plano-implementacao-poc.md`
 - `.agent/INICIALIZACAO.md`
 - `relatorios/2026-12/sessao-2026-12-13-fase-3-validacao-roteiro.md`
