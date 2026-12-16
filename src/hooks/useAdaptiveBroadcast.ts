@@ -54,7 +54,9 @@ export function useTransmissaoAdaptativa() {
   const manifest = useMemo(() => getBroadcastManifest(), [])
   const primaryVideoRef = useRef<HTMLVideoElement | null>(null)
   const planCacheRef = useRef<Map<string, OrchestrationPlan>>(new Map())
-  const prefetchInFlightRef = useRef<Set<string>>(new Set())
+  const prefetchPromisesRef = useRef<Map<string, Promise<OrchestrationPlan>>>(
+    new Map(),
+  )
   const prefetchAbortControllerRef = useRef<AbortController | null>(null)
 
   const [profileId, setProfileId] = useState<ReceiverProfileId>('limited')
@@ -287,26 +289,33 @@ export function useTransmissaoAdaptativa() {
     }
 
     const controller = new AbortController()
+    let cancelled = false
 
     const run = async () => {
+      const inFlightPromise = prefetchPromisesRef.current.get(cacheKey)
       setOrchestrationStatus('loading')
       setOrchestrationError(null)
       try {
-        const nextPlan = await solicitarPlanoOrquestracao(
-          {
-            profileId,
-            platformCapabilities: effectiveCapabilities,
-            sceneEvent: activeScene,
-          },
-          {
-            forceFallback,
-            signal: controller.signal,
-          },
-        )
+        const nextPlan = inFlightPromise
+          ? await inFlightPromise
+          : await solicitarPlanoOrquestracao(
+              {
+                profileId,
+                platformCapabilities: effectiveCapabilities,
+                sceneEvent: activeScene,
+              },
+              {
+                forceFallback,
+                signal: controller.signal,
+              },
+            )
+        if (cancelled || controller.signal.aborted) {
+          return
+        }
         planCacheRef.current.set(cacheKey, nextPlan)
         applyPlan(nextPlan)
       } catch (error: unknown) {
-        if (controller.signal.aborted) {
+        if (cancelled || controller.signal.aborted) {
           return
         }
         if (error instanceof ErroRequisicaoOrquestrador) {
@@ -325,6 +334,7 @@ export function useTransmissaoAdaptativa() {
     void run()
 
     return () => {
+      cancelled = true
       controller.abort()
     }
     // Dependemos de activeSceneId (e não de currentTimeSec) para evitar flooding de API
@@ -342,18 +352,81 @@ export function useTransmissaoAdaptativa() {
   useEffect(() => {
     const controller = new AbortController()
     prefetchAbortControllerRef.current = controller
-    const inFlight = prefetchInFlightRef.current
+    const promisesMap = prefetchPromisesRef.current
 
     return () => {
       controller.abort()
       if (prefetchAbortControllerRef.current === controller) {
         prefetchAbortControllerRef.current = null
       }
-      inFlight.clear()
+      promisesMap.clear()
     }
   }, [profileId, effectiveCapabilities, capabilitiesStatus, forceFallback])
 
-  // 2c. Prefetch preditivo ~3.0s antes da transição de cena durante reprodução ativa
+  const prefetchSceneEvent = useCallback(
+    (targetScene: BroadcastSceneEvent) => {
+      if (capabilitiesStatus !== 'ready' || !effectiveCapabilities) {
+        return
+      }
+      const cacheKey = buildOrchestrationCacheKey(
+        profileId,
+        effectiveCapabilities.availableVolatileMemory,
+        targetScene.id,
+        forceFallback,
+      )
+      if (
+        planCacheRef.current.has(cacheKey) ||
+        prefetchPromisesRef.current.has(cacheKey)
+      ) {
+        return
+      }
+
+      const controller = prefetchAbortControllerRef.current
+      if (!controller || controller.signal.aborted) {
+        return
+      }
+
+      const promise = solicitarPlanoOrquestracao(
+        {
+          profileId,
+          platformCapabilities: effectiveCapabilities,
+          sceneEvent: targetScene,
+        },
+        {
+          forceFallback,
+          signal: controller.signal,
+        },
+      )
+        .then((prefetchedPlan) => {
+          if (!controller.signal.aborted) {
+            planCacheRef.current.set(cacheKey, prefetchedPlan)
+          }
+          return prefetchedPlan
+        })
+        .finally(() => {
+          if (prefetchPromisesRef.current.get(cacheKey) === promise) {
+            prefetchPromisesRef.current.delete(cacheKey)
+          }
+        })
+
+      // Evita unhandled rejection caso o prefetch seja oportunístico em background
+      void promise.catch(() => {})
+      prefetchPromisesRef.current.set(cacheKey, promise)
+    },
+    [capabilitiesStatus, effectiveCapabilities, forceFallback, profileId],
+  )
+
+  const prefetchSceneById = useCallback(
+    (sceneId: string) => {
+      const target = manifest.scenes.find((scene) => scene.id === sceneId)
+      if (target) {
+        prefetchSceneEvent(target)
+      }
+    },
+    [manifest.scenes, prefetchSceneEvent],
+  )
+
+  // 2c. Prefetch preditivo ~6.5s antes da transição de cena durante reprodução ativa
   useEffect(() => {
     if (
       !isPlaying ||
@@ -364,7 +437,7 @@ export function useTransmissaoAdaptativa() {
     }
 
     const remainingSec = activeScene.endTimeSec - currentTimeSec
-    if (remainingSec > 3.0 || remainingSec <= 0) {
+    if (remainingSec > 6.5 || remainingSec <= 0) {
       return
     }
 
@@ -380,48 +453,7 @@ export function useTransmissaoAdaptativa() {
       return
     }
 
-    const cacheKey = buildOrchestrationCacheKey(
-      profileId,
-      effectiveCapabilities.availableVolatileMemory,
-      nextScene.id,
-      forceFallback,
-    )
-    if (
-      planCacheRef.current.has(cacheKey) ||
-      prefetchInFlightRef.current.has(cacheKey)
-    ) {
-      return
-    }
-
-    const controller = prefetchAbortControllerRef.current
-    if (!controller || controller.signal.aborted) {
-      return
-    }
-
-    prefetchInFlightRef.current.add(cacheKey)
-
-    void solicitarPlanoOrquestracao(
-      {
-        profileId,
-        platformCapabilities: effectiveCapabilities,
-        sceneEvent: nextScene,
-      },
-      {
-        forceFallback,
-        signal: controller.signal,
-      },
-    )
-      .then((prefetchedPlan) => {
-        if (!controller.signal.aborted) {
-          planCacheRef.current.set(cacheKey, prefetchedPlan)
-        }
-      })
-      .catch(() => {
-        // Prefetch em background é oportunístico; erro é tratado na transição principal se necessário
-      })
-      .finally(() => {
-        prefetchInFlightRef.current.delete(cacheKey)
-      })
+    prefetchSceneEvent(nextScene)
   }, [
     isPlaying,
     capabilitiesStatus,
@@ -429,8 +461,7 @@ export function useTransmissaoAdaptativa() {
     activeScene,
     currentTimeSec,
     manifest.scenes,
-    profileId,
-    forceFallback,
+    prefetchSceneEvent,
   ])
 
   const selectProfile = useCallback(
@@ -663,6 +694,7 @@ export function useTransmissaoAdaptativa() {
     handleVideoTimeUpdate,
     dismissPostMatchStats,
     replayFromStart,
+    prefetchSceneById,
     lastMultimodalAction,
     triggerMultimodalCommand,
   }

@@ -289,6 +289,8 @@ export function BancadaTransmissao() {
                     key={jump.id}
                     type="button"
                     onClick={() => state.jumpToTime(jump.timeSec, true)}
+                    onMouseEnter={() => state.prefetchSceneById(jump.sceneId)}
+                    onFocus={() => state.prefetchSceneById(jump.sceneId)}
                     className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-sky-400 ${
                       isCurrent
                         ? 'border-sky-400/60 bg-[#1B2434] text-sky-100 shadow-xs'

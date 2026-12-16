@@ -47,6 +47,7 @@
 | **Feat `3.7`:** HUD via Voz/Gestos e Tabela Pós-Jogo de Estatísticas Reais | Gabriel Lineker | Concluído | Nível 2 | [`.agent/features/feat-hud-multimodal-e-estatisticas-finais.md`](features/feat-hud-multimodal-e-estatisticas-finais.md) |
 | **Feat `3.8`:** Integridade Pós-Jogo por Perfil e Resumo IA da Partida (Avançado) | Gabriel Lineker | Concluído | Nível 2 | [`.agent/features/feat-stats-perfil-e-resumo-ia.md`](features/feat-stats-perfil-e-resumo-ia.md) |
 | **Feat `3.9`:** Estilização Broadcast Studio Dark Mode e Ergonomia UI/UX | Gabriel Lineker | Concluído | Nível 1 | [`.agent/features/feat-estilizacao-broadcast-studio.md`](features/feat-estilizacao-broadcast-studio.md) |
+| **Fix `3.10`:** Sincronia Imediata IoT (Prefetch Compartilhado 6.5s e Resposta Rápida) | Gabriel Lineker | Concluído | Nível 2 | [`.agent/features/fix-sincronia-iot-prefetch.md`](features/fix-sincronia-iot-prefetch.md) |
 
 ---
 

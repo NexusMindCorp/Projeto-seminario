@@ -51,6 +51,7 @@
 | `3.7` | HUD via Voz/Gestos e Tabela Pós-Jogo de Estatísticas Reais | Gabriel Lineker | `Concluído` | `2026-12-16` | [`feat-hud-multimodal-e-estatisticas-finais.md`](../features/feat-hud-multimodal-e-estatisticas-finais.md) |
 | `3.8` | Integridade Pós-Jogo por Perfil e Resumo IA da Partida (Avançado) | Gabriel Lineker | `Concluído` | `2026-12-16` | [`feat-stats-perfil-e-resumo-ia.md`](../features/feat-stats-perfil-e-resumo-ia.md) |
 | `3.9` | Estilização Broadcast Studio Dark Mode e Ergonomia UI/UX | Gabriel Lineker | `Concluído` | `2026-12-16` | [`feat-estilizacao-broadcast-studio.md`](../features/feat-estilizacao-broadcast-studio.md) |
+| `3.10` | Sincronia Imediata IoT (Prefetch Compartilhado 6.5s e Resposta Rápida) | Gabriel Lineker | `Concluído` | `2026-12-16` | [`fix-sincronia-iot-prefetch.md`](../features/fix-sincronia-iot-prefetch.md) |
 
 ---
 
@@ -264,3 +265,7 @@ Para garantir independência total entre a Fase 1 e a Fase 2, os módulos abaixo
 - [x] Aplicar paleta tonal grafite de estúdio (`#0B0F17` / `#131A26` / `#1B2434`) e tipografia em Sentence Case mantendo `tabular-nums` apenas em telemetria.
 - [x] Adicionar marcadores de gol (`10s`, `67s`, `119s`) na timeline de `VideoLayer.tsx`, transformar `GraphicsLayer.tsx` em *Broadcast Scorebug* compacto e harmonizar `PostMatchStatsOverlay.tsx` + `BroadcastWorkbench.tsx`.
 - [x] Agrupar `TechnicalInspector.tsx` em abas compactas (`Decisão IA` | `Hardware ABNT`) com switches táteis e refinar luminária/termostato + log colapsável em `SmartRoomWindow.tsx`.
+
+#### Subfase 3.10 — Sincronia Imediata IoT (Prefetch Compartilhado 6.5s e Resposta Rápida)
+- [x] Ampliar *lookahead* para `6,5 s`, reaproveitar *promises* de *prefetch* em voo em `useAdaptiveBroadcast.ts` e pré-aquecer cena alvo no hover/foco dos atalhos em `BroadcastWorkbench.tsx`.
+- [x] Reduzir latência visual de transição (`duration-75` em `flash`, `duration-150` normal) em `SmartRoomWindow.tsx`.

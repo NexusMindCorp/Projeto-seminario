@@ -179,7 +179,9 @@ export function JanelaSalaInteligente() {
         {/* Grid dos 2 Atuadores Físicos Simulados */}
         <section
           aria-label="Estado dos atuadores da sala"
-          className="relative grid grid-cols-2 gap-3 overflow-hidden rounded-2xl border border-white/10 bg-[#0E141F] p-2.5 transition-all duration-500"
+          className={`relative grid grid-cols-2 gap-3 overflow-hidden rounded-2xl border border-white/10 bg-[#0E141F] p-2.5 transition-all ${
+            lampPattern === 'flash' ? 'duration-75' : 'duration-150'
+          }`}
           style={
             isActive
               ? {
@@ -192,7 +194,9 @@ export function JanelaSalaInteligente() {
           {isActive && (
             <div
               aria-hidden="true"
-              className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ${
+              className={`pointer-events-none absolute inset-0 transition-opacity ${
+                lampPattern === 'flash' ? 'duration-75' : 'duration-150'
+              } ${
                 lampPattern === 'flash' || lampPattern === 'pulse'
                   ? 'animate-pulse'
                   : ''
@@ -209,7 +213,9 @@ export function JanelaSalaInteligente() {
             {isActive && (
               <div
                 aria-hidden="true"
-                className={`pointer-events-none absolute inset-0 transition-all duration-500 ${
+                className={`pointer-events-none absolute inset-0 transition-all ${
+                  lampPattern === 'flash' ? 'duration-75' : 'duration-150'
+                } ${
                   lampPattern === 'pulse' ? 'animate-pulse' : ''
                 }`}
                 style={{
@@ -236,7 +242,9 @@ export function JanelaSalaInteligente() {
                   />
                 )}
                 <div
-                  className={`relative flex size-16 items-center justify-center rounded-full border-2 transition-all duration-300 ${
+                  className={`relative flex size-16 items-center justify-center rounded-full border-2 transition-all ${
+                    lampPattern === 'flash' ? 'duration-75' : 'duration-150'
+                  } ${
                     isActive && lampPattern === 'pulse' ? 'animate-pulse' : ''
                   }`}
                   style={{
