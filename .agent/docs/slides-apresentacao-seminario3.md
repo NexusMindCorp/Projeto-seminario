@@ -75,8 +75,8 @@ flowchart LR
 ## Slide 7 — Demonstração Ao Vivo (Tela Compartilhada)
 - **Roteiro na tela (`/` + `/?view=iot` lado a lado):**
   1. **Perfil 1 (Limitado, 38 MB):** Stream único econômico + Card leve + IoT em Standby.
-  2. **Perfil 2 (Médio, 95 MB):** `PiP HD` com clipe real do ângulo alternativo do gol + Comando de Voz (abaixo do vídeo) alternando foco.
-  3. **Perfil 3 (Avançado, 420 MB):** Contraste *Jogo Normal* (`58s`, tela única `16:9` limpa `single_saving`, sem janelinha atrasada) → clicar em *Disparar Momento do Gol (Virada)* (`119s`) ativa **Multiview Split UHD** com clipe real `Ângulo Atrás do Gol` + HUD completo + `flash` `#E31B23` + `18 °C boost`; destacar botão **`Ocultar HUD`** e controles multimodais abaixo do vídeo.
+  2. **Perfil 2 (Médio, 95 MB · `HD=1`):** `PiP HD` com **1 replay contínuo** do gol + **`Alternar Foco`** (troca destaque visual mantendo o **áudio sempre na transmissão principal**).
+  3. **Perfil 3 (Avançado, 420 MB · `UHD1=2`):** Contraste *Jogo Normal* (`58s`, tela única `16:9` limpa `single_saving`, sem janelinha atrasada) → clicar em *Disparar Momento do Gol (Virada)* (`119s`) ativa **Multiview Split UHD** (`Replay Multi-Ângulo (3 câmeras)`) + HUD completo + `flash` `#E31B23` + `18 °C boost`; **`Alternar Foco` / `Gesto`** trocam a janela em destaque enquanto **`Alternar Ângulo` / `Voz`** ciclam os **3 ângulos reais do gol (`1/3 → 2/3 → 3/3`)**, mantendo o **áudio sempre na transmissão principal** (e com botão **`Ocultar HUD`**).
   4. **Slider de Memória (`420 MB` → `32 MB`):** IA corta vídeo extra, HUD pesado e LEDs/ar-condicionado para proteger o receptor.
   5. **Inspetor JSON + Contingência:** comprovação ao vivo de `editorialSensoryHintSentToLlm: false`.
 
@@ -94,7 +94,7 @@ flowchart LR
 | Perfil 3 (`420 MB`) · Gol Virada | `1709 ms` | `multiview_uhd` | `full_broadcast_hud` | `#E31B23` · `flash` · `18 °C boost` |
 | Perfil 3 (`32 MB`) · Gol Virada | `1489 ms` | `single_saving` *(corte)* | `compact_card` | **Standby** *(corte por RAM)* |
 
-- **Qualidade:** `tsc`, `vite build` e `oxlint` com **0 erros**; **22/22 testes automatizados** (`node:test`) aprovados.
+- **Qualidade:** `tsc`, `vite build` e `oxlint` com **0 erros**; **23/23 testes automatizados** (`node:test`) aprovados.
 
 ---
 

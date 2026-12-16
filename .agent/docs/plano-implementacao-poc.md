@@ -47,6 +47,7 @@
 | `3.3` | Estabilização de Sincronia e Eliminação de Travamentos no 2º Player | Gabriel Lineker | `Concluído` | `2026-12-16` | [`fix-sincronia-replay-segundo-player.md`](../features/fix-sincronia-replay-segundo-player.md) |
 | `3.4` | Redesign Funcional do Multiview UHD e Alternância de Foco | Gabriel Lineker | `Concluído` | `2026-12-16` | [`fix-multiview-uhd-foco.md`](../features/fix-multiview-uhd-foco.md) |
 | `3.5` | Replays Reais por Gol, Remoção Pré-Gol e HUD Limpo Ocultável | Gabriel Lineker | `Concluído` | `2026-12-16` | [`fix-replays-reais-e-hud-limpo.md`](../features/fix-replays-reais-e-hud-limpo.md) |
+| `3.6` | Replays Encadeados Multi-Ângulo, Áudio Fixo, Retorno Foco e IoT | Gabriel Lineker | `Concluído` | `2026-12-16` | [`fix-replays-encadeados-foco-iot.md`](../features/fix-replays-encadeados-foco-iot.md) |
 
 ---
 
@@ -239,3 +240,9 @@ Para garantir independência total entre a Fase 1 e a Fase 2, os módulos abaixo
 - [x] Desabilitar `secondaryCameraAvailable` antes dos gols (`scene-01`, `scene-04`, `scene-07`, `scene-09`) e vincular `secondaryVideoSrc` nos gols em `src/data/broadcast-metadata.json` + `broadcastMetadataService.ts`.
 - [x] Limpar `VideoLayer.tsx` (remover box `Estúdio Multiview UHD`, ampliar palco `2.1fr_1fr`, botão `Ocultar HUD`), corrigir vazamento de `MOMENTUM` em `GraphicsLayer.tsx` e mover controles multimodais para faixa abaixo do vídeo em `BroadcastWorkbench.tsx`.
 - [x] Atualizar testes (`tests/fase-1.test.ts`), roteiro e slides (`.md`).
+
+#### Subfase 3.6 — Replays Encadeados Multi-Ângulo, Áudio Fixo, Retorno Foco e IoT
+- [x] Regerar `replay-gol1-borre.mp4` (`37–57s = 20s`), `replay-gol2-gabigol.mp4` (`91–107s = 16s`) e `replay-gol3-virada.mp4` (`129–148s = 19s`) sem áudio (`-an`) e com `-g 15`, encadeando os 3 ângulos reais de cada gol.
+- [x] Travar áudio fixo apenas na transmissão principal (`secondaryMuted = true`), eliminar conflito de `loop` nativo + `hard_seek` nos clipes dedicados e adicionar pré-aquecimento dos clipes.
+- [x] Zerar `swappedAngles` e `replayAngleIndex` imediatamente ao trocar `activeScene.id`, e diferenciar `Alternar Foco` (Médio e Avançado) de `Alternar Ângulo` (ciclo dos 3 ângulos reais no Avançado).
+- [x] Padronizar selo do provedor no modo Ativo e adicionar halo luminoso ambiente em `src/components/iot/SmartRoomWindow.tsx`.

@@ -138,8 +138,10 @@ describe('Fase 1 — Curadoria de Mídia e Metadados da Emissora (RBT Nível 2)'
     const loopedGoalTime = resolveSecondaryVideoTime(goalScene, 140, 158.31)
     assert.equal(
       loopedGoalTime,
-      Number(((140 - 119) % (19.05 - 0.3)).toFixed(3)),
+      Number(((140 - 119) % (19.02 - 0.3)).toFixed(3)),
     )
+    assert.equal(resolveSecondaryVideoTime(goalScene, 121, 158.31, 1), 8)
+    assert.equal(resolveSecondaryVideoTime(goalScene, 121, 158.31, 2), 13)
 
     const riverReplayScene = resolveSceneAtTime(39)
     assert.equal(riverReplayScene.id, 'scene-03-river-replay')
@@ -147,6 +149,35 @@ describe('Fase 1 — Curadoria de Mídia e Metadados da Emissora (RBT Nível 2)'
 
     const outroScene = resolveSceneAtTime(155)
     assert.equal(resolveSecondaryVideoTime(outroScene, 155, 158.31), 0)
+  })
+
+  it('valida 3 ângulos reais encadeados com startSec válido nos 3 gols', () => {
+    const manifest = getBroadcastManifest()
+    const goalIds = [
+      'scene-02-river-goal',
+      'scene-05-flamengo-equalizer',
+      'scene-08-flamengo-comeback-goal',
+    ]
+
+    for (const goalId of goalIds) {
+      const scene = manifest.scenes.find((item) => item.id === goalId)
+      assert.ok(scene, `Cena de gol ausente no manifesto: ${goalId}`)
+      assert.equal(scene.secondaryAngles?.length, 3)
+      assert.ok(
+        typeof scene.secondaryClipDurationSec === 'number' &&
+          scene.secondaryClipDurationSec > 1,
+      )
+
+      const clipDuration = scene.secondaryClipDurationSec
+      for (const angle of scene.secondaryAngles) {
+        assert.ok(angle.label.trim().length > 0)
+        assert.ok(angle.startSec >= 0)
+        assert.ok(
+          angle.startSec < clipDuration,
+          `${goalId} (${angle.label}): startSec=${angle.startSec} >= duration=${clipDuration}`,
+        )
+      }
+    }
   })
 })
 

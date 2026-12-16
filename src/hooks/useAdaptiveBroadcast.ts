@@ -92,7 +92,14 @@ export function useTransmissaoAdaptativa() {
   const [orchestrationReloadTick, setOrchestrationReloadTick] = useState(0)
   const [history, setHistory] = useState<OrchestrationLogEntry[]>([])
 
-  const [swappedAngles, setSwappedAngles] = useState(false)
+  const [focusOverride, setFocusOverride] = useState<{
+    sceneId: string
+    swapped: boolean
+  }>({ sceneId: '', swapped: false })
+  const [angleSelection, setAngleSelection] = useState<{
+    sceneId: string
+    index: number
+  }>({ sceneId: '', index: 0 })
   const [lastMultimodalAction, setLastMultimodalAction] =
     useState<MultimodalActionFeedback | null>(null)
 
@@ -100,6 +107,11 @@ export function useTransmissaoAdaptativa() {
     () => resolveSceneAtTime(currentTimeSec, manifest),
     [currentTimeSec, manifest],
   )
+
+  const swappedAngles =
+    focusOverride.sceneId === activeScene.id && focusOverride.swapped
+  const replayAngleIndex =
+    angleSelection.sceneId === activeScene.id ? angleSelection.index : 0
 
   // Debounce leve para o slider de memória não disparar flooding na API do Gemini
   useEffect(() => {
@@ -194,6 +206,7 @@ export function useTransmissaoAdaptativa() {
 
   // 2. Dispara POST /api/orchestrate apenas em mudanças reais de perfil, cena, memória efetiva, contexto ou fallback
   const activeSceneId = activeScene.id
+
   useEffect(() => {
     if (!effectiveCapabilities || capabilitiesStatus !== 'ready') {
       return
@@ -205,7 +218,7 @@ export function useTransmissaoAdaptativa() {
       setOrchestrationStatus('ready')
       setOrchestrationError(null)
       if (!nextPlan.secondaryVideoEnabled) {
-        setSwappedAngles(false)
+        setFocusOverride({ sceneId: activeScene.id, swapped: false })
       }
 
       const busMessage = montarMensagemSensorial(
@@ -411,7 +424,8 @@ export function useTransmissaoAdaptativa() {
       setSimulateVersionError(false)
       setMemoryOverrideMb(null)
       setDebouncedMemoryMb(null)
-      setSwappedAngles(false)
+      setFocusOverride({ sceneId: '', swapped: false })
+      setAngleSelection({ sceneId: '', index: 0 })
       setProfileId(nextProfile)
     },
     [isBusy, profileId],
@@ -458,12 +472,28 @@ export function useTransmissaoAdaptativa() {
   }, [])
 
   const toggleSwapAngles = useCallback(() => {
-    setSwappedAngles((prev) => !prev)
-  }, [])
+    setFocusOverride((prev) => ({
+      sceneId: activeSceneId,
+      swapped: prev.sceneId === activeSceneId ? !prev.swapped : true,
+    }))
+  }, [activeSceneId])
+
+  const cycleReplayAngle = useCallback(() => {
+    const angles = activeScene.secondaryAngles ?? []
+    if (angles.length <= 1) {
+      return null
+    }
+    const nextIndex = (replayAngleIndex + 1) % angles.length
+    setAngleSelection({ sceneId: activeSceneId, index: nextIndex })
+    return {
+      index: nextIndex,
+      label: angles[nextIndex]?.label ?? `Ângulo ${nextIndex + 1}`,
+    }
+  }, [activeScene.secondaryAngles, activeSceneId, replayAngleIndex])
 
   const triggerMultimodalCommand = useCallback(
     (
-      action: 'swap_angle' | 'jump_goal' | 'toggle_play',
+      action: 'cycle_angle' | 'swap_focus' | 'jump_goal' | 'toggle_play',
       channel: 'remote' | 'voice' | 'gesture',
     ) => {
       if (!plan) {
@@ -477,12 +507,30 @@ export function useTransmissaoAdaptativa() {
       }
 
       let label = ''
-      if (action === 'swap_angle') {
+      if (action === 'swap_focus') {
         if (plan.secondaryVideoEnabled) {
-          setSwappedAngles((prev) => !prev)
-          label = 'Alternar Ângulo de Câmera'
+          setFocusOverride((prev) => ({
+            sceneId: activeSceneId,
+            swapped: prev.sceneId === activeSceneId ? !prev.swapped : true,
+          }))
+          label = 'Alternar Foco (Principal ↔ Replay)'
         } else {
-          label = 'Alternar Ângulo (indisponível em stream único)'
+          label = 'Alternar Foco (indisponível em stream único)'
+        }
+      } else if (action === 'cycle_angle') {
+        const angles = activeScene.secondaryAngles ?? []
+        if (
+          plan.videoLayout === 'multiview_uhd' &&
+          plan.secondaryVideoEnabled &&
+          angles.length > 1
+        ) {
+          const nextIndex = (replayAngleIndex + 1) % angles.length
+          setAngleSelection({ sceneId: activeSceneId, index: nextIndex })
+          const angleLabel =
+            angles[nextIndex]?.label ?? `Ângulo ${nextIndex + 1}`
+          label = `Ângulo ${nextIndex + 1}/${angles.length}: ${angleLabel}`
+        } else {
+          label = 'Alternar Ângulo (disponível no Multiview durante o gol)'
         }
       } else if (action === 'jump_goal') {
         const goalJump =
@@ -502,7 +550,16 @@ export function useTransmissaoAdaptativa() {
         timestampIso: new Date().toISOString(),
       })
     },
-    [plan, manifest.quickJumps, jumpToTime, togglePlayPause, isPlaying],
+    [
+      plan,
+      activeSceneId,
+      activeScene.secondaryAngles,
+      replayAngleIndex,
+      manifest.quickJumps,
+      jumpToTime,
+      togglePlayPause,
+      isPlaying,
+    ],
   )
 
   return {
@@ -541,6 +598,8 @@ export function useTransmissaoAdaptativa() {
     togglePlayPause,
     swappedAngles,
     toggleSwapAngles,
+    replayAngleIndex,
+    cycleReplayAngle,
     lastMultimodalAction,
     triggerMultimodalCommand,
   }

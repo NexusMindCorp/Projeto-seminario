@@ -1,6 +1,7 @@
 import {
   AlertTriangle,
   ArrowLeftRight,
+  Camera,
   Eye,
   EyeOff,
   Film,
@@ -31,11 +32,13 @@ export interface VideoLayerProps {
   durationSec: number
   isPlaying: boolean
   swappedAngles: boolean
+  replayAngleIndex?: number
   onTimeUpdate: (timeSec: number) => void
   onLoadedMetadata: (durationSec: number) => void
   onPlayStateChange: (playing: boolean) => void
   onTogglePlayPause: () => void
   onSwapAngles: () => void
+  onCycleReplayAngle?: () => void
   children?: ReactNode
 }
 
@@ -55,15 +58,18 @@ export function CamadaVideo({
   durationSec,
   isPlaying,
   swappedAngles,
+  replayAngleIndex = 0,
   onTimeUpdate,
   onLoadedMetadata,
   onPlayStateChange,
   onTogglePlayPause,
   onSwapAngles,
+  onCycleReplayAngle,
   children,
 }: VideoLayerProps) {
   const secondaryVideoRef = useRef<HTMLVideoElement | null>(null)
   const lastSecondarySeekAtRef = useRef<number>(0)
+  const lastClipAngleKeyRef = useRef<string>('')
   const [useFallbackMedia, setUseFallbackMedia] = useState(false)
   const [mediaUnavailable, setMediaUnavailable] = useState(false)
   const [isMuted, setIsMuted] = useState(false)
@@ -82,8 +88,43 @@ export function CamadaVideo({
   const isMultiview = videoLayout === 'multiview_uhd' && showSecondaryPlayer
   const isPip = videoLayout === 'pip_hd' && showSecondaryPlayer
 
-  const primaryMuted = isMuted || (showSecondaryPlayer && swappedAngles)
-  const secondaryMuted = isMuted || !showSecondaryPlayer || !swappedAngles
+  const angles = activeScene.secondaryAngles
+  const hasMultipleAngles = Boolean(angles && angles.length > 1)
+  const safeAngleIndex =
+    angles && angles.length > 0
+      ? Math.max(0, replayAngleIndex) % angles.length
+      : 0
+  const activeAngle =
+    angles && angles.length > 0 ? angles[safeAngleIndex] : undefined
+
+  // Áudio permanece sempre exclusivo da transmissão principal, mesmo ao alternar foco
+  const primaryMuted = isMuted
+  const secondaryMuted = true
+
+  // Pré-aquece os clipes dedicados de replay no cache HTTP do navegador uma única vez
+  useEffect(() => {
+    if (typeof window === 'undefined') {
+      return
+    }
+    const uniqueUrls = new Set<string>()
+    for (const scene of manifest.scenes) {
+      if (scene.secondaryVideoSrc) {
+        uniqueUrls.add(scene.secondaryVideoSrc)
+      }
+    }
+    if (uniqueUrls.size === 0) {
+      return
+    }
+
+    const controller = new AbortController()
+    for (const src of uniqueUrls) {
+      void fetch(src, { signal: controller.signal }).catch(() => {})
+    }
+
+    return () => {
+      controller.abort()
+    }
+  }, [manifest])
 
   // Coerência de áudio ao alternar foco (PiP HD e Multiview UHD) ou acionar Mute global
   useEffect(() => {
@@ -95,36 +136,104 @@ export function CamadaVideo({
     if (secondary) {
       secondary.muted = secondaryMuted
     }
-  }, [
-    isMuted,
-    primaryMuted,
-    primaryVideoRef,
-    secondaryMuted,
-    showSecondaryPlayer,
-    swappedAngles,
-  ])
+  }, [primaryMuted, primaryVideoRef, secondaryMuted])
 
-  // Sincronização suave do 2º elemento <video> (rate_nudge contínuo + cooldown de hard_seek)
+  // Sincronização do 2º elemento <video>: loop nativo fluido em clipes dedicados;
+  // rate_nudge + cooldown apenas quando o secundário reutiliza o vídeo principal.
   useEffect(() => {
     const primary = primaryVideoRef.current
     const secondary = secondaryVideoRef.current
     if (!primary || !secondary || !showSecondaryPlayer) {
+      lastClipAngleKeyRef.current = ''
       return
     }
 
-    const syncSecondary = (forceHardSeek = false) => {
-      const secondaryMediaDuration = activeScene.secondaryVideoSrc
-        ? (activeScene.secondaryClipDurationSec ??
+    const syncPlayPauseAndRate = () => {
+      if (
+        Math.abs(secondary.playbackRate - primary.playbackRate) >
+        PLAYBACK_RATE_TOLERANCE
+      ) {
+        secondary.playbackRate = primary.playbackRate
+      }
+
+      if (primary.paused && !secondary.paused) {
+        secondary.pause()
+      } else if (
+        !primary.paused &&
+        secondary.paused &&
+        secondary.readyState >= 2
+      ) {
+        void secondary.play().catch(() => {})
+      }
+    }
+
+    if (activeScene.secondaryVideoSrc) {
+      const angleStartSec =
+        activeScene.secondaryAngles?.[safeAngleIndex]?.startSec ?? 0
+      const clipAngleKey = `${activeScene.id}:${safeAngleIndex}`
+
+      const applyAngleStart = () => {
+        if (secondary.readyState >= 1) {
+          secondary.currentTime = angleStartSec
+          lastClipAngleKeyRef.current = clipAngleKey
+        }
+        syncPlayPauseAndRate()
+      }
+
+      const handleExplicitSeek = () => {
+        const secondaryMediaDuration =
+          activeScene.secondaryClipDurationSec ??
           (Number.isFinite(secondary.duration) && secondary.duration > 1
             ? secondary.duration
-            : durationSec))
-        : Number.isFinite(primary.duration) && primary.duration > 1
+            : durationSec)
+        const targetTime = resolveSecondaryVideoTime(
+          activeScene,
+          primary.currentTime,
+          secondaryMediaDuration,
+          safeAngleIndex,
+        )
+        if (secondary.readyState >= 1) {
+          secondary.currentTime = targetTime
+        }
+        syncPlayPauseAndRate()
+      }
+
+      if (lastClipAngleKeyRef.current !== clipAngleKey) {
+        applyAngleStart()
+      } else {
+        syncPlayPauseAndRate()
+      }
+
+      primary.addEventListener('play', syncPlayPauseAndRate)
+      primary.addEventListener('pause', syncPlayPauseAndRate)
+      primary.addEventListener('ratechange', syncPlayPauseAndRate)
+      primary.addEventListener('seeking', handleExplicitSeek)
+      primary.addEventListener('seeked', handleExplicitSeek)
+      secondary.addEventListener('loadedmetadata', applyAngleStart)
+      secondary.addEventListener('canplay', syncPlayPauseAndRate)
+
+      return () => {
+        primary.removeEventListener('play', syncPlayPauseAndRate)
+        primary.removeEventListener('pause', syncPlayPauseAndRate)
+        primary.removeEventListener('ratechange', syncPlayPauseAndRate)
+        primary.removeEventListener('seeking', handleExplicitSeek)
+        primary.removeEventListener('seeked', handleExplicitSeek)
+        secondary.removeEventListener('loadedmetadata', applyAngleStart)
+        secondary.removeEventListener('canplay', syncPlayPauseAndRate)
+      }
+    }
+
+    lastClipAngleKeyRef.current = ''
+    const syncSecondary = (forceHardSeek = false) => {
+      const secondaryMediaDuration =
+        Number.isFinite(primary.duration) && primary.duration > 1
           ? primary.duration
           : durationSec
       const targetTime = resolveSecondaryVideoTime(
         activeScene,
         primary.currentTime,
         secondaryMediaDuration,
+        safeAngleIndex,
       )
 
       if (secondary.readyState >= 1) {
@@ -201,7 +310,13 @@ export function CamadaVideo({
       secondary.removeEventListener('loadedmetadata', handleSoftSync)
       secondary.removeEventListener('canplay', handleSoftSync)
     }
-  }, [activeScene, durationSec, primaryVideoRef, showSecondaryPlayer])
+  }, [
+    activeScene,
+    durationSec,
+    primaryVideoRef,
+    safeAngleIndex,
+    showSecondaryPlayer,
+  ])
 
   const handleVideoError = () => {
     if (!useFallbackMedia) {
@@ -279,6 +394,16 @@ export function CamadaVideo({
             >
               <ArrowLeftRight className="size-3" />
               Alternar Foco
+            </button>
+          )}
+          {isMultiview && hasMultipleAngles && angles && onCycleReplayAngle && (
+            <button
+              type="button"
+              onClick={onCycleReplayAngle}
+              className="inline-flex items-center gap-1 rounded border border-emerald-500/40 bg-emerald-950/60 px-2 py-0.5 text-[11px] font-medium tabular-nums text-emerald-200 transition hover:border-emerald-400 hover:bg-emerald-900/60 focus-visible:outline-2 focus-visible:outline-emerald-400"
+            >
+              <Camera className="size-3" />
+              {`Alternar Ângulo (${safeAngleIndex + 1}/${angles.length})`}
             </button>
           )}
           <button
@@ -393,8 +518,11 @@ export function CamadaVideo({
               />
               <div className="pointer-events-none absolute top-1.5 left-1.5 inline-flex items-center gap-1 rounded bg-black/80 px-1.5 py-0.5 font-mono text-[10px] font-medium text-emerald-300">
                 <Layers className="size-2.5" />
-                {isMultiview ? 'UHD CAM 2 · ' : 'PiP HD · '}
-                {activeScene.secondaryLabel}
+                {isMultiview
+                  ? activeAngle && angles
+                    ? `UHD CAM 2 · ${safeAngleIndex + 1}/${angles.length} ${activeAngle.label}`
+                    : `UHD CAM 2 · ${activeScene.secondaryLabel}`
+                  : `PiP HD · ${activeScene.secondaryLabel}`}
               </div>
             </div>
           )}

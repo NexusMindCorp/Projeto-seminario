@@ -40,6 +40,11 @@ export interface SceneKeyMetrics {
   momentum: string
 }
 
+export interface ReplayAngleSegment {
+  label: string
+  startSec: number
+}
+
 export interface BroadcastSceneEvent {
   id: string
   startTimeSec: number
@@ -53,6 +58,7 @@ export interface BroadcastSceneEvent {
   secondaryCameraAvailable: boolean
   secondaryVideoSrc?: string
   secondaryClipDurationSec?: number
+  secondaryAngles?: ReplayAngleSegment[]
   secondaryOffsetSec: number
   secondaryLabel: string
   editorialSensoryHint: EditorialSensoryHint

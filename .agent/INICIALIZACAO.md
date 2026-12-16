@@ -43,6 +43,7 @@
 | **Fix `3.3`:** Estabilização de Sincronia e Eliminação de Travamentos no 2º Player | Gabriel Lineker | Concluído | Nível 2 | [`.agent/features/fix-sincronia-replay-segundo-player.md`](features/fix-sincronia-replay-segundo-player.md) |
 | **Fix `3.4`:** Redesign Funcional do Multiview UHD e Alternância de Foco | Gabriel Lineker | Concluído | Nível 1 | [`.agent/features/fix-multiview-uhd-foco.md`](features/fix-multiview-uhd-foco.md) |
 | **Fix `3.5`:** Replays Reais por Gol, Remoção Pré-Gol e HUD Limpo Ocultável | Gabriel Lineker | Concluído | Nível 2 | [`.agent/features/fix-replays-reais-e-hud-limpo.md`](features/fix-replays-reais-e-hud-limpo.md) |
+| **Fix `3.6`:** Replays Encadeados Multi-Ângulo, Áudio Fixo, Retorno Foco e IoT | Gabriel Lineker | Concluído | Nível 2 | [`.agent/features/fix-replays-encadeados-foco-iot.md`](features/fix-replays-encadeados-foco-iot.md) |
 
 ---
 

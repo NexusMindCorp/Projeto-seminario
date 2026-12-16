@@ -45,6 +45,19 @@ function formatarSeloProvedor(source: SensoryBusMessage['providerSource']): {
   }
 }
 
+function aplicarAlphaHex(
+  cor: string,
+  intensidade: number,
+  maximoPct: number,
+): string {
+  if (!/^#[0-9a-fA-F]{6}$/.test(cor)) {
+    return cor
+  }
+  const clamped = Math.max(0, Math.min(100, intensidade))
+  const alpha = Math.round((clamped / 100) * (maximoPct / 100) * 255)
+  return `${cor}${alpha.toString(16).padStart(2, '0')}`
+}
+
 export function JanelaSalaInteligente() {
   const [messages, setMessages] = useState<SensoryBusMessage[]>(() => {
     const initial = lerUltimaMensagemSensorial()
@@ -69,6 +82,12 @@ export function JanelaSalaInteligente() {
   const lampPattern = isActive && latest ? latest.payload.lightPattern : 'steady'
   const acTemp = isActive && latest ? latest.payload.targetTemperatureC : 23
   const acMode = isActive && latest ? latest.payload.acMode : 'eco'
+  const providerBadge = latest
+    ? formatarSeloProvedor(latest.providerSource)
+    : null
+  const glowStrong = aplicarAlphaHex(lampColor, lampIntensity, 28)
+  const glowSoft = aplicarAlphaHex(lampColor, lampIntensity, 14)
+  const borderGlow = aplicarAlphaHex(lampColor, lampIntensity, 40)
 
   return (
     <div className="min-h-screen bg-zinc-950 p-4 text-zinc-100">
@@ -113,18 +132,22 @@ export function JanelaSalaInteligente() {
                 Aguardando comando da janela principal do Receptor TV 3.0.
               </span>
             </div>
-          ) : isActive ? (
+          ) : isActive && providerBadge ? (
             <div className="space-y-1">
-              <div className="flex items-center justify-between font-mono text-[10px] text-emerald-300">
+              <div className="flex items-center justify-between gap-2 font-mono text-[10px] text-emerald-300">
                 <span>MÓDULO SENSORIAL ATIVO ({latest.profileId.toUpperCase()})</span>
-                <span>{latest.providerSource}</span>
+                <span
+                  className={`rounded border px-1.5 py-0.5 text-[9px] font-semibold ${providerBadge.className}`}
+                >
+                  {providerBadge.label}
+                </span>
               </div>
               <p className="font-semibold text-zinc-100">{latest.sceneTitle}</p>
               <p className="text-[11px] text-emerald-200/80">
                 {latest.payload.reason}
               </p>
             </div>
-          ) : (
+          ) : providerBadge ? (
             <div className="space-y-1">
               <div className="flex items-center justify-between gap-2 font-mono text-[10px]">
                 <span className="inline-flex items-center gap-1.5 text-amber-300">
@@ -132,27 +155,47 @@ export function JanelaSalaInteligente() {
                   STANDBY ({latest.profileId.toUpperCase()})
                 </span>
                 <span
-                  className={`rounded border px-1.5 py-0.5 text-[9px] font-semibold ${
-                    formatarSeloProvedor(latest.providerSource).className
-                  }`}
+                  className={`rounded border px-1.5 py-0.5 text-[9px] font-semibold ${providerBadge.className}`}
                 >
-                  {formatarSeloProvedor(latest.providerSource).label}
+                  {providerBadge.label}
                 </span>
               </div>
               <p className="text-[11px] text-zinc-400">
                 {latest.payload.reason}
               </p>
             </div>
-          )}
+          ) : null}
         </section>
 
         {/* Grid dos 2 Atuadores Físicos Simulados */}
         <section
           aria-label="Estado dos atuadores da sala"
-          className="grid grid-cols-2 gap-3"
+          className="relative grid grid-cols-2 gap-3 overflow-hidden rounded-2xl border border-zinc-800/80 bg-zinc-950/60 p-2 transition-all duration-500"
+          style={
+            isActive
+              ? {
+                  borderColor: borderGlow,
+                  boxShadow: `0 0 ${Math.round(14 + (lampIntensity / 100) * 26)}px ${glowSoft}`,
+                }
+              : undefined
+          }
         >
+          {isActive && (
+            <div
+              aria-hidden="true"
+              className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ${
+                lampPattern === 'flash' || lampPattern === 'pulse'
+                  ? 'animate-pulse'
+                  : ''
+              }`}
+              style={{
+                background: `radial-gradient(circle at 25% 45%, ${glowStrong} 0%, ${glowSoft} 42%, transparent 75%)`,
+              }}
+            />
+          )}
+
           {/* Atuador 1: Lâmpada Inteligente RGB */}
-          <div className="flex flex-col items-center justify-between rounded-xl border border-zinc-800 bg-zinc-900/70 p-4 text-center">
+          <div className="relative z-10 flex flex-col items-center justify-between rounded-xl border border-zinc-800 bg-zinc-900/85 p-4 text-center">
             <span className="font-mono text-[10px] font-semibold text-zinc-400 uppercase">
               Lâmpada RGB
             </span>
@@ -196,7 +239,7 @@ export function JanelaSalaInteligente() {
           </div>
 
           {/* Atuador 2: Ar-Condicionado Smart */}
-          <div className="flex flex-col items-center justify-between rounded-xl border border-zinc-800 bg-zinc-900/70 p-4 text-center">
+          <div className="relative z-10 flex flex-col items-center justify-between rounded-xl border border-zinc-800 bg-zinc-900/85 p-4 text-center">
             <span className="font-mono text-[10px] font-semibold text-zinc-400 uppercase">
               Ar-Condicionado
             </span>

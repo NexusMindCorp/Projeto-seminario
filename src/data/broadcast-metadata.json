@@ -87,9 +87,14 @@
       },
       "secondaryCameraAvailable": true,
       "secondaryVideoSrc": "/videos/replay-gol1-borre.mp4",
-      "secondaryClipDurationSec": 12.01,
+      "secondaryClipDurationSec": 20.02,
+      "secondaryAngles": [
+        { "label": "Câmera Tática Alta", "startSec": 0 },
+        { "label": "Câmera Lateral de Campo", "startSec": 9 },
+        { "label": "Câmera Atrás do Gol", "startSec": 16 }
+      ],
       "secondaryOffsetSec": 0,
-      "secondaryLabel": "Ângulo Alternativo do Gol",
+      "secondaryLabel": "Replay Multi-Ângulo (3 câmeras)",
       "editorialSensoryHint": {
         "lightColorHex": "#FB7185",
         "lightPattern": "pulse",
@@ -167,9 +172,14 @@
       },
       "secondaryCameraAvailable": true,
       "secondaryVideoSrc": "/videos/replay-gol2-gabigol.mp4",
-      "secondaryClipDurationSec": 12.05,
+      "secondaryClipDurationSec": 16.02,
+      "secondaryAngles": [
+        { "label": "Câmera Tática Alta", "startSec": 0 },
+        { "label": "Câmera Lateral de Campo", "startSec": 5 },
+        { "label": "Câmera Atrás da Rede", "startSec": 10 }
+      ],
       "secondaryOffsetSec": 0,
-      "secondaryLabel": "Ângulo Alternativo do Gol",
+      "secondaryLabel": "Replay Multi-Ângulo (3 câmeras)",
       "editorialSensoryHint": {
         "lightColorHex": "#EF4444",
         "lightPattern": "pulse",
@@ -247,9 +257,14 @@
       },
       "secondaryCameraAvailable": true,
       "secondaryVideoSrc": "/videos/replay-gol3-virada.mp4",
-      "secondaryClipDurationSec": 19.05,
+      "secondaryClipDurationSec": 19.02,
+      "secondaryAngles": [
+        { "label": "Câmera Lateral de Campo", "startSec": 0 },
+        { "label": "Câmera Atrás do Gol (Alta)", "startSec": 6 },
+        { "label": "Câmera Atrás da Rede", "startSec": 11 }
+      ],
       "secondaryOffsetSec": 0,
-      "secondaryLabel": "Ângulo Atrás do Gol",
+      "secondaryLabel": "Replay Multi-Ângulo (3 câmeras)",
       "editorialSensoryHint": {
         "lightColorHex": "#DC2626",
         "lightPattern": "flash",

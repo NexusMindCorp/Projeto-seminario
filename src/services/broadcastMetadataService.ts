@@ -36,13 +36,14 @@ export function resolveSceneAtTime(
 /**
  * Calcula o tempo alvo do fluxo secundário (`PiP` / `Multiview`) para a cena ativa.
  * Quando há clipe dedicado (`secondaryVideoSrc`), aplica loop contínuo dentro da
- * duração real do clipe; caso contrário, mantém a trava `<= primaryTimeSec`
- * dentro da duração válida do vídeo principal.
+ * duração real do clipe a partir do ângulo selecionado (`angleIndex`); caso contrário,
+ * mantém a trava `<= primaryTimeSec` dentro da duração válida do vídeo principal.
  */
 export function resolveSecondaryVideoTime(
   scene: BroadcastSceneEvent,
   primaryTimeSec: number,
   videoDurationSec: number,
+  angleIndex = 0,
 ): number {
   if (!scene.secondaryCameraAvailable) {
     return 0
@@ -59,7 +60,11 @@ export function resolveSecondaryVideoTime(
         ? scene.secondaryClipDurationSec
         : videoDurationSec
     const safeLoopSpan = Math.max(1, clipDur - 0.3)
-    const loopedTime = (scene.secondaryOffsetSec + elapsedInScene) % safeLoopSpan
+    const safeAngleIndex =
+      Number.isInteger(angleIndex) && angleIndex >= 0 ? angleIndex : 0
+    const angleStart = scene.secondaryAngles?.[safeAngleIndex]?.startSec ?? 0
+    const loopedTime =
+      (scene.secondaryOffsetSec + angleStart + elapsedInScene) % safeLoopSpan
     return Number(loopedTime.toFixed(3))
   }
 

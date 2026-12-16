@@ -72,11 +72,13 @@ export function BancadaTransmissao() {
             durationSec={state.durationSec}
             isPlaying={state.isPlaying}
             swappedAngles={state.swappedAngles}
+            replayAngleIndex={state.replayAngleIndex}
             onTimeUpdate={state.setCurrentTimeSec}
             onLoadedMetadata={state.setDurationSec}
             onPlayStateChange={state.setIsPlaying}
             onTogglePlayPause={state.togglePlayPause}
             onSwapAngles={state.toggleSwapAngles}
+            onCycleReplayAngle={state.cycleReplayAngle}
           >
             <CamadaGrafica
               activeScene={state.activeScene}
@@ -130,16 +132,16 @@ export function BancadaTransmissao() {
                 </button>
               )}
 
-              {multimodalMode !== 'remote_only' && (
+              {multimodalMode === 'voice' && (
                 <>
                   <button
                     type="button"
                     onClick={() =>
-                      state.triggerMultimodalCommand('swap_angle', 'voice')
+                      state.triggerMultimodalCommand('swap_focus', 'voice')
                     }
                     className="rounded border border-sky-500/50 bg-sky-500/15 px-2.5 py-1 text-[11px] font-medium text-sky-200 transition hover:bg-sky-500/25 focus-visible:outline-2 focus-visible:outline-sky-400"
                   >
-                    Simular Voz: Alternar Ângulo
+                    Simular Voz: Alternar Foco
                   </button>
                   <button
                     type="button"
@@ -154,15 +156,35 @@ export function BancadaTransmissao() {
               )}
 
               {multimodalMode === 'voice_and_gesture' && (
-                <button
-                  type="button"
-                  onClick={() =>
-                    state.triggerMultimodalCommand('swap_angle', 'gesture')
-                  }
-                  className="rounded border border-emerald-500/50 bg-emerald-500/15 px-2.5 py-1 text-[11px] font-medium text-emerald-200 transition hover:bg-emerald-500/25 focus-visible:outline-2 focus-visible:outline-emerald-400"
-                >
-                  Simular Gesto: Trocar Foco
-                </button>
+                <>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      state.triggerMultimodalCommand('cycle_angle', 'voice')
+                    }
+                    className="rounded border border-sky-500/50 bg-sky-500/15 px-2.5 py-1 text-[11px] font-medium text-sky-200 transition hover:bg-sky-500/25 focus-visible:outline-2 focus-visible:outline-sky-400"
+                  >
+                    Simular Voz: Alternar Ângulo
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      state.triggerMultimodalCommand('jump_goal', 'voice')
+                    }
+                    className="rounded border border-sky-500/50 bg-sky-500/15 px-2.5 py-1 text-[11px] font-medium text-sky-200 transition hover:bg-sky-500/25 focus-visible:outline-2 focus-visible:outline-sky-400"
+                  >
+                    Simular Voz: Ir ao Gol
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      state.triggerMultimodalCommand('swap_focus', 'gesture')
+                    }
+                    className="rounded border border-emerald-500/50 bg-emerald-500/15 px-2.5 py-1 text-[11px] font-medium text-emerald-200 transition hover:bg-emerald-500/25 focus-visible:outline-2 focus-visible:outline-emerald-400"
+                  >
+                    Simular Gesto: Trocar Foco
+                  </button>
+                </>
               )}
             </div>
 
