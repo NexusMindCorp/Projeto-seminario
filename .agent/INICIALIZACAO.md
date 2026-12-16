@@ -42,6 +42,7 @@
 | **Fix `3.2`:** Calibragem de Timestamps dos Gols e Prefetch Preditivo da IA | Gabriel Lineker | Concluído | Nível 2 | [`.agent/features/fix-calibragem-gols-prefetch-ia.md`](features/fix-calibragem-gols-prefetch-ia.md) |
 | **Fix `3.3`:** Estabilização de Sincronia e Eliminação de Travamentos no 2º Player | Gabriel Lineker | Concluído | Nível 2 | [`.agent/features/fix-sincronia-replay-segundo-player.md`](features/fix-sincronia-replay-segundo-player.md) |
 | **Fix `3.4`:** Redesign Funcional do Multiview UHD e Alternância de Foco | Gabriel Lineker | Concluído | Nível 1 | [`.agent/features/fix-multiview-uhd-foco.md`](features/fix-multiview-uhd-foco.md) |
+| **Fix `3.5`:** Replays Reais por Gol, Remoção Pré-Gol e HUD Limpo Ocultável | Gabriel Lineker | Concluído | Nível 2 | [`.agent/features/fix-replays-reais-e-hud-limpo.md`](features/fix-replays-reais-e-hud-limpo.md) |
 
 ---
 

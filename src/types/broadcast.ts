@@ -51,6 +51,8 @@ export interface BroadcastSceneEvent {
   tacticalSummary: string
   keyMetrics: SceneKeyMetrics
   secondaryCameraAvailable: boolean
+  secondaryVideoSrc?: string
+  secondaryClipDurationSec?: number
   secondaryOffsetSec: number
   secondaryLabel: string
   editorialSensoryHint: EditorialSensoryHint

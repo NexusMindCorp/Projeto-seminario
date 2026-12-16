@@ -1,11 +1,12 @@
 import {
   AlertTriangle,
   ArrowLeftRight,
+  Eye,
+  EyeOff,
   Film,
   Layers,
   Pause,
   Play,
-  Radio,
   Volume2,
   VolumeX,
 } from 'lucide-react'
@@ -66,6 +67,7 @@ export function CamadaVideo({
   const [useFallbackMedia, setUseFallbackMedia] = useState(false)
   const [mediaUnavailable, setMediaUnavailable] = useState(false)
   const [isMuted, setIsMuted] = useState(false)
+  const [hudVisible, setHudVisible] = useState(true)
 
   const activeSource = useFallbackMedia
     ? manifest.fallbackVideo
@@ -111,14 +113,18 @@ export function CamadaVideo({
     }
 
     const syncSecondary = (forceHardSeek = false) => {
-      const effectiveDuration =
-        Number.isFinite(primary.duration) && primary.duration > 1
+      const secondaryMediaDuration = activeScene.secondaryVideoSrc
+        ? (activeScene.secondaryClipDurationSec ??
+          (Number.isFinite(secondary.duration) && secondary.duration > 1
+            ? secondary.duration
+            : durationSec))
+        : Number.isFinite(primary.duration) && primary.duration > 1
           ? primary.duration
           : durationSec
       const targetTime = resolveSecondaryVideoTime(
         activeScene,
         primary.currentTime,
-        effectiveDuration,
+        secondaryMediaDuration,
       )
 
       if (secondary.readyState >= 1) {
@@ -232,27 +238,20 @@ export function CamadaVideo({
   const primarySlotClassName = isMultiview
     ? swappedAngles
       ? 'col-start-1 row-start-2 md:col-start-2 md:row-start-1 relative aspect-video w-full overflow-hidden rounded-lg border border-emerald-500/40 bg-black'
-      : 'col-start-1 row-start-1 md:col-start-1 md:row-start-1 md:row-span-2 relative aspect-video w-full overflow-hidden rounded-lg border border-sky-500/50 bg-black'
+      : 'col-start-1 row-start-1 md:col-start-1 md:row-start-1 relative aspect-video w-full overflow-hidden rounded-lg border border-sky-500/50 bg-black'
     : isPip && swappedAngles
       ? 'absolute right-3 bottom-3 z-20 aspect-video w-[34%] max-w-[260px] min-w-[160px] overflow-hidden rounded-lg border border-sky-400/70 bg-black shadow-2xl'
       : 'relative h-full w-full overflow-hidden bg-black'
 
   const secondarySlotClassName = isMultiview
     ? swappedAngles
-      ? 'col-start-1 row-start-1 md:col-start-1 md:row-start-1 md:row-span-2 relative aspect-video w-full overflow-hidden rounded-lg border border-sky-500/50 bg-black'
+      ? 'col-start-1 row-start-1 md:col-start-1 md:row-start-1 relative aspect-video w-full overflow-hidden rounded-lg border border-sky-500/50 bg-black'
       : 'col-start-1 row-start-2 md:col-start-2 md:row-start-1 relative aspect-video w-full overflow-hidden rounded-lg border border-emerald-500/40 bg-black'
     : isPip
       ? swappedAngles
         ? 'relative h-full w-full overflow-hidden bg-black'
         : 'absolute right-3 bottom-3 z-20 aspect-video w-[34%] max-w-[260px] min-w-[160px] overflow-hidden rounded-lg border border-sky-400/70 bg-black shadow-2xl'
       : 'hidden'
-
-  const focusedCameraLabel = swappedAngles
-    ? activeScene.secondaryLabel
-    : 'Sinal Principal · Ao Vivo'
-  const secondaryWindowLabel = swappedAngles
-    ? 'Sinal Principal · Ao Vivo'
-    : activeScene.secondaryLabel
 
   return (
     <section
@@ -282,6 +281,24 @@ export function CamadaVideo({
               Alternar Foco
             </button>
           )}
+          <button
+            type="button"
+            onClick={() => setHudVisible((prev) => !prev)}
+            aria-pressed={!hudVisible}
+            className="inline-flex items-center gap-1 rounded border border-zinc-700 bg-zinc-800/80 px-2 py-0.5 text-[11px] font-medium text-zinc-200 transition hover:border-zinc-500 hover:bg-zinc-700 focus-visible:outline-2 focus-visible:outline-sky-400"
+          >
+            {hudVisible ? (
+              <>
+                <EyeOff className="size-3" />
+                Ocultar HUD
+              </>
+            ) : (
+              <>
+                <Eye className="size-3" />
+                Mostrar HUD
+              </>
+            )}
+          </button>
           <span className="font-mono text-[11px] tabular-nums text-zinc-400">
             {activeSource.resolution} · {formatarTimecode(currentTimeSec)} /{' '}
             {formatarTimecode(durationSec)}
@@ -316,15 +333,17 @@ export function CamadaVideo({
             </div>
           </div>
 
-          <div className="pointer-events-none absolute inset-0 z-10">
-            {children}
-          </div>
+          {hudVisible && (
+            <div className="pointer-events-none absolute inset-0 z-10">
+              {children}
+            </div>
+          )}
         </div>
       ) : (
         <div
           className={
             isMultiview
-              ? 'grid grid-cols-1 items-start gap-2.5 bg-zinc-950 p-2.5 md:grid-cols-[1.6fr_1fr] md:grid-rows-[auto_auto]'
+              ? 'grid grid-cols-1 items-center gap-2 bg-zinc-950 p-2 md:grid-cols-[2.1fr_1fr]'
               : 'relative aspect-video w-full bg-black'
           }
         >
@@ -365,7 +384,8 @@ export function CamadaVideo({
             <div className={secondarySlotClassName}>
               <video
                 ref={secondaryVideoRef}
-                src={activeSource.src}
+                src={activeScene.secondaryVideoSrc ?? activeSource.src}
+                loop={Boolean(activeScene.secondaryVideoSrc)}
                 muted={secondaryMuted}
                 playsInline
                 preload="auto"
@@ -379,68 +399,18 @@ export function CamadaVideo({
             </div>
           )}
 
-          {/* Painel de Contexto da Câmera Secundária (coluna 2, linha 2 no Multiview UHD) */}
-          {isMultiview && (
-            <div className="col-start-1 row-start-3 rounded-lg border border-zinc-800 bg-zinc-900/90 p-3 text-xs md:col-start-2 md:row-start-2">
-              <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold text-emerald-400 uppercase">
-                  <Radio className="size-3" />
-                  Estúdio Multiview UHD
-                </span>
-                <span
-                  className={`inline-flex items-center gap-1 rounded px-1.5 py-0.5 font-mono text-[10px] ${
-                    isMuted
-                      ? 'bg-zinc-800 text-zinc-400'
-                      : 'bg-sky-500/15 text-sky-300'
-                  }`}
-                >
-                  {isMuted ? (
-                    <VolumeX className="size-2.5" />
-                  ) : (
-                    <Volume2 className="size-2.5" />
-                  )}
-                  {isMuted ? 'Mute global' : 'Áudio no foco'}
-                </span>
-              </div>
-
-              <div className="mt-2 space-y-1 font-mono text-[11px]">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-zinc-500">FOCO PRINCIPAL</span>
-                  <span className="truncate font-semibold text-sky-300">
-                    {focusedCameraLabel}
-                  </span>
-                </div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-zinc-500">JANELA SECUNDÁRIA</span>
-                  <span className="truncate text-emerald-300">
-                    {secondaryWindowLabel}
-                  </span>
-                </div>
-              </div>
-
-              <button
-                type="button"
-                onClick={onSwapAngles}
-                className="mt-2.5 inline-flex w-full items-center justify-center gap-1.5 rounded-md border border-sky-500/40 bg-sky-500/15 px-2.5 py-1.5 text-[11px] font-medium text-sky-100 transition hover:border-sky-400 hover:bg-sky-500/25 focus-visible:outline-2 focus-visible:outline-sky-400"
-              >
-                <ArrowLeftRight className="size-3.5" />
-                {swappedAngles
-                  ? 'Voltar para Sinal Principal'
-                  : 'Trazer para Foco Principal'}
-              </button>
+          {/* Camada displayLayers[graphics] sempre sobre o vídeo em foco 16:9 */}
+          {hudVisible && (
+            <div
+              className={
+                isMultiview
+                  ? 'pointer-events-none relative z-10 col-start-1 row-start-1 aspect-video w-full md:col-start-1 md:row-start-1'
+                  : 'pointer-events-none absolute inset-0 z-10'
+              }
+            >
+              {children}
             </div>
           )}
-
-          {/* Camada displayLayers[graphics] sempre sobre o vídeo em foco 16:9 */}
-          <div
-            className={
-              isMultiview
-                ? 'pointer-events-none relative z-10 col-start-1 row-start-1 aspect-video w-full md:col-start-1 md:row-start-1 md:row-span-2'
-                : 'pointer-events-none absolute inset-0 z-10'
-            }
-          >
-            {children}
-          </div>
         </div>
       )}
 

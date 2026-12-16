@@ -2,8 +2,11 @@ import {
   Clock,
   ExternalLink,
   FastForward,
+  Hand,
   History,
+  Mic,
   RadioTower,
+  TvMinimal,
 } from 'lucide-react'
 import { useTransmissaoAdaptativa } from '../../hooks/useAdaptiveBroadcast.ts'
 import { CamadaGrafica } from '../tv/GraphicsLayer.tsx'
@@ -12,6 +15,7 @@ import { InspetorTecnico } from './TechnicalInspector.tsx'
 
 export function BancadaTransmissao() {
   const state = useTransmissaoAdaptativa()
+  const multimodalMode = state.plan?.multimodalMode ?? 'remote_only'
 
   const handleOpenSmartRoom = () => {
     window.open(
@@ -79,10 +83,96 @@ export function BancadaTransmissao() {
               plan={state.plan}
               isLoading={state.orchestrationStatus === 'loading'}
               isPlanSynced={state.isPlanSynced}
-              lastMultimodalAction={state.lastMultimodalAction}
-              onTriggerMultimodal={state.triggerMultimodalCommand}
             />
           </CamadaVideo>
+
+          {/* Faixa compacta de estúdio: Módulo Multimodal Ativo fora do palco de vídeo */}
+          <section
+            aria-label="Módulo Multimodal Ativo"
+            className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-zinc-800 bg-zinc-900/70 px-3.5 py-2.5"
+          >
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-mono text-[10px] font-semibold tracking-wide text-zinc-400 uppercase">
+                Módulo Multimodal Ativo
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded border border-zinc-700 bg-zinc-950/80 px-2 py-0.5 font-mono text-[10px] font-semibold text-zinc-200">
+                {multimodalMode === 'remote_only' && (
+                  <>
+                    <TvMinimal className="size-3 text-zinc-400" />
+                    CONTROLE REMOTO
+                  </>
+                )}
+                {multimodalMode === 'voice' && (
+                  <>
+                    <Mic className="size-3 text-sky-400" />
+                    VOZ ATIVA
+                  </>
+                )}
+                {multimodalMode === 'voice_and_gesture' && (
+                  <>
+                    <Hand className="size-3 text-emerald-400" />
+                    VOZ + GESTOS
+                  </>
+                )}
+              </span>
+
+              <span className="h-3.5 w-px bg-zinc-700" aria-hidden="true" />
+
+              {multimodalMode === 'remote_only' && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    state.triggerMultimodalCommand('toggle_play', 'remote')
+                  }
+                  className="rounded border border-zinc-700 bg-zinc-800/90 px-2.5 py-1 text-[11px] font-medium text-zinc-200 transition hover:border-zinc-500 hover:bg-zinc-700 focus-visible:outline-2 focus-visible:outline-sky-400"
+                >
+                  Simular D-Pad: Play/Pause
+                </button>
+              )}
+
+              {multimodalMode !== 'remote_only' && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      state.triggerMultimodalCommand('swap_angle', 'voice')
+                    }
+                    className="rounded border border-sky-500/50 bg-sky-500/15 px-2.5 py-1 text-[11px] font-medium text-sky-200 transition hover:bg-sky-500/25 focus-visible:outline-2 focus-visible:outline-sky-400"
+                  >
+                    Simular Voz: Alternar Ângulo
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      state.triggerMultimodalCommand('jump_goal', 'voice')
+                    }
+                    className="rounded border border-sky-500/50 bg-sky-500/15 px-2.5 py-1 text-[11px] font-medium text-sky-200 transition hover:bg-sky-500/25 focus-visible:outline-2 focus-visible:outline-sky-400"
+                  >
+                    Simular Voz: Ir ao Gol
+                  </button>
+                </>
+              )}
+
+              {multimodalMode === 'voice_and_gesture' && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    state.triggerMultimodalCommand('swap_angle', 'gesture')
+                  }
+                  className="rounded border border-emerald-500/50 bg-emerald-500/15 px-2.5 py-1 text-[11px] font-medium text-emerald-200 transition hover:bg-emerald-500/25 focus-visible:outline-2 focus-visible:outline-emerald-400"
+                >
+                  Simular Gesto: Trocar Foco
+                </button>
+              )}
+            </div>
+
+            {state.lastMultimodalAction && (
+              <span className="rounded bg-zinc-800 px-2 py-0.5 font-mono text-[10px] text-amber-300">
+                [{state.lastMultimodalAction.channel.toUpperCase()}]{' '}
+                {state.lastMultimodalAction.command}
+              </span>
+            )}
+          </section>
 
           {/* Barra de Atalhos Rápidos da Apresentação + Metadados da Cena */}
           <section className="rounded-xl border border-zinc-800 bg-zinc-900/70 p-3.5">

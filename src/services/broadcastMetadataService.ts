@@ -34,9 +34,10 @@ export function resolveSceneAtTime(
 }
 
 /**
- * Calcula o tempo alvo do fluxo secundário (`PiP` / `Multiview`) para a cena ativa,
- * garantindo que o replay/câmera secundária nunca avance para o futuro (`<= primaryTimeSec`)
- * e permaneça dentro da duração válida do vídeo.
+ * Calcula o tempo alvo do fluxo secundário (`PiP` / `Multiview`) para a cena ativa.
+ * Quando há clipe dedicado (`secondaryVideoSrc`), aplica loop contínuo dentro da
+ * duração real do clipe; caso contrário, mantém a trava `<= primaryTimeSec`
+ * dentro da duração válida do vídeo principal.
  */
 export function resolveSecondaryVideoTime(
   scene: BroadcastSceneEvent,
@@ -51,6 +52,17 @@ export function resolveSecondaryVideoTime(
     ? Math.max(0, primaryTimeSec)
     : 0
   const elapsedInScene = Math.max(0, safePrimary - scene.startTimeSec)
+
+  if (scene.secondaryVideoSrc) {
+    const clipDur =
+      scene.secondaryClipDurationSec && scene.secondaryClipDurationSec > 1
+        ? scene.secondaryClipDurationSec
+        : videoDurationSec
+    const safeLoopSpan = Math.max(1, clipDur - 0.3)
+    const loopedTime = (scene.secondaryOffsetSec + elapsedInScene) % safeLoopSpan
+    return Number(loopedTime.toFixed(3))
+  }
+
   const rawTarget = Math.max(0, scene.secondaryOffsetSec + elapsedInScene)
   const nonFutureTarget = Math.min(rawTarget, safePrimary)
   const maxDuration = Math.max(1, videoDurationSec - 0.5)

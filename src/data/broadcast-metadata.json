@@ -59,9 +59,9 @@
         "xgDelta": "+0.08 xG",
         "momentum": "Equilibrado"
       },
-      "secondaryCameraAvailable": true,
+      "secondaryCameraAvailable": false,
       "secondaryOffsetSec": 0,
-      "secondaryLabel": "Câmera Tática Alta",
+      "secondaryLabel": "Indisponível em Jogo Normal",
       "editorialSensoryHint": {
         "lightColorHex": "#38BDF8",
         "lightPattern": "steady",
@@ -86,8 +86,10 @@
         "momentum": "Pressão River Plate"
       },
       "secondaryCameraAvailable": true,
-      "secondaryOffsetSec": 7,
-      "secondaryLabel": "Replay Instantâneo (-3s)",
+      "secondaryVideoSrc": "/videos/replay-gol1-borre.mp4",
+      "secondaryClipDurationSec": 12.01,
+      "secondaryOffsetSec": 0,
+      "secondaryLabel": "Ângulo Alternativo do Gol",
       "editorialSensoryHint": {
         "lightColorHex": "#FB7185",
         "lightPattern": "pulse",
@@ -112,7 +114,7 @@
         "momentum": "Revisão Tática"
       },
       "secondaryCameraAvailable": true,
-      "secondaryOffsetSec": 10,
+      "secondaryOffsetSec": 8,
       "secondaryLabel": "Sinal Ao Vivo Original",
       "editorialSensoryHint": {
         "lightColorHex": "#38BDF8",
@@ -137,9 +139,9 @@
         "xgDelta": "+0.14 xG",
         "momentum": "Aceleração Flamengo"
       },
-      "secondaryCameraAvailable": true,
-      "secondaryOffsetSec": 54,
-      "secondaryLabel": "Câmera Tática (-3s)",
+      "secondaryCameraAvailable": false,
+      "secondaryOffsetSec": 0,
+      "secondaryLabel": "Indisponível em Jogo Normal",
       "editorialSensoryHint": {
         "lightColorHex": "#22C55E",
         "lightPattern": "steady",
@@ -164,8 +166,10 @@
         "momentum": "Explosão Rubro-Negra"
       },
       "secondaryCameraAvailable": true,
-      "secondaryOffsetSec": 64,
-      "secondaryLabel": "Replay Instantâneo (-3s)",
+      "secondaryVideoSrc": "/videos/replay-gol2-gabigol.mp4",
+      "secondaryClipDurationSec": 12.05,
+      "secondaryOffsetSec": 0,
+      "secondaryLabel": "Ângulo Alternativo do Gol",
       "editorialSensoryHint": {
         "lightColorHex": "#EF4444",
         "lightPattern": "pulse",
@@ -190,8 +194,8 @@
         "momentum": "Reorganização Tática"
       },
       "secondaryCameraAvailable": true,
-      "secondaryOffsetSec": 67,
-      "secondaryLabel": "Ângulo Principal do Ataque",
+      "secondaryOffsetSec": 65,
+      "secondaryLabel": "Sinal Ao Vivo Original",
       "editorialSensoryHint": {
         "lightColorHex": "#F97316",
         "lightPattern": "steady",
@@ -215,9 +219,9 @@
         "xgDelta": "+0.22 xG",
         "momentum": "Auge da Tensão"
       },
-      "secondaryCameraAvailable": true,
-      "secondaryOffsetSec": 108,
-      "secondaryLabel": "Câmera Tática (-3s)",
+      "secondaryCameraAvailable": false,
+      "secondaryOffsetSec": 0,
+      "secondaryLabel": "Indisponível na Transição",
       "editorialSensoryHint": {
         "lightColorHex": "#F59E0B",
         "lightPattern": "steady",
@@ -242,8 +246,10 @@
         "momentum": "Clímax Máximo — Virada"
       },
       "secondaryCameraAvailable": true,
-      "secondaryOffsetSec": 116,
-      "secondaryLabel": "Replay Instantâneo (-3s)",
+      "secondaryVideoSrc": "/videos/replay-gol3-virada.mp4",
+      "secondaryClipDurationSec": 19.05,
+      "secondaryOffsetSec": 0,
+      "secondaryLabel": "Ângulo Atrás do Gol",
       "editorialSensoryHint": {
         "lightColorHex": "#DC2626",
         "lightPattern": "flash",

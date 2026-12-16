@@ -88,6 +88,22 @@ describe('Fase 1 — Curadoria de Mídia e Metadados da Emissora (RBT Nível 2)'
     )
     assert.equal(fs.existsSync(primaryDiskPath), true)
     assert.equal(fs.existsSync(fallbackDiskPath), true)
+
+    for (const scene of manifest.scenes) {
+      if (scene.secondaryVideoSrc) {
+        assert.equal(scene.secondaryVideoSrc.includes('#'), false)
+        const secondaryDiskPath = path.join(
+          process.cwd(),
+          'public',
+          scene.secondaryVideoSrc.replace(/^\//, ''),
+        )
+        assert.equal(
+          fs.existsSync(secondaryDiskPath),
+          true,
+          `Arquivo secundário ausente em disco: ${secondaryDiskPath}`,
+        )
+      }
+    }
   })
 
   it('cobre a linha temporal contínua sem lacunas e resolve cenas e offsets corretamente', () => {
@@ -105,15 +121,29 @@ describe('Fase 1 — Curadoria de Mídia e Metadados da Emissora (RBT Nível 2)'
     }
 
     assert.equal(resolveSceneAtTime(-5).id, 'scene-01-river-buildup')
-    assert.equal(resolveSceneAtTime(58).id, 'scene-04-flamengo-buildup-1')
+    const normalScene = resolveSceneAtTime(58)
+    assert.equal(normalScene.id, 'scene-04-flamengo-buildup-1')
+    assert.equal(normalScene.secondaryCameraAvailable, false)
+    assert.equal(resolveSecondaryVideoTime(normalScene, 58, 158.31), 0)
+
     assert.equal(resolveSceneAtTime(67).id, 'scene-05-flamengo-equalizer')
     assert.equal(resolveSceneAtTime(119).id, 'scene-08-flamengo-comeback-goal')
     assert.equal(resolveSceneAtTime(999).id, 'scene-09-match-summary')
 
     const goalScene = resolveSceneAtTime(121)
-    const secondaryTime = resolveSecondaryVideoTime(goalScene, 121, 158.31)
-    assert.equal(secondaryTime, 118)
-    assert.ok(secondaryTime <= 121)
+    assert.equal(goalScene.secondaryCameraAvailable, true)
+    assert.equal(goalScene.secondaryVideoSrc, '/videos/replay-gol3-virada.mp4')
+    assert.equal(resolveSecondaryVideoTime(goalScene, 121, 158.31), 2)
+
+    const loopedGoalTime = resolveSecondaryVideoTime(goalScene, 140, 158.31)
+    assert.equal(
+      loopedGoalTime,
+      Number(((140 - 119) % (19.05 - 0.3)).toFixed(3)),
+    )
+
+    const riverReplayScene = resolveSceneAtTime(39)
+    assert.equal(riverReplayScene.id, 'scene-03-river-replay')
+    assert.equal(resolveSecondaryVideoTime(riverReplayScene, 39, 158.31), 10)
 
     const outroScene = resolveSceneAtTime(155)
     assert.equal(resolveSecondaryVideoTime(outroScene, 155, 158.31), 0)

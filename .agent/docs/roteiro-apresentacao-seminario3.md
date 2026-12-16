@@ -41,15 +41,15 @@
 2. **`07:20–08:20` — Perfil 2 (`medium`, Smart TV 4K 95 MB):**
    - **Ação:** Clicar em **Perfil 2 · Médio** (mesmo lance do gol). Clicar em **"Simular Voz: Alternar Ângulo"** (ou **Alternar Foco**).
    - **O que apontar:**
-     - A IA acopla **`PiP HD`** (2º `<video>` real em replay instantâneo `-3 s` no canto inferior direito), `Placar Tático Expandido` e módulo de **Voz**.
-     - Ao acionar o comando de voz simulado, o foco troca ao vivo entre o sinal principal e o PiP mantendo o áudio da narração.
+     - A IA acopla **`PiP HD`** (2º `<video>` real exibindo o clipe do ângulo alternativo exclusivo do gol no canto inferior direito), `Placar Tático Expandido` e módulo de **Voz**.
+     - Ao acionar o comando de voz simulado (abaixo do vídeo), o foco troca ao vivo entre o sinal principal e o PiP mantendo o áudio da narração.
      - Sala IoT continua em **STANDBY** (`sensoryEffectTypes: []`).
 3. **`08:20–09:50` — Perfil 3 (`advanced`, Smart TV 8K 420 MB) — Jogo Normal vs. Gol da Virada:**
    - **Ação:** Clicar em **Perfil 3 · Avançado**, depois clicar em **Ir para Jogo Normal (`58s`)** e em seguida em **Disparar Momento do Gol (Virada) (`119s`)**.
    - **O que apontar:**
-     - Em **Jogo Normal (`58s`)**, a IA escolhe autonomamente `pip_hd` + luz moderada (`pulse`, `22 °C`, `cool`), economizando recursos.
-     - Ao entrar no **Gol da Virada (`119s`)**, a mesma aplicação escala sozinha para **`Multiview Split UHD`** (2 fluxos sincronizados lado a lado), **`HUD Broadcast Completo`**, **Voz + Gestos** e dispara na janela externa `/?view=iot` **`SENSORY_UPDATE · GEMINI LIVE`** com luz vermelha `#E31B23` em `flash` e ar-condicionado em `18 °C · MODO BOOST`.
-     - Abrir o box **"Ver Entrada → JSON Gerado pela IA"** e mostrar `editorialSensoryHintSentToLlm: false`: a IA sintetizou manchete, cor, padrão e temperatura sem nenhuma cola pré-programada.
+     - Em **Jogo Normal (`58s`)**, a TV permanece em **tela única `16:9` limpa** (`single_saving`, sem janelinha atrasada pré-gol), com luz moderada (`pulse`, `22 °C`, `cool`), economizando recursos.
+     - Ao clicar em **Disparar Momento do Gol (Virada) (`119s`)**, a mesma aplicação escala autonomamente para **`Multiview Split UHD`** (2 fluxos `16:9` sincronizados lado a lado exibindo o clipe real **`Ângulo Atrás do Gol`**), **`HUD Broadcast Completo`**, controles multimodais (**Voz + Gestos**) posicionados na faixa compacta **abaixo do vídeo** (sem poluir a imagem) e dispara na janela externa `/?view=iot` **`SENSORY_UPDATE · GEMINI LIVE`** com luz vermelha `#E31B23` em `flash` e ar-condicionado em `18 °C · MODO BOOST`.
+     - Mostrar o botão opcional **`Ocultar HUD`** na barra da TV (que recolhe a sobreposição tática mantendo os controles multimodais acessíveis abaixo do player) e abrir o box **"Ver Entrada → JSON Gerado pela IA"** confirmando `editorialSensoryHintSentToLlm: false`: a IA sintetizou manchete, cor, padrão e temperatura sem nenhuma cola pré-programada.
 4. **`09:50–10:45` — Trade-off Dinâmico de Memória (`420 MB` → `32 MB`):**
    - **Ação:** Ainda no **Perfil 3**, arrastar o slider **Memória Volátil Disponível** para **`32 MB`**.
    - **O que apontar:**
@@ -62,7 +62,7 @@
 
 ## 4. Evidências Reais dos Retornos da IA (`gemini-3.5-flash-lite`)
 
-Dados capturados ao vivo em **2026-12-13** via `orquestrarRequisicao` (`POST /api/orchestrate`) sem envio de `editorialSensoryHint` *(nota histórica: evidências do Gol da Virada coletadas originalmente no timestamp `129s`, antes da recalibragem quadro a quadro para `119s`)*:
+Dados capturados ao vivo em **2026-12-13** via `orquestrarRequisicao` (`POST /api/orchestrate`) sem envio de `editorialSensoryHint` *(nota histórica: evidências coletadas na versão anterior do manifesto — com o Gol da Virada originalmente em `129s` e `pip_hd` antes da recalibragem para `119s` e da limpeza de `Jogo Normal`)*:
 
 | Cenário Executado | Fonte / Latência | Vídeo (`CamadaVideo`) | Gráficos (`CamadaGrafica`) | Multimodal | Sala IoT (`/?view=iot`) | Manchete Sintetizada pela IA (`aiHeadline`) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -86,7 +86,7 @@ Dados capturados ao vivo em **2026-12-13** via `orquestrarRequisicao` (`POST /ap
 ### Fluxo ponta a ponta em processo único (`npm run dev`)
 1. **Descoberta Normativa (Fase 1):**
    - `tv3MockPlugin` (`src/server/tv3MockPlugin.ts`) expõe `GET /tv3/platform-capabilities?profile=limited|medium|advanced`, validando o cabeçalho `Accept-Version: 2.0` e devolvendo `404 / code: 107` se ausente/simulado.
-   - `broadcastMetadataService.ts` resolve a cena ativa em `src/data/broadcast-metadata.json` dado `currentTimeSec` e calcula o tempo do 2º vídeo (`resolveSecondaryVideoTime`) com trava `secondaryTime <= primaryTimeSec` (replay instantâneo `-3 s`, nunca no futuro).
+   - `broadcastMetadataService.ts` resolve a cena ativa em `src/data/broadcast-metadata.json` dado `currentTimeSec` e calcula o tempo do 2º vídeo (`resolveSecondaryVideoTime`) com loop contínuo nos clipes dedicados de ângulo alternativo (`secondaryVideoSrc`) e trava `secondaryTime <= primaryTimeSec` nos blocos `replay_analysis`.
 2. **Orquestração Autônoma por IA (Fase 2.1):**
    - `pluginOrquestradorIA` (`src/server/orchestratorMiddleware.ts`) expõe `POST /api/orchestrate` no lado Node do Vite, mantendo `GEMINI_API_KEY` fora do bundle React.
    - `montarPromptOrquestracao` (`src/server/orchestratorEngine.ts`) envia ao `gemini-3.5-flash-lite` apenas o hardware ABNT + contexto editorial bruto (**sem** `editorialSensoryHint`), impondo *Structured Outputs* via `ORCHESTRATION_PLAN_JSON_SCHEMA`.
@@ -103,7 +103,7 @@ Dados capturados ao vivo em **2026-12-13** via `orquestrarRequisicao` (`POST /ap
 
 | Componente | Real na PoC | Simulado / Mockado |
 | :--- | :--- | :--- |
-| **Vídeo e Metadados** | Reprodução HTML5 real de `.mp4` local (`1080p`), sincronização real de 1 ou 2 elementos `<video>` e banco cronológico real em `broadcast-metadata.json`. | Uso do mesmo `.mp4` com delay `-3 s` para o 2º ângulo (sem transcodificação HLS/DASH multi-bitrate nem *upscaling* 4K/8K). |
+| **Vídeo e Metadados** | Reprodução HTML5 real de `.mp4` local (`1080p`), clipes dedicados de ângulo alternativo (`replay-gol*.mp4`) nos gols, sincronização real de 1 ou 2 elementos `<video>` e banco cronológico real em `broadcast-metadata.json`. | Arquivos `.mp4` locais pré-cortados (sem transcodificação HLS/DASH multi-bitrate nem *upscaling* 4K/8K) e reaproveitamento do sinal principal nos blocos de análise de replay. |
 | **Processamento por IA** | Inferência real ao vivo via SDK `@google/genai` (`gemini-3.5-flash-lite` com *Structured Outputs*) + síntese autônoma de manchetes, layout e parâmetros IoT + backup real em Ollama local (`qwen2.5:3b`). | Camada 3 (`montarPlanoDeterministico`) usada apenas como contingência se as LLMs falharem ou quando acionada manualmente. |
 | **WebService ABNT** | Contrato HTTP real `GET /tv3/platform-capabilities`, cabeçalho `Accept-Version: 2.0`, erro `404 / code: 107` e presets fiéis à ABNT NBR 25608/25609. | Hardware do receptor e slider de memória simulados em middleware Node local no Vite (sem receptor físico TV 3.0). |
 | **Multimodal & IoT** | Encaixe condicional dos módulos pela IA e comunicação cross-window real via `BroadcastChannel('tv3-sensory-bus')` para `/?view=iot`. | Botões simulando comandos de Voz/Gestos (sem microfone/câmera real) e Lâmpada RGB / Ar-Condicionado virtuais na janela externa. |

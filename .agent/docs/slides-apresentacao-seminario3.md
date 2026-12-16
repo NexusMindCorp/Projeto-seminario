@@ -75,14 +75,16 @@ flowchart LR
 ## Slide 7 — Demonstração Ao Vivo (Tela Compartilhada)
 - **Roteiro na tela (`/` + `/?view=iot` lado a lado):**
   1. **Perfil 1 (Limitado, 38 MB):** Stream único econômico + Card leve + IoT em Standby.
-  2. **Perfil 2 (Médio, 95 MB):** `PiP HD` sincronizado (`-3 s`) + Comando de Voz alternando foco.
-  3. **Perfil 3 (Avançado, 420 MB):** Contraste *Jogo Normal* (`pip_hd`) → *Gol da Virada* (`Multiview UHD` + `flash` `#E31B23` + `18 °C boost`).
+  2. **Perfil 2 (Médio, 95 MB):** `PiP HD` com clipe real do ângulo alternativo do gol + Comando de Voz (abaixo do vídeo) alternando foco.
+  3. **Perfil 3 (Avançado, 420 MB):** Contraste *Jogo Normal* (`58s`, tela única `16:9` limpa `single_saving`, sem janelinha atrasada) → clicar em *Disparar Momento do Gol (Virada)* (`119s`) ativa **Multiview Split UHD** com clipe real `Ângulo Atrás do Gol` + HUD completo + `flash` `#E31B23` + `18 °C boost`; destacar botão **`Ocultar HUD`** e controles multimodais abaixo do vídeo.
   4. **Slider de Memória (`420 MB` → `32 MB`):** IA corta vídeo extra, HUD pesado e LEDs/ar-condicionado para proteger o receptor.
   5. **Inspetor JSON + Contingência:** comprovação ao vivo de `editorialSensoryHintSentToLlm: false`.
 
 ---
 
 ## Slide 8 — Resultados Reais Capturados do Gemini (`gemini-3.5-flash-lite`)
+
+*(Tabela histórica coletada em **2026-12-13** na versão anterior do manifesto, antes da recalibragem de `119s` e da remoção do 2º player em Jogo Normal.)*
 
 | Cenário | Latência | Vídeo | Gráficos | IoT Sintetizado pela IA |
 | :--- | :---: | :--- | :--- | :--- |
@@ -101,7 +103,7 @@ flowchart LR
   - Reprodução HTML5 real (1 ou 2 `<video>` sincronizados), banco de metadados da emissora, inferência real via Google Gemini *Structured Outputs* (e backup Ollama), validação de contrato ABNT NBR 25608 (`Accept-Version: 2.0` / erro `107`) e mensageria cross-window via `BroadcastChannel`.
 - **Simulado / Limitações da PoC:**
   - Receptor TV 3.0 e slider de memória mockados em middleware Node local;
-  - Mesmo `.mp4` com delay `-3 s` para o 2º ângulo (sem HLS/DASH multi-bitrate nem *upscaling* 4K/8K);
+  - Clipes `.mp4` locais pré-cortados para os ângulos alternativos dos gols e reaproveitamento do sinal principal nos blocos de replay (sem HLS/DASH multi-bitrate nem *upscaling* 4K/8K);
   - Comandos de Voz/Gestos acionados por botões simulados e atuadores IoT virtuais em janela separada (`/?view=iot`).
 
 ---
