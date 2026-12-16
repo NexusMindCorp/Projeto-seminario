@@ -5,16 +5,21 @@ import {
   Layers,
   Pause,
   Play,
+  Radio,
   Volume2,
   VolumeX,
 } from 'lucide-react'
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
 import { resolveSecondaryVideoTime } from '../../services/broadcastMetadataService.ts'
+import { avaliarSincronizacaoSecundaria } from '../../services/videoSyncService.ts'
 import type {
   BroadcastManifest,
   BroadcastSceneEvent,
 } from '../../types/broadcast.ts'
 import type { OrchestrationPlan } from '../../types/orchestration.ts'
+
+const SECONDARY_SEEK_COOLDOWN_MS = 1500
+const PLAYBACK_RATE_TOLERANCE = 0.005
 
 export interface VideoLayerProps {
   manifest: BroadcastManifest
@@ -57,6 +62,7 @@ export function CamadaVideo({
   children,
 }: VideoLayerProps) {
   const secondaryVideoRef = useRef<HTMLVideoElement | null>(null)
+  const lastSecondarySeekAtRef = useRef<number>(0)
   const [useFallbackMedia, setUseFallbackMedia] = useState(false)
   const [mediaUnavailable, setMediaUnavailable] = useState(false)
   const [isMuted, setIsMuted] = useState(false)
@@ -74,7 +80,29 @@ export function CamadaVideo({
   const isMultiview = videoLayout === 'multiview_uhd' && showSecondaryPlayer
   const isPip = videoLayout === 'pip_hd' && showSecondaryPlayer
 
-  // Sincronização determinística do 2º elemento <video> (play/pause, playbackRate e drift > 0.25s)
+  const primaryMuted = isMuted || (showSecondaryPlayer && swappedAngles)
+  const secondaryMuted = isMuted || !showSecondaryPlayer || !swappedAngles
+
+  // Coerência de áudio ao alternar foco (PiP HD e Multiview UHD) ou acionar Mute global
+  useEffect(() => {
+    const primary = primaryVideoRef.current
+    const secondary = secondaryVideoRef.current
+    if (primary) {
+      primary.muted = primaryMuted
+    }
+    if (secondary) {
+      secondary.muted = secondaryMuted
+    }
+  }, [
+    isMuted,
+    primaryMuted,
+    primaryVideoRef,
+    secondaryMuted,
+    showSecondaryPlayer,
+    swappedAngles,
+  ])
+
+  // Sincronização suave do 2º elemento <video> (rate_nudge contínuo + cooldown de hard_seek)
   useEffect(() => {
     const primary = primaryVideoRef.current
     const secondary = secondaryVideoRef.current
@@ -82,7 +110,7 @@ export function CamadaVideo({
       return
     }
 
-    const syncSecondary = (forceSeek = false) => {
+    const syncSecondary = (forceHardSeek = false) => {
       const effectiveDuration =
         Number.isFinite(primary.duration) && primary.duration > 1
           ? primary.duration
@@ -94,46 +122,78 @@ export function CamadaVideo({
       )
 
       if (secondary.readyState >= 1) {
-        const drift = Math.abs(secondary.currentTime - targetTime)
-        if ((forceSeek && drift > 0.05) || (!secondary.seeking && drift > 0.25)) {
-          secondary.currentTime = targetTime
-        }
-      }
+        const nowMs = Date.now()
+        const msSinceLastSeek =
+          lastSecondarySeekAtRef.current === 0
+            ? SECONDARY_SEEK_COOLDOWN_MS
+            : nowMs - lastSecondarySeekAtRef.current
 
-      if (secondary.playbackRate !== primary.playbackRate) {
+        const decision = avaliarSincronizacaoSecundaria({
+          targetTimeSec: targetTime,
+          secondaryCurrentTimeSec: secondary.currentTime,
+          primaryPlaybackRate: primary.playbackRate,
+          isSecondarySeeking: secondary.seeking,
+          forceHardSeek,
+          msSinceLastSeek,
+          seekCooldownMs: SECONDARY_SEEK_COOLDOWN_MS,
+        })
+
+        if (decision.action === 'hard_seek') {
+          lastSecondarySeekAtRef.current = nowMs
+          secondary.currentTime = decision.targetTimeSec
+          if (
+            Math.abs(secondary.playbackRate - primary.playbackRate) >
+            PLAYBACK_RATE_TOLERANCE
+          ) {
+            secondary.playbackRate = primary.playbackRate
+          }
+        } else if (
+          Math.abs(secondary.playbackRate - decision.recommendedPlaybackRate) >
+          PLAYBACK_RATE_TOLERANCE
+        ) {
+          secondary.playbackRate = decision.recommendedPlaybackRate
+        }
+      } else if (
+        Math.abs(secondary.playbackRate - primary.playbackRate) >
+        PLAYBACK_RATE_TOLERANCE
+      ) {
         secondary.playbackRate = primary.playbackRate
       }
 
       if (primary.paused && !secondary.paused) {
         secondary.pause()
-      } else if (!primary.paused && secondary.paused && secondary.readyState >= 2) {
+      } else if (
+        !primary.paused &&
+        secondary.paused &&
+        secondary.readyState >= 2
+      ) {
         void secondary.play().catch(() => {})
       }
     }
 
-    const handleHardSync = () => syncSecondary(true)
+    const handleExplicitSeek = () => syncSecondary(true)
     const handleSoftSync = () => syncSecondary(false)
 
-    syncSecondary(true)
+    syncSecondary(false)
 
-    primary.addEventListener('play', handleHardSync)
+    primary.addEventListener('play', handleSoftSync)
     primary.addEventListener('pause', handleSoftSync)
-    primary.addEventListener('seeking', handleHardSync)
-    primary.addEventListener('seeked', handleHardSync)
+    primary.addEventListener('seeking', handleExplicitSeek)
+    primary.addEventListener('seeked', handleExplicitSeek)
     primary.addEventListener('ratechange', handleSoftSync)
     primary.addEventListener('timeupdate', handleSoftSync)
-    secondary.addEventListener('loadedmetadata', handleHardSync)
-    secondary.addEventListener('canplay', handleHardSync)
+    secondary.addEventListener('loadedmetadata', handleSoftSync)
+    secondary.addEventListener('canplay', handleSoftSync)
 
     return () => {
-      primary.removeEventListener('play', handleHardSync)
+      primary.removeEventListener('play', handleSoftSync)
       primary.removeEventListener('pause', handleSoftSync)
-      primary.removeEventListener('seeking', handleHardSync)
-      primary.removeEventListener('seeked', handleHardSync)
+      primary.removeEventListener('seeking', handleExplicitSeek)
+      primary.removeEventListener('seeked', handleExplicitSeek)
       primary.removeEventListener('ratechange', handleSoftSync)
       primary.removeEventListener('timeupdate', handleSoftSync)
-      secondary.removeEventListener('loadedmetadata', handleHardSync)
-      secondary.removeEventListener('canplay', handleHardSync)
+      secondary.removeEventListener('loadedmetadata', handleSoftSync)
+      secondary.removeEventListener('canplay', handleSoftSync)
     }
   }, [activeScene, durationSec, primaryVideoRef, showSecondaryPlayer])
 
@@ -155,11 +215,7 @@ export function CamadaVideo({
   }
 
   const toggleMute = () => {
-    const video = primaryVideoRef.current
-    if (video) {
-      video.muted = !video.muted
-      setIsMuted(video.muted)
-    }
+    setIsMuted((prev) => !prev)
   }
 
   const layoutBadge =
@@ -172,6 +228,31 @@ export function CamadaVideo({
           ? 'PICTURE-IN-PICTURE HD · 2 PLAYERS'
           : 'HD PRINCIPAL · CENA SEM 2ª CÂMERA'
         : 'STREAM ÚNICO ECONÔMICO · 1 PLAYER'
+
+  const primarySlotClassName = isMultiview
+    ? swappedAngles
+      ? 'col-start-1 row-start-2 md:col-start-2 md:row-start-1 relative aspect-video w-full overflow-hidden rounded-lg border border-emerald-500/40 bg-black'
+      : 'col-start-1 row-start-1 md:col-start-1 md:row-start-1 md:row-span-2 relative aspect-video w-full overflow-hidden rounded-lg border border-sky-500/50 bg-black'
+    : isPip && swappedAngles
+      ? 'absolute right-3 bottom-3 z-20 aspect-video w-[34%] max-w-[260px] min-w-[160px] overflow-hidden rounded-lg border border-sky-400/70 bg-black shadow-2xl'
+      : 'relative h-full w-full overflow-hidden bg-black'
+
+  const secondarySlotClassName = isMultiview
+    ? swappedAngles
+      ? 'col-start-1 row-start-1 md:col-start-1 md:row-start-1 md:row-span-2 relative aspect-video w-full overflow-hidden rounded-lg border border-sky-500/50 bg-black'
+      : 'col-start-1 row-start-2 md:col-start-2 md:row-start-1 relative aspect-video w-full overflow-hidden rounded-lg border border-emerald-500/40 bg-black'
+    : isPip
+      ? swappedAngles
+        ? 'relative h-full w-full overflow-hidden bg-black'
+        : 'absolute right-3 bottom-3 z-20 aspect-video w-[34%] max-w-[260px] min-w-[160px] overflow-hidden rounded-lg border border-sky-400/70 bg-black shadow-2xl'
+      : 'hidden'
+
+  const focusedCameraLabel = swappedAngles
+    ? activeScene.secondaryLabel
+    : 'Sinal Principal · Ao Vivo'
+  const secondaryWindowLabel = swappedAngles
+    ? 'Sinal Principal · Ao Vivo'
+    : activeScene.secondaryLabel
 
   return (
     <section
@@ -208,9 +289,9 @@ export function CamadaVideo({
         </div>
       </div>
 
-      {/* Palco principal 16:9 */}
-      <div className="relative aspect-video w-full bg-black">
-        {mediaUnavailable ? (
+      {/* Palco principal (16:9 no modo único/PiP ou Estúdio Multiview UHD sem corte) */}
+      {mediaUnavailable ? (
+        <div className="relative aspect-video w-full bg-black">
           <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center">
             <div className="rounded-full border border-amber-500/40 bg-amber-500/10 p-3 text-amber-400">
               <AlertTriangle className="size-6" />
@@ -234,93 +315,134 @@ export function CamadaVideo({
               </p>
             </div>
           </div>
-        ) : (
+
+          <div className="pointer-events-none absolute inset-0 z-10">
+            {children}
+          </div>
+        </div>
+      ) : (
+        <div
+          className={
+            isMultiview
+              ? 'grid grid-cols-1 items-start gap-2.5 bg-zinc-950 p-2.5 md:grid-cols-[1.6fr_1fr] md:grid-rows-[auto_auto]'
+              : 'relative aspect-video w-full bg-black'
+          }
+        >
+          {/* Player 1 — Sinal Principal (mantido montado ao alternar foco) */}
+          <div className={primarySlotClassName}>
+            <video
+              ref={primaryVideoRef}
+              src={activeSource.src}
+              muted={primaryMuted}
+              playsInline
+              preload="metadata"
+              onError={handleVideoError}
+              onLoadedMetadata={(e) => {
+                const dur = e.currentTarget.duration
+                if (Number.isFinite(dur) && dur > 0) {
+                  onLoadedMetadata(dur)
+                }
+              }}
+              onTimeUpdate={(e) => onTimeUpdate(e.currentTarget.currentTime)}
+              onPlay={() => onPlayStateChange(true)}
+              onPause={() => onPlayStateChange(false)}
+              onEnded={() => onPlayStateChange(false)}
+              className="h-full w-full object-contain"
+            />
+
+            <div className="pointer-events-none absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 rounded bg-black/75 px-2 py-0.5 font-mono text-[10px] font-medium text-zinc-100 backdrop-blur-xs">
+              <Film className="size-3 text-sky-400" />
+              {isMultiview
+                ? swappedAngles
+                  ? 'CAM 1 · SINAL PRINCIPAL'
+                  : 'SINAL PRINCIPAL · AO VIVO'
+                : `SINAL PRINCIPAL · ${activeSource.resolution}`}
+            </div>
+          </div>
+
+          {/* Player 2 — Sincronizado (PiP HD ou Multiview Split UHD, mantido montado ao alternar foco) */}
+          {showSecondaryPlayer && (
+            <div className={secondarySlotClassName}>
+              <video
+                ref={secondaryVideoRef}
+                src={activeSource.src}
+                muted={secondaryMuted}
+                playsInline
+                preload="auto"
+                className="h-full w-full object-contain"
+              />
+              <div className="pointer-events-none absolute top-1.5 left-1.5 inline-flex items-center gap-1 rounded bg-black/80 px-1.5 py-0.5 font-mono text-[10px] font-medium text-emerald-300">
+                <Layers className="size-2.5" />
+                {isMultiview ? 'UHD CAM 2 · ' : 'PiP HD · '}
+                {activeScene.secondaryLabel}
+              </div>
+            </div>
+          )}
+
+          {/* Painel de Contexto da Câmera Secundária (coluna 2, linha 2 no Multiview UHD) */}
+          {isMultiview && (
+            <div className="col-start-1 row-start-3 rounded-lg border border-zinc-800 bg-zinc-900/90 p-3 text-xs md:col-start-2 md:row-start-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold text-emerald-400 uppercase">
+                  <Radio className="size-3" />
+                  Estúdio Multiview UHD
+                </span>
+                <span
+                  className={`inline-flex items-center gap-1 rounded px-1.5 py-0.5 font-mono text-[10px] ${
+                    isMuted
+                      ? 'bg-zinc-800 text-zinc-400'
+                      : 'bg-sky-500/15 text-sky-300'
+                  }`}
+                >
+                  {isMuted ? (
+                    <VolumeX className="size-2.5" />
+                  ) : (
+                    <Volume2 className="size-2.5" />
+                  )}
+                  {isMuted ? 'Mute global' : 'Áudio no foco'}
+                </span>
+              </div>
+
+              <div className="mt-2 space-y-1 font-mono text-[11px]">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-zinc-500">FOCO PRINCIPAL</span>
+                  <span className="truncate font-semibold text-sky-300">
+                    {focusedCameraLabel}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-zinc-500">JANELA SECUNDÁRIA</span>
+                  <span className="truncate text-emerald-300">
+                    {secondaryWindowLabel}
+                  </span>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={onSwapAngles}
+                className="mt-2.5 inline-flex w-full items-center justify-center gap-1.5 rounded-md border border-sky-500/40 bg-sky-500/15 px-2.5 py-1.5 text-[11px] font-medium text-sky-100 transition hover:border-sky-400 hover:bg-sky-500/25 focus-visible:outline-2 focus-visible:outline-sky-400"
+              >
+                <ArrowLeftRight className="size-3.5" />
+                {swappedAngles
+                  ? 'Voltar para Sinal Principal'
+                  : 'Trazer para Foco Principal'}
+              </button>
+            </div>
+          )}
+
+          {/* Camada displayLayers[graphics] sempre sobre o vídeo em foco 16:9 */}
           <div
             className={
               isMultiview
-                ? 'grid h-full w-full grid-cols-1 gap-1.5 bg-zinc-950 p-1.5 md:grid-cols-[1.55fr_1fr]'
-                : 'relative h-full w-full'
+                ? 'pointer-events-none relative z-10 col-start-1 row-start-1 aspect-video w-full md:col-start-1 md:row-start-1 md:row-span-2'
+                : 'pointer-events-none absolute inset-0 z-10'
             }
           >
-            {/* Player 1 — Sinal Principal (alterna com PiP quando swappedAngles=true no modo pip_hd) */}
-            <div
-              className={
-                isMultiview
-                  ? `relative h-full w-full overflow-hidden rounded-lg border bg-black ${
-                      swappedAngles
-                        ? 'order-2 border-zinc-700'
-                        : 'order-1 border-sky-500/50'
-                    }`
-                  : isPip && swappedAngles
-                    ? 'absolute right-3 bottom-3 z-20 aspect-video w-[34%] max-w-[260px] min-w-[160px] overflow-hidden rounded-lg border border-sky-400/70 bg-black shadow-2xl'
-                    : 'relative h-full w-full overflow-hidden bg-black'
-              }
-            >
-              <video
-                ref={primaryVideoRef}
-                src={activeSource.src}
-                playsInline
-                preload="metadata"
-                onError={handleVideoError}
-                onLoadedMetadata={(e) => {
-                  const dur = e.currentTarget.duration
-                  if (Number.isFinite(dur) && dur > 0) {
-                    onLoadedMetadata(dur)
-                  }
-                }}
-                onTimeUpdate={(e) => onTimeUpdate(e.currentTarget.currentTime)}
-                onPlay={() => onPlayStateChange(true)}
-                onPause={() => onPlayStateChange(false)}
-                onEnded={() => onPlayStateChange(false)}
-                className="h-full w-full object-cover"
-              />
-
-              <div className="pointer-events-none absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 rounded bg-black/75 px-2 py-0.5 font-mono text-[10px] font-medium text-zinc-100 backdrop-blur-xs">
-                <Film className="size-3 text-sky-400" />
-                {swappedAngles && isMultiview
-                  ? 'CAM 1 · SINAL PRINCIPAL'
-                  : 'SINAL PRINCIPAL · 1080p'}
-              </div>
-            </div>
-
-            {/* Player 2 — Sincronizado (PiP HD ou Multiview Split UHD) */}
-            {showSecondaryPlayer && (
-              <div
-                className={
-                  isMultiview
-                    ? `relative h-full w-full overflow-hidden rounded-lg border bg-black ${
-                        swappedAngles
-                          ? 'order-1 border-sky-500/60'
-                          : 'order-2 border-emerald-500/50'
-                      }`
-                    : isPip
-                      ? swappedAngles
-                        ? 'relative h-full w-full overflow-hidden bg-black'
-                        : 'absolute right-3 bottom-3 z-20 aspect-video w-[34%] max-w-[260px] min-w-[160px] overflow-hidden rounded-lg border border-sky-400/70 bg-black shadow-2xl'
-                      : 'hidden'
-                }
-              >
-                <video
-                  ref={secondaryVideoRef}
-                  src={activeSource.src}
-                  muted
-                  playsInline
-                  preload="auto"
-                  className="h-full w-full object-cover"
-                />
-                <div className="pointer-events-none absolute top-1.5 left-1.5 inline-flex items-center gap-1 rounded bg-black/80 px-1.5 py-0.5 font-mono text-[10px] font-medium text-emerald-300">
-                  <Layers className="size-2.5" />
-                  {isMultiview ? 'UHD CAM 2 · ' : 'PiP HD · '}
-                  {activeScene.secondaryLabel}
-                </div>
-              </div>
-            )}
+            {children}
           </div>
-        )}
-
-        {/* Camada displayLayers[graphics] sobreposta ao vídeo */}
-        {children}
-      </div>
+        </div>
+      )}
 
       {/* Controles de transporte da transmissão */}
       <div className="flex flex-wrap items-center gap-3 border-t border-zinc-800 bg-zinc-900/90 px-3.5 py-2.5">

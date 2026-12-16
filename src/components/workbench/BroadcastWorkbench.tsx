@@ -78,6 +78,7 @@ export function BancadaTransmissao() {
               activeScene={state.activeScene}
               plan={state.plan}
               isLoading={state.orchestrationStatus === 'loading'}
+              isPlanSynced={state.isPlanSynced}
               lastMultimodalAction={state.lastMultimodalAction}
               onTriggerMultimodal={state.triggerMultimodalCommand}
             />

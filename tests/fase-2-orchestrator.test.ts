@@ -23,7 +23,7 @@ import {
 } from '../src/services/sensoryBusService.ts'
 import type { OrchestrationRequest } from '../src/types/orchestration.ts'
 
-const goalScene = resolveSceneAtTime(129) // scene-08-flamengo-comeback-goal
+const goalScene = resolveSceneAtTime(119) // scene-08-flamengo-comeback-goal
 const outroScene = resolveSceneAtTime(155) // scene-09-match-summary (secondaryCameraAvailable=false)
 
 function makeRequest(

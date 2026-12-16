@@ -106,14 +106,14 @@ describe('Fase 1 — Curadoria de Mídia e Metadados da Emissora (RBT Nível 2)'
 
     assert.equal(resolveSceneAtTime(-5).id, 'scene-01-river-buildup')
     assert.equal(resolveSceneAtTime(58).id, 'scene-04-flamengo-buildup-1')
-    assert.equal(resolveSceneAtTime(66).id, 'scene-05-flamengo-equalizer')
-    assert.equal(resolveSceneAtTime(129).id, 'scene-08-flamengo-comeback-goal')
+    assert.equal(resolveSceneAtTime(67).id, 'scene-05-flamengo-equalizer')
+    assert.equal(resolveSceneAtTime(119).id, 'scene-08-flamengo-comeback-goal')
     assert.equal(resolveSceneAtTime(999).id, 'scene-09-match-summary')
 
-    const goalScene = resolveSceneAtTime(131)
-    const secondaryTime = resolveSecondaryVideoTime(goalScene, 131, 158.31)
-    assert.equal(secondaryTime, 128)
-    assert.ok(secondaryTime <= 131)
+    const goalScene = resolveSceneAtTime(121)
+    const secondaryTime = resolveSecondaryVideoTime(goalScene, 121, 158.31)
+    assert.equal(secondaryTime, 118)
+    assert.ok(secondaryTime <= 121)
 
     const outroScene = resolveSceneAtTime(155)
     assert.equal(resolveSecondaryVideoTime(outroScene, 155, 158.31), 0)

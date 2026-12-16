@@ -41,9 +41,21 @@ export interface MultimodalActionFeedback {
   timestampIso: string
 }
 
+function buildOrchestrationCacheKey(
+  profileId: ReceiverProfileId,
+  availableVolatileMemory: number,
+  sceneId: string,
+  forceFallback: boolean,
+): string {
+  return `${profileId}|${availableVolatileMemory}|${sceneId}|${forceFallback}`
+}
+
 export function useTransmissaoAdaptativa() {
   const manifest = useMemo(() => getBroadcastManifest(), [])
   const primaryVideoRef = useRef<HTMLVideoElement | null>(null)
+  const planCacheRef = useRef<Map<string, OrchestrationPlan>>(new Map())
+  const prefetchInFlightRef = useRef<Set<string>>(new Set())
+  const prefetchAbortControllerRef = useRef<AbortController | null>(null)
 
   const [profileId, setProfileId] = useState<ReceiverProfileId>('limited')
   const [capabilities, setCapabilities] = useState<PlatformCapabilities | null>(
@@ -70,6 +82,7 @@ export function useTransmissaoAdaptativa() {
     null,
   )
   const [plan, setPlan] = useState<OrchestrationPlan | null>(null)
+  const [planSceneId, setPlanSceneId] = useState<string | null>(null)
   const [orchestrationStatus, setOrchestrationStatus] = useState<
     'loading' | 'ready' | 'error'
   >('loading')
@@ -139,6 +152,7 @@ export function useTransmissaoAdaptativa() {
 
   const isBusy =
     capabilitiesStatus === 'loading' || orchestrationStatus === 'loading'
+  const isPlanSynced = plan !== null && planSceneId === activeScene.id
 
   // 1. Consulta GET /tv3/platform-capabilities ao trocar de perfil ou retry
   useEffect(() => {
@@ -185,6 +199,63 @@ export function useTransmissaoAdaptativa() {
       return
     }
 
+    const applyPlan = (nextPlan: OrchestrationPlan) => {
+      setPlan(nextPlan)
+      setPlanSceneId(activeScene.id)
+      setOrchestrationStatus('ready')
+      setOrchestrationError(null)
+      if (!nextPlan.secondaryVideoEnabled) {
+        setSwappedAngles(false)
+      }
+
+      const busMessage = montarMensagemSensorial(
+        profileId,
+        activeScene,
+        nextPlan,
+      )
+      publicarMensagemSensorial(busMessage)
+
+      setHistory((prev) => {
+        const latest = prev[0]
+        if (
+          latest &&
+          latest.profileId === profileId &&
+          latest.sceneId === activeScene.id &&
+          latest.providerSource === nextPlan.providerSource &&
+          latest.videoLayout === nextPlan.videoLayout &&
+          latest.sensoryEnabled === nextPlan.sensoryModule.enabled
+        ) {
+          return prev
+        }
+        return [
+          {
+            id: `${Date.now()}-${activeScene.id}-${profileId}`,
+            timestampIso: busMessage.timestampIso,
+            profileId,
+            sceneId: activeScene.id,
+            sceneTitle: activeScene.title,
+            providerSource: nextPlan.providerSource,
+            latencyMs: nextPlan.latencyMs,
+            videoLayout: nextPlan.videoLayout,
+            sensoryEnabled: nextPlan.sensoryModule.enabled,
+          },
+          ...prev.slice(0, 7),
+        ]
+      })
+    }
+
+    const cacheKey = buildOrchestrationCacheKey(
+      profileId,
+      effectiveCapabilities.availableVolatileMemory,
+      activeScene.id,
+      forceFallback,
+    )
+    const cachedPlan = planCacheRef.current.get(cacheKey)
+    if (cachedPlan) {
+      applyPlan(cachedPlan)
+      return
+    }
+
     const controller = new AbortController()
 
     const run = async () => {
@@ -202,31 +273,8 @@ export function useTransmissaoAdaptativa() {
             signal: controller.signal,
           },
         )
-        setPlan(nextPlan)
-        setOrchestrationStatus('ready')
-        setSwappedAngles(false)
-
-        const busMessage = montarMensagemSensorial(
-          profileId,
-          activeScene,
-          nextPlan,
-        )
-        publicarMensagemSensorial(busMessage)
-
-        setHistory((prev) => [
-          {
-            id: `${Date.now()}-${activeScene.id}-${profileId}`,
-            timestampIso: busMessage.timestampIso,
-            profileId,
-            sceneId: activeScene.id,
-            sceneTitle: activeScene.title,
-            providerSource: nextPlan.providerSource,
-            latencyMs: nextPlan.latencyMs,
-            videoLayout: nextPlan.videoLayout,
-            sensoryEnabled: nextPlan.sensoryModule.enabled,
-          },
-          ...prev.slice(0, 7),
-        ])
+        planCacheRef.current.set(cacheKey, nextPlan)
+        applyPlan(nextPlan)
       } catch (error: unknown) {
         if (controller.signal.aborted) {
           return
@@ -260,6 +308,101 @@ export function useTransmissaoAdaptativa() {
     orchestrationReloadTick,
   ])
 
+  // 2b. Gerencia ciclo de vida do AbortController de prefetch quando perfil, capacidades ou fallback mudam
+  useEffect(() => {
+    const controller = new AbortController()
+    prefetchAbortControllerRef.current = controller
+    const inFlight = prefetchInFlightRef.current
+
+    return () => {
+      controller.abort()
+      if (prefetchAbortControllerRef.current === controller) {
+        prefetchAbortControllerRef.current = null
+      }
+      inFlight.clear()
+    }
+  }, [profileId, effectiveCapabilities, capabilitiesStatus, forceFallback])
+
+  // 2c. Prefetch preditivo ~3.0s antes da transição de cena durante reprodução ativa
+  useEffect(() => {
+    if (
+      !isPlaying ||
+      capabilitiesStatus !== 'ready' ||
+      !effectiveCapabilities
+    ) {
+      return
+    }
+
+    const remainingSec = activeScene.endTimeSec - currentTimeSec
+    if (remainingSec > 3.0 || remainingSec <= 0) {
+      return
+    }
+
+    const currentIndex = manifest.scenes.findIndex(
+      (scene) => scene.id === activeScene.id,
+    )
+    if (currentIndex < 0) {
+      return
+    }
+
+    const nextScene = manifest.scenes[currentIndex + 1]
+    if (!nextScene) {
+      return
+    }
+
+    const cacheKey = buildOrchestrationCacheKey(
+      profileId,
+      effectiveCapabilities.availableVolatileMemory,
+      nextScene.id,
+      forceFallback,
+    )
+    if (
+      planCacheRef.current.has(cacheKey) ||
+      prefetchInFlightRef.current.has(cacheKey)
+    ) {
+      return
+    }
+
+    const controller = prefetchAbortControllerRef.current
+    if (!controller || controller.signal.aborted) {
+      return
+    }
+
+    prefetchInFlightRef.current.add(cacheKey)
+
+    void solicitarPlanoOrquestracao(
+      {
+        profileId,
+        platformCapabilities: effectiveCapabilities,
+        sceneEvent: nextScene,
+      },
+      {
+        forceFallback,
+        signal: controller.signal,
+      },
+    )
+      .then((prefetchedPlan) => {
+        if (!controller.signal.aborted) {
+          planCacheRef.current.set(cacheKey, prefetchedPlan)
+        }
+      })
+      .catch(() => {
+        // Prefetch em background é oportunístico; erro é tratado na transição principal se necessário
+      })
+      .finally(() => {
+        prefetchInFlightRef.current.delete(cacheKey)
+      })
+  }, [
+    isPlaying,
+    capabilitiesStatus,
+    effectiveCapabilities,
+    activeScene,
+    currentTimeSec,
+    manifest.scenes,
+    profileId,
+    forceFallback,
+  ])
+
   const selectProfile = useCallback(
     (nextProfile: ReceiverProfileId) => {
       if (isBusy || nextProfile === profileId) {
@@ -268,6 +411,7 @@ export function useTransmissaoAdaptativa() {
       setSimulateVersionError(false)
       setMemoryOverrideMb(null)
       setDebouncedMemoryMb(null)
+      setSwappedAngles(false)
       setProfileId(nextProfile)
     },
     [isBusy, profileId],
@@ -341,8 +485,12 @@ export function useTransmissaoAdaptativa() {
           label = 'Alternar Ângulo (indisponível em stream único)'
         }
       } else if (action === 'jump_goal') {
-        jumpToTime(129, true)
-        label = 'Ir para Momento do Gol (129s)'
+        const goalJump =
+          manifest.quickJumps.find((j) => j.id === 'jump-flamengo-winner') ??
+          manifest.quickJumps[manifest.quickJumps.length - 1]
+        const targetSec = goalJump?.timeSec ?? 119
+        jumpToTime(targetSec, true)
+        label = `Ir para Momento do Gol (${targetSec}s)`
       } else {
         togglePlayPause()
         label = isPlaying ? 'Pausar Transmissão' : 'Retomar Transmissão'
@@ -354,7 +502,7 @@ export function useTransmissaoAdaptativa() {
         timestampIso: new Date().toISOString(),
       })
     },
-    [plan, jumpToTime, togglePlayPause, isPlaying],
+    [plan, manifest.quickJumps, jumpToTime, togglePlayPause, isPlaying],
   )
 
   return {
@@ -380,6 +528,7 @@ export function useTransmissaoAdaptativa() {
     setIsPlaying,
     activeScene,
     plan,
+    isPlanSynced,
     orchestrationStatus,
     orchestrationError,
     retryOrchestration,

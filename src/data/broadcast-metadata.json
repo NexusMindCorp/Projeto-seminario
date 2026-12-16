@@ -28,19 +28,19 @@
     {
       "id": "jump-river-goal",
       "label": "Gol River (14')",
-      "timeSec": 8,
+      "timeSec": 10,
       "sceneId": "scene-02-river-goal"
     },
     {
       "id": "jump-flamengo-equalizer",
       "label": "Gol Empate (89')",
-      "timeSec": 66,
+      "timeSec": 67,
       "sceneId": "scene-05-flamengo-equalizer"
     },
     {
       "id": "jump-flamengo-winner",
       "label": "Disparar Momento do Gol (Virada)",
-      "timeSec": 129,
+      "timeSec": 119,
       "sceneId": "scene-08-flamengo-comeback-goal"
     }
   ],
@@ -48,7 +48,7 @@
     {
       "id": "scene-01-river-buildup",
       "startTimeSec": 0,
-      "endTimeSec": 8,
+      "endTimeSec": 10,
       "title": "Construção Ofensiva — River Plate",
       "teamFocus": "River Plate",
       "eventType": "normal_play",
@@ -73,8 +73,8 @@
     },
     {
       "id": "scene-02-river-goal",
-      "startTimeSec": 8,
-      "endTimeSec": 35,
+      "startTimeSec": 10,
+      "endTimeSec": 37,
       "title": "GOL! Rafael Santos Borré (River Plate 1 x 0)",
       "teamFocus": "River Plate",
       "eventType": "goal_climax",
@@ -86,7 +86,7 @@
         "momentum": "Pressão River Plate"
       },
       "secondaryCameraAvailable": true,
-      "secondaryOffsetSec": 5,
+      "secondaryOffsetSec": 7,
       "secondaryLabel": "Replay Instantâneo (-3s)",
       "editorialSensoryHint": {
         "lightColorHex": "#FB7185",
@@ -99,8 +99,8 @@
     },
     {
       "id": "scene-03-river-replay",
-      "startTimeSec": 35,
-      "endTimeSec": 58,
+      "startTimeSec": 37,
+      "endTimeSec": 57,
       "title": "Análise de Replay — Gol do River Plate",
       "teamFocus": "River Plate",
       "eventType": "replay_analysis",
@@ -112,7 +112,7 @@
         "momentum": "Revisão Tática"
       },
       "secondaryCameraAvailable": true,
-      "secondaryOffsetSec": 8,
+      "secondaryOffsetSec": 10,
       "secondaryLabel": "Sinal Ao Vivo Original",
       "editorialSensoryHint": {
         "lightColorHex": "#38BDF8",
@@ -125,8 +125,8 @@
     },
     {
       "id": "scene-04-flamengo-buildup-1",
-      "startTimeSec": 58,
-      "endTimeSec": 66,
+      "startTimeSec": 57,
+      "endTimeSec": 67,
       "title": "Jogo Normal — Contra-Ataque do Flamengo",
       "teamFocus": "Flamengo",
       "eventType": "normal_play",
@@ -138,7 +138,7 @@
         "momentum": "Aceleração Flamengo"
       },
       "secondaryCameraAvailable": true,
-      "secondaryOffsetSec": 55,
+      "secondaryOffsetSec": 54,
       "secondaryLabel": "Câmera Tática (-3s)",
       "editorialSensoryHint": {
         "lightColorHex": "#22C55E",
@@ -151,8 +151,8 @@
     },
     {
       "id": "scene-05-flamengo-equalizer",
-      "startTimeSec": 66,
-      "endTimeSec": 88,
+      "startTimeSec": 67,
+      "endTimeSec": 91,
       "title": "GOL! Gabigol Empata (Flamengo 1 x 1 River)",
       "teamFocus": "Flamengo",
       "eventType": "goal_climax",
@@ -164,7 +164,7 @@
         "momentum": "Explosão Rubro-Negra"
       },
       "secondaryCameraAvailable": true,
-      "secondaryOffsetSec": 63,
+      "secondaryOffsetSec": 64,
       "secondaryLabel": "Replay Instantâneo (-3s)",
       "editorialSensoryHint": {
         "lightColorHex": "#EF4444",
@@ -177,7 +177,7 @@
     },
     {
       "id": "scene-06-flamengo-replay-1",
-      "startTimeSec": 88,
+      "startTimeSec": 91,
       "endTimeSec": 111,
       "title": "Replay Multi-Ângulo — Empate do Flamengo",
       "teamFocus": "Flamengo",
@@ -190,7 +190,7 @@
         "momentum": "Reorganização Tática"
       },
       "secondaryCameraAvailable": true,
-      "secondaryOffsetSec": 66,
+      "secondaryOffsetSec": 67,
       "secondaryLabel": "Ângulo Principal do Ataque",
       "editorialSensoryHint": {
         "lightColorHex": "#F97316",
@@ -204,7 +204,7 @@
     {
       "id": "scene-07-flamengo-buildup-2",
       "startTimeSec": 111,
-      "endTimeSec": 129,
+      "endTimeSec": 119,
       "title": "Pressão Final — Lançamento para Gabigol",
       "teamFocus": "Flamengo",
       "eventType": "attack_buildup",
@@ -229,8 +229,8 @@
     },
     {
       "id": "scene-08-flamengo-comeback-goal",
-      "startTimeSec": 129,
-      "endTimeSec": 152,
+      "startTimeSec": 119,
+      "endTimeSec": 153,
       "title": "GOL DA VIRADA! Gabigol (Flamengo 2 x 1 River)",
       "teamFocus": "Flamengo",
       "eventType": "goal_climax",
@@ -242,7 +242,7 @@
         "momentum": "Clímax Máximo — Virada"
       },
       "secondaryCameraAvailable": true,
-      "secondaryOffsetSec": 126,
+      "secondaryOffsetSec": 116,
       "secondaryLabel": "Replay Instantâneo (-3s)",
       "editorialSensoryHint": {
         "lightColorHex": "#DC2626",
@@ -255,7 +255,7 @@
     },
     {
       "id": "scene-09-match-summary",
-      "startTimeSec": 152,
+      "startTimeSec": 153,
       "endTimeSec": 159,
       "title": "Encerramento — Campeão da Libertadores",
       "teamFocus": "Flamengo",

@@ -24,7 +24,7 @@
 | `01:30–04:00` | Norma ABNT NBR 25608/25609 & Fundação (Fase 1) | **Gabriel** | 3–4 | Explicar `GET /tv3/platform-capabilities` (`Accept-Version: 2.0`, erro `107`), `displayLayers` (`video` + `graphics`) e banco semântico `broadcast-metadata.json`. |
 | `04:00–06:30` | Arquitetura da IA, Lógica do Código e Resiliência (Fase 2) | **Gianlucca** | 5–6 | Explicar `POST /api/orchestrate`, Gemini *Structured Outputs* sem `editorialSensoryHint`, pós-validador físico e fallback em 3 camadas (Gemini → Ollama → Contingência). |
 | `06:30–11:30` | **Demonstração Ao Vivo (5 cenários)** | **Gianlucca** (operando) + **Gabriel** (comentando ABNT) | 7 | Alternar para o navegador com `/` e `/?view=iot` lado a lado (roteiro de cliques abaixo). |
-| `11:30–13:00` | Transparência: Real vs. Simulado + Resultados dos Testes | **Gabriel** | 8–9 | Mostrar quadro Real vs. Simulado/Mockado e resultados (`18/18` testes, latências reais `1,3–2,7 s`). |
+| `11:30–13:00` | Transparência: Real vs. Simulado + Resultados dos Testes | **Gabriel** | 8–9 | Mostrar quadro Real vs. Simulado/Mockado e resultados (`22/22` testes, latências reais `1,3–2,7 s`). |
 | `13:00–14:00` | Conclusão e Próximos Passos | **Gianlucca** | 10 | Fechamento reforçando valor da orquestração autônoma por IA na TV 3.0. |
 | `14:00–15:00` | Margem de Segurança / Perguntas | **Ambos** | 10 | Buffer para eventuais latências de rede ou perguntas da banca. |
 
@@ -33,7 +33,7 @@
 ## 3. Passo a Passo Exato da Demonstração Ao Vivo (`06:30–11:30`)
 
 1. **`06:30–07:20` — Perfil 1 (`limited`, Set-Top Box 38 MB):**
-   - **Ação:** Com **Perfil 1 · Limitado** ativo, clicar em **Disparar Momento do Gol (Virada)** (`129s`).
+   - **Ação:** Com **Perfil 1 · Limitado** ativo, clicar em **Disparar Momento do Gol (Virada)** (`119s`).
    - **O que apontar:**
      - Na TV (`CamadaVideo`): apenas **1 player** (`single_saving`), sem 2º vídeo; `CamadaGrafica` renderiza `Card Tático Leve` + `Controle Remoto`.
      - No `InspetorTecnico`: `physicalScreenSize` e `videoRefreshRate` aparecem como `N/A — Receptor Externo` (conformidade estrita com `setTopBox` na ABNT NBR 25608).
@@ -45,10 +45,10 @@
      - Ao acionar o comando de voz simulado, o foco troca ao vivo entre o sinal principal e o PiP mantendo o áudio da narração.
      - Sala IoT continua em **STANDBY** (`sensoryEffectTypes: []`).
 3. **`08:20–09:50` — Perfil 3 (`advanced`, Smart TV 8K 420 MB) — Jogo Normal vs. Gol da Virada:**
-   - **Ação:** Clicar em **Perfil 3 · Avançado**, depois clicar em **Ir para Jogo Normal (`58s`)** e em seguida em **Disparar Momento do Gol (Virada) (`129s`)**.
+   - **Ação:** Clicar em **Perfil 3 · Avançado**, depois clicar em **Ir para Jogo Normal (`58s`)** e em seguida em **Disparar Momento do Gol (Virada) (`119s`)**.
    - **O que apontar:**
      - Em **Jogo Normal (`58s`)**, a IA escolhe autonomamente `pip_hd` + luz moderada (`pulse`, `22 °C`, `cool`), economizando recursos.
-     - Ao entrar no **Gol da Virada (`129s`)**, a mesma aplicação escala sozinha para **`Multiview Split UHD`** (2 fluxos sincronizados lado a lado), **`HUD Broadcast Completo`**, **Voz + Gestos** e dispara na janela externa `/?view=iot` **`SENSORY_UPDATE · GEMINI LIVE`** com luz vermelha `#E31B23` em `flash` e ar-condicionado em `18 °C · MODO BOOST`.
+     - Ao entrar no **Gol da Virada (`119s`)**, a mesma aplicação escala sozinha para **`Multiview Split UHD`** (2 fluxos sincronizados lado a lado), **`HUD Broadcast Completo`**, **Voz + Gestos** e dispara na janela externa `/?view=iot` **`SENSORY_UPDATE · GEMINI LIVE`** com luz vermelha `#E31B23` em `flash` e ar-condicionado em `18 °C · MODO BOOST`.
      - Abrir o box **"Ver Entrada → JSON Gerado pela IA"** e mostrar `editorialSensoryHintSentToLlm: false`: a IA sintetizou manchete, cor, padrão e temperatura sem nenhuma cola pré-programada.
 4. **`09:50–10:45` — Trade-off Dinâmico de Memória (`420 MB` → `32 MB`):**
    - **Ação:** Ainda no **Perfil 3**, arrastar o slider **Memória Volátil Disponível** para **`32 MB`**.
@@ -62,7 +62,7 @@
 
 ## 4. Evidências Reais dos Retornos da IA (`gemini-3.5-flash-lite`)
 
-Dados capturados ao vivo em **2026-12-13** via `orquestrarRequisicao` (`POST /api/orchestrate`) sem envio de `editorialSensoryHint`:
+Dados capturados ao vivo em **2026-12-13** via `orquestrarRequisicao` (`POST /api/orchestrate`) sem envio de `editorialSensoryHint` *(nota histórica: evidências do Gol da Virada coletadas originalmente no timestamp `129s`, antes da recalibragem quadro a quadro para `119s`)*:
 
 | Cenário Executado | Fonte / Latência | Vídeo (`CamadaVideo`) | Gráficos (`CamadaGrafica`) | Multimodal | Sala IoT (`/?view=iot`) | Manchete Sintetizada pela IA (`aiHeadline`) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
