@@ -16,9 +16,10 @@
    - Capturadas telas reais da PoC rodando com `Gemini Live` em alta resolução (`/?` nos perfis Limitado, Médio e Avançado, Inspetor JSON e painel pós-jogo, além de `/?view=iot` na transição ataque `111s` `#EF4444 steady` → gol `119s` `#DC2626 flash`).
    - Gerados diagramas e gráfico em alta definição (arquitetura modular com barramento `BroadcastChannel` + `storage`, pipeline de *lookahead* sequencial `+1 → +2` e gráfico de latências reais por perfil).
    - Reconstruídos os **10 slides** em [`AdaptiveDTV+ AI - Apresentacao Seminario 3.pptx`](../../.agent/docs/AdaptiveDTV%2B%20AI%20-%20Apresentacao%20Seminario%203.pptx) com textos nativos editáveis, paleta *Broadcast Studio Dark Mode* (`#0B0F17` / `#131A26` / `#1B2434`), diagramação em *Bento Grid* e reexportação via PowerPoint para [`AdaptiveDTV+ AI - Apresentacao Seminario 3.pdf`](../../.agent/docs/AdaptiveDTV%2B%20AI%20-%20Apresentacao%20Seminario%203.pdf).
-3. **Ajuste Fino Pós-Inspeção Visual:**
+3. **Ajuste Fino Pós-Inspeção Visual & Alinhamento do Roteiro:**
    - Corrigida a dimensão física do Perfil 3 (`Tela: 1650×930 mm · 120 Hz`) no Slide 3 para espelhar `src/data/receiver-presets.ts`.
    - Verificadas visualmente todas as 10 páginas do `.pdf` final sem sobreposição de texto, cortes ou exposição de credenciais.
+   - Alinhados [`roteiro-apresentacao-seminario3.md`](../../.agent/docs/roteiro-apresentacao-seminario3.md) e [`slides-apresentacao-seminario3.md`](../../.agent/docs/slides-apresentacao-seminario3.md) à divisão exata dos Slides 1–10 (incluindo ataque `111s` `#EF4444 steady` → gol `119s` `flash`, aba `Decisão IA` e *lookahead* `+1 → +2`), com **Gianlucca** conduzindo a apresentação e guiando toda a demonstração ao vivo (~10m30s) e **Gabriel** cobrindo norma ABNT, evidências de testes e transparência (~3m30s).
 
 ---
 
