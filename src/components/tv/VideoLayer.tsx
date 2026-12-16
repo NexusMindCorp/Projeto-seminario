@@ -81,6 +81,7 @@ export function CamadaVideo({
 
   const videoLayout = plan?.videoLayout ?? 'single_saving'
   const showSecondaryPlayer =
+    activeScene.secondaryCameraAvailable &&
     Boolean(plan?.secondaryVideoEnabled) &&
     videoLayout !== 'single_saving' &&
     !mediaUnavailable
@@ -210,6 +211,7 @@ export function CamadaVideo({
       primary.addEventListener('seeking', handleExplicitSeek)
       primary.addEventListener('seeked', handleExplicitSeek)
       secondary.addEventListener('loadedmetadata', applyAngleStart)
+      secondary.addEventListener('loadeddata', syncPlayPauseAndRate)
       secondary.addEventListener('canplay', syncPlayPauseAndRate)
 
       return () => {
@@ -219,6 +221,7 @@ export function CamadaVideo({
         primary.removeEventListener('seeking', handleExplicitSeek)
         primary.removeEventListener('seeked', handleExplicitSeek)
         secondary.removeEventListener('loadedmetadata', applyAngleStart)
+        secondary.removeEventListener('loadeddata', syncPlayPauseAndRate)
         secondary.removeEventListener('canplay', syncPlayPauseAndRate)
       }
     }

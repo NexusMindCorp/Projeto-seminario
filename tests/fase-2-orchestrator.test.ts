@@ -159,6 +159,24 @@ describe('Fase 2.1 — Motor Determinístico e Sanitização Anti-Alucinação (
     assert.equal(sanitizedAdvanced.sensoryModule.targetTemperatureC, 16)
     assert.equal(sanitizedAdvanced.sensoryModule.lightPattern, 'flash')
     assert.equal(sanitizedAdvanced.sensoryModule.acMode, 'boost')
+
+    // Garante coerência estrutural: pip_hd com hardware disponível sempre ativa secondaryVideoEnabled
+    const coherentMedium = sanitizarEAplicarLimitesHardware(
+      {
+        ...hallucinatedCandidate,
+        videoLayout: 'pip_hd',
+        secondaryVideoEnabled: false,
+        secondaryVideoQuality: 'disabled',
+        graphicsMode: 'expanded_tactical',
+        multimodalMode: 'voice',
+      },
+      makeRequest('medium'),
+      'gemini_live',
+      100,
+    )
+    assert.equal(coherentMedium.videoLayout, 'pip_hd')
+    assert.equal(coherentMedium.secondaryVideoEnabled, true)
+    assert.equal(coherentMedium.secondaryVideoQuality, 'hd')
   })
 
   it('rejeita requisições malformadas na validação de entrada e não vaza editorialSensoryHint no prompt da LLM', () => {

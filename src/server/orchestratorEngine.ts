@@ -527,11 +527,7 @@ export function sanitizarEAplicarLimitesHardware(
   }
 
   const secondaryVideoEnabled =
-    physical.canUseSecondaryVideo &&
-    videoLayout !== 'single_saving' &&
-    (typeof candidate.secondaryVideoEnabled === 'boolean'
-      ? candidate.secondaryVideoEnabled
-      : baseline.secondaryVideoEnabled)
+    physical.canUseSecondaryVideo && videoLayout !== 'single_saving'
 
   const rawQuality = candidate.secondaryVideoQuality
   let secondaryVideoQuality: 'disabled' | 'hd' | 'uhd' =
@@ -665,6 +661,7 @@ export function montarPromptOrquestracao(request: OrchestrationRequest): {
     'Autonomia de decisão esperada (equilíbrio entre estabilidade ABNT e imersão):',
     '- PRIORIDADE 1 (Estabilidade): se availableVolatileMemoryMB < 64 (memória crítica), proteja o receptor contra travamento escolhendo videoLayout="single_saving", secondaryVideoEnabled=false, graphicsMode="compact_card" e sensoryModule.enabled=false (suspenda LEDs/ar-condicionado em standby), mesmo durante um gol.',
     '- PRIORIDADE 2 (Equilíbrio): com availableVolatileMemoryMB entre 64 e 200, equilibre recursos usando pip_hd + expanded_tactical (ou single_saving em cenas calmas). Acima de 200 MB com UHD1 disponível, libere multiview_uhd + full_broadcast_hud em cenas intensas.',
+    '- Em cenas com eventType="goal_climax" ou "replay_analysis" onde scene.secondaryCameraAvailable == true e availableVolatileMemoryMB >= 64: sempre ative a 2ª câmera (secondaryVideoEnabled=true) usando pip_hd (quando UHD1=0 ou RAM < 200 MB) ou multiview_uhd (quando UHD1>=1 e RAM >= 200 MB); um receptor com HD=1 reproduz normalmente um fluxo secundário de replay.',
     '- Quando sensoryEffectTypes permitir, SINTETIZE autonomamente lightColorHex (#RRGGBB vivo — evite #000000 ou #FFFFFF), lightPattern (steady|pulse|flash), lightIntensity (0-100), targetTemperatureC (16-30) e acMode (eco|cool|boost) variando claramente a atmosfera entre fases do jogo (jogo normal calmo/neutro, ataque/pressão em tom quente de alerta, clímax de gol vibrante na cor do time com resfriamento intenso, replay em tom frio analítico e encerramento comemorativo), sem programação prévia da emissora.',
     '- Gere aiHeadline e aiTacticalNote originais em português adaptados à densidade de graphicsMode.',
     '- Responda exclusivamente JSON válido conforme o schema, com reasoning objetivo em português (1 a 2 frases) explicando o trade-off decidido.',

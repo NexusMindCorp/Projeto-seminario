@@ -94,7 +94,7 @@
         { "label": "Câmera Atrás do Gol", "startSec": 16 }
       ],
       "secondaryOffsetSec": 0,
-      "secondaryLabel": "Replay Multi-Ângulo (3 câmeras)",
+      "secondaryLabel": "Ângulo Alternativo de Replay",
       "editorialSensoryHint": {
         "lightColorHex": "#FB7185",
         "lightPattern": "pulse",
@@ -179,7 +179,7 @@
         { "label": "Câmera Atrás da Rede", "startSec": 10 }
       ],
       "secondaryOffsetSec": 0,
-      "secondaryLabel": "Replay Multi-Ângulo (3 câmeras)",
+      "secondaryLabel": "Ângulo Alternativo de Replay",
       "editorialSensoryHint": {
         "lightColorHex": "#EF4444",
         "lightPattern": "pulse",
@@ -264,7 +264,7 @@
         { "label": "Câmera Atrás da Rede", "startSec": 11 }
       ],
       "secondaryOffsetSec": 0,
-      "secondaryLabel": "Replay Multi-Ângulo (3 câmeras)",
+      "secondaryLabel": "Ângulo Alternativo de Replay",
       "editorialSensoryHint": {
         "lightColorHex": "#DC2626",
         "lightPattern": "flash",

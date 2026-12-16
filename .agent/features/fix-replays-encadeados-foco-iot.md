@@ -18,7 +18,7 @@ Refinar a experiência multi-ângulo e o desacoplamento audiovisual nos Perfis M
 5. Padronizar o selo de provedor no modo Ativo e adicionar reflexo luminoso ambiente na janela externa `/?view=iot` (`SmartRoomWindow.tsx`).
 
 ## 2. Não-Objetivos (Non-Goals)
-- [ ] Não alterar a lógica da LLM (`orchestratorEngine.ts`) nem a matriz normativa ABNT (`receiver-presets.ts`).
+- [ ] Não alterar os provedores/modelos LLM configurados (`.env` / `orchestratorMiddleware.ts`) nem a matriz normativa ABNT (`src/data/receiver-presets.ts`).
 - [ ] Não adicionar áudio secundário nos clipes de replay.
 
 ## 3. UI/UX e Consistência Arquitetural
@@ -32,13 +32,14 @@ Refinar a experiência multi-ângulo e o desacoplamento audiovisual nos Perfis M
 ## 5. Desempenho e Segurança
 - Clipes `-an` com `-g 15` (keyframes a cada `0,5 s`) e pré-aquecimento único no cache HTTP com `AbortController` ao montar.
 - Loop nativo do `<video>` nos clipes dedicados sem `hard_seek` contínuo em `timeupdate`.
-- [x] Auditoria Rápida (`@audit-fast`, 2026-12-16): Revisão diferencial em `src/types/broadcast.ts`, `src/data/broadcast-metadata.json`, `src/services/broadcastMetadataService.ts`, `src/hooks/useAdaptiveBroadcast.ts`, `src/components/tv/VideoLayer.tsx`, `src/components/workbench/BroadcastWorkbench.tsx`, `src/components/iot/SmartRoomWindow.tsx` e `tests/fase-1.test.ts` — **0 achados `CONFIRMED`** (validação `#RRGGBB` em `aplicarAlphaHex`, `AbortController` no pré-aquecimento, áudio secundário fixo mudo, zero `dangerouslySetInnerHTML`, zero segredo exposto).
+- [x] Auditoria Rápida (`@audit-fast`, 2026-12-16): Revisão diferencial em `src/types/broadcast.ts`, `src/server/orchestratorEngine.ts`, `src/data/broadcast-metadata.json`, `src/services/broadcastMetadataService.ts`, `src/hooks/useAdaptiveBroadcast.ts`, `src/components/tv/VideoLayer.tsx`, `src/components/workbench/BroadcastWorkbench.tsx`, `src/components/iot/SmartRoomWindow.tsx` e testes — **0 achados `CONFIRMED`** (coerência estrutural `videoLayout` vs. `secondaryVideoEnabled` garantida no pós-validador físico, trava `activeScene.secondaryCameraAvailable` em `showSecondaryPlayer`, validação `#RRGGBB` em `aplicarAlphaHex`, `AbortController` no pré-aquecimento, áudio secundário fixo mudo, zero `dangerouslySetInnerHTML`, zero segredo exposto).
 
 ## 6. Arquivos Tocados
 - `public/videos/replay-gol1-borre.mp4`
 - `public/videos/replay-gol2-gabigol.mp4`
 - `public/videos/replay-gol3-virada.mp4`
 - `src/types/broadcast.ts`
+- `src/server/orchestratorEngine.ts`
 - `src/data/broadcast-metadata.json`
 - `src/services/broadcastMetadataService.ts`
 - `src/hooks/useAdaptiveBroadcast.ts`
@@ -46,6 +47,7 @@ Refinar a experiência multi-ângulo e o desacoplamento audiovisual nos Perfis M
 - `src/components/workbench/BroadcastWorkbench.tsx`
 - `src/components/iot/SmartRoomWindow.tsx`
 - `tests/fase-1.test.ts`
+- `tests/fase-2-orchestrator.test.ts`
 - `.agent/docs/roteiro-apresentacao-seminario3.md`
 - `.agent/docs/slides-apresentacao-seminario3.md`
 
