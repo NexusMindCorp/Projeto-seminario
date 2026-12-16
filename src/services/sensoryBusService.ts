@@ -137,25 +137,72 @@ export function lerUltimaMensagemSensorial(): SensoryBusMessage | null {
   }
 }
 
+interface GlobalEventTargetLike {
+  addEventListener?: (type: string, listener: (event: unknown) => void) => void
+  removeEventListener?: (
+    type: string,
+    listener: (event: unknown) => void,
+  ) => void
+}
+
 /**
- * Inscreve um ouvinte validado no barramento `BroadcastChannel('tv3-sensory-bus')`.
+ * Inscreve um ouvinte validado no barramento `BroadcastChannel('tv3-sensory-bus')`
+ * e também no evento `storage` como camada complementar de resiliência entre janelas.
  * Retorna a função de limpeza para desmontagem no React.
  */
 export function assinarBarramentoSensorial(
   onMessage: (message: SensoryBusMessage) => void,
 ): () => void {
-  if (!suportaBroadcastChannel()) {
-    return () => {}
+  const cleanups: Array<() => void> = []
+
+  if (suportaBroadcastChannel()) {
+    const channel = new globalThis.BroadcastChannel(SENSORY_BUS_CHANNEL_NAME)
+    channel.onmessage = (event: { data: unknown }) => {
+      if (ehMensagemBarramentoSensorial(event.data)) {
+        onMessage(event.data)
+      }
+    }
+    cleanups.push(() => {
+      channel.close()
+    })
   }
 
-  const channel = new globalThis.BroadcastChannel(SENSORY_BUS_CHANNEL_NAME)
-  channel.onmessage = (event: { data: unknown }) => {
-    if (ehMensagemBarramentoSensorial(event.data)) {
-      onMessage(event.data)
+  const eventTarget = globalThis as unknown as GlobalEventTargetLike
+  if (
+    typeof eventTarget.addEventListener === 'function' &&
+    typeof eventTarget.removeEventListener === 'function'
+  ) {
+    const addListener = eventTarget.addEventListener.bind(globalThis)
+    const removeListener = eventTarget.removeEventListener.bind(globalThis)
+    const handleStorage = (event: unknown) => {
+      if (!isRecord(event)) {
+        return
+      }
+      if (
+        event.key !== LATEST_STATE_STORAGE_KEY ||
+        typeof event.newValue !== 'string' ||
+        !event.newValue
+      ) {
+        return
+      }
+      try {
+        const parsed: unknown = JSON.parse(event.newValue)
+        if (ehMensagemBarramentoSensorial(parsed)) {
+          onMessage(parsed)
+        }
+      } catch {
+        // Ignora payload malformado no armazenamento local
+      }
     }
+    addListener('storage', handleStorage)
+    cleanups.push(() => {
+      removeListener('storage', handleStorage)
+    })
   }
 
   return () => {
-    channel.close()
+    for (const cleanup of cleanups) {
+      cleanup()
+    }
   }
 }

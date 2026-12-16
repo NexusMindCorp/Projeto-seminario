@@ -24,7 +24,7 @@
 | `01:30–04:00` | Norma ABNT NBR 25608/25609 & Fundação (Fase 1) | **Gabriel** | 3–4 | Explicar `GET /tv3/platform-capabilities` (`Accept-Version: 2.0`, erro `107`), `displayLayers` (`video` + `graphics`) e banco semântico `broadcast-metadata.json`. |
 | `04:00–06:30` | Arquitetura da IA, Lógica do Código e Resiliência (Fase 2) | **Gianlucca** | 5–6 | Explicar `POST /api/orchestrate`, Gemini *Structured Outputs* sem `editorialSensoryHint`, pós-validador físico e fallback em 3 camadas (Gemini → Ollama → Contingência). |
 | `06:30–11:30` | **Demonstração Ao Vivo (5 cenários)** | **Gianlucca** (operando) + **Gabriel** (comentando ABNT) | 7 | Alternar para o navegador com `/` e `/?view=iot` lado a lado (roteiro de cliques abaixo). |
-| `11:30–13:00` | Transparência: Real vs. Simulado + Resultados dos Testes | **Gabriel** | 8–9 | Mostrar quadro Real vs. Simulado/Mockado e resultados (`24/24` testes, latências reais `1,3–2,7 s`). |
+| `11:30–13:00` | Transparência: Real vs. Simulado + Resultados dos Testes | **Gabriel** | 8–9 | Mostrar quadro Real vs. Simulado/Mockado e resultados (`27/27` testes, latências reais `1,3–2,7 s`). |
 | `13:00–14:00` | Conclusão e Próximos Passos | **Gianlucca** | 10 | Fechamento reforçando valor da orquestração autônoma por IA na TV 3.0. |
 | `14:00–15:00` | Margem de Segurança / Perguntas | **Ambos** | 10 | Buffer para eventuais latências de rede ou perguntas da banca. |
 

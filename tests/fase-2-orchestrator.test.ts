@@ -18,6 +18,7 @@ import {
   solicitarPlanoOrquestracao,
 } from '../src/services/orchestratorService.ts'
 import {
+  assinarBarramentoSensorial,
   ehMensagemBarramentoSensorial,
   montarMensagemSensorial,
 } from '../src/services/sensoryBusService.ts'
@@ -547,5 +548,145 @@ describe('Fase 2.4 — Barramento Sensorial BroadcastChannel (RBT Nível 2)', ()
       }),
       false,
     )
+  })
+})
+
+describe('Subfases 3.11 e 3.12 — Progressão Ataque→Gol e Escuta Multi-Canal IoT (RBT Nível 2)', () => {
+  it('aplica vermelho firme no ataque (111s) e pulso flash em todos os 3 gols no perfil avançado', () => {
+    const normalPlan = montarPlanoDeterministico(
+      makeRequest('advanced', resolveSceneAtTime(0)),
+    )
+    assert.equal(normalPlan.sensoryModule.enabled, true)
+    assert.equal(normalPlan.sensoryModule.lightPattern, 'steady')
+    assert.equal(normalPlan.sensoryModule.acMode, 'eco')
+
+    const attackScene = resolveSceneAtTime(111)
+    assert.equal(attackScene.eventType, 'attack_buildup')
+    const attackPlan = montarPlanoDeterministico(
+      makeRequest('advanced', attackScene),
+    )
+    assert.equal(attackPlan.sensoryModule.enabled, true)
+    assert.equal(attackPlan.sensoryModule.lightColorHex, '#EF4444')
+    assert.equal(attackPlan.sensoryModule.lightPattern, 'steady')
+    assert.equal(attackPlan.sensoryModule.acMode, 'cool')
+
+    for (const goalSec of [10, 67, 119]) {
+      const scene = resolveSceneAtTime(goalSec)
+      assert.equal(scene.eventType, 'goal_climax')
+      const advGoalPlan = montarPlanoDeterministico(makeRequest('advanced', scene))
+      assert.equal(advGoalPlan.sensoryModule.enabled, true)
+      assert.equal(
+        advGoalPlan.sensoryModule.lightPattern,
+        'flash',
+        `Gol em ${goalSec}s deve usar lightPattern=flash`,
+      )
+
+      const limitedGoalPlan = montarPlanoDeterministico(
+        makeRequest('limited', scene),
+      )
+      assert.equal(limitedGoalPlan.sensoryModule.enabled, false)
+    }
+  })
+
+  it('orienta ataque vermelho steady e gol pulsante flash no prompt sem vazar editorialSensoryHint', () => {
+    const attackPrompt = montarPromptOrquestracao(
+      makeRequest('advanced', resolveSceneAtTime(111)),
+    )
+    assert.match(attackPrompt.systemInstruction, /attack_buildup/)
+    assert.match(attackPrompt.systemInstruction, /goal_climax/)
+    assert.match(attackPrompt.systemInstruction, /flash/)
+    assert.equal(
+      attackPrompt.userPrompt.includes('editorialSensoryHint'),
+      false,
+    )
+  })
+
+  it('assinarBarramentoSensorial entrega eventos válidos via fallback de storage e remove listener no unsubscribe', () => {
+    interface TestGlobalEventTarget {
+      addEventListener?: (
+        type: string,
+        listener: (ev: unknown) => void,
+      ) => void
+      removeEventListener?: (
+        type: string,
+        listener: (ev: unknown) => void,
+      ) => void
+    }
+
+    const globalTarget = globalThis as unknown as TestGlobalEventTarget
+    const originalAdd = globalTarget.addEventListener
+    const originalRemove = globalTarget.removeEventListener
+    const listeners = new Map<string, Array<(ev: unknown) => void>>()
+
+    globalTarget.addEventListener = (
+      type: string,
+      listener: (ev: unknown) => void,
+    ) => {
+      const current = listeners.get(type) ?? []
+      listeners.set(type, [...current, listener])
+    }
+
+    globalTarget.removeEventListener = (
+      type: string,
+      listener: (ev: unknown) => void,
+    ) => {
+      const current = listeners.get(type) ?? []
+      listeners.set(
+        type,
+        current.filter((item) => item !== listener),
+      )
+    }
+
+    try {
+      const received: string[] = []
+      const unsubscribe = assinarBarramentoSensorial((msg) => {
+        received.push(`${msg.sceneId}:${msg.payload.lightPattern}`)
+      })
+
+      const attackScene = resolveSceneAtTime(111)
+      const attackMsg = montarMensagemSensorial(
+        'advanced',
+        attackScene,
+        montarPlanoDeterministico(makeRequest('advanced', attackScene)),
+      )
+      const goalMsg = montarMensagemSensorial(
+        'advanced',
+        goalScene,
+        montarPlanoDeterministico(makeRequest('advanced', goalScene)),
+      )
+
+      const storageListeners = listeners.get('storage') ?? []
+      assert.ok(storageListeners.length >= 1)
+
+      for (const listener of storageListeners) {
+        listener({
+          key: 'tv3-sensory-bus:other',
+          newValue: JSON.stringify(attackMsg),
+        })
+        listener({
+          key: 'tv3-sensory-bus:latest',
+          newValue: '{json-invalido',
+        })
+        listener({
+          key: 'tv3-sensory-bus:latest',
+          newValue: JSON.stringify(attackMsg),
+        })
+        listener({
+          key: 'tv3-sensory-bus:latest',
+          newValue: JSON.stringify(goalMsg),
+        })
+      }
+
+      assert.deepEqual(received, [
+        'scene-07-flamengo-buildup-2:steady',
+        'scene-08-flamengo-comeback-goal:flash',
+      ])
+
+      unsubscribe()
+      assert.equal((listeners.get('storage') ?? []).length, 0)
+    } finally {
+      globalTarget.addEventListener = originalAdd
+      globalTarget.removeEventListener = originalRemove
+    }
   })
 })

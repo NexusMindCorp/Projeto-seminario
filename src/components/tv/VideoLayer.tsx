@@ -42,6 +42,7 @@ export interface VideoLayerProps {
   onTogglePlayPause: () => void
   onSwapAngles: () => void
   onCycleReplayAngle?: () => void
+  onPrefetchSceneById?: (sceneId: string) => void
   postMatchOverlay?: ReactNode
   children?: ReactNode
 }
@@ -72,6 +73,7 @@ export function CamadaVideo({
   onTogglePlayPause,
   onSwapAngles,
   onCycleReplayAngle,
+  onPrefetchSceneById,
   postMatchOverlay,
   children,
 }: VideoLayerProps) {
@@ -515,6 +517,7 @@ export function CamadaVideo({
                   }
                 }}
                 onTimeUpdate={(e) => onTimeUpdate(e.currentTarget.currentTime)}
+                onSeeked={(e) => onTimeUpdate(e.currentTarget.currentTime)}
                 onPlay={() => onPlayStateChange(true)}
                 onPause={() => onPlayStateChange(false)}
                 onEnded={() => {
@@ -633,6 +636,8 @@ export function CamadaVideo({
                       type="button"
                       title={`${scene.title} (${formatarTimecode(scene.startTimeSec)})`}
                       aria-label={`Ir para ${scene.title} em ${formatarTimecode(scene.startTimeSec)}`}
+                      onMouseEnter={() => onPrefetchSceneById?.(scene.id)}
+                      onFocus={() => onPrefetchSceneById?.(scene.id)}
                       onClick={() => {
                         const video = primaryVideoRef.current
                         if (video) {

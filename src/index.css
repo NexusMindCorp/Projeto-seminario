@@ -164,3 +164,35 @@
       }
     }
 }
+
+@keyframes led-goal-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: brightness(1.18);
+  }
+  50% {
+    opacity: 0.34;
+    transform: scale(0.94);
+    filter: brightness(0.72);
+  }
+}
+
+@keyframes led-ambient-breathe {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.58;
+    transform: scale(0.97);
+  }
+}
+
+.animate-led-goal {
+  animation: led-goal-pulse 0.68s ease-in-out infinite;
+}
+
+.animate-led-breathe {
+  animation: led-ambient-breathe 1.6s ease-in-out infinite;
+}

@@ -89,6 +89,7 @@ export function BancadaTransmissao() {
               onTogglePlayPause={state.togglePlayPause}
               onSwapAngles={state.toggleSwapAngles}
               onCycleReplayAngle={state.cycleReplayAngle}
+              onPrefetchSceneById={state.prefetchSceneById}
               postMatchOverlay={
                 state.showPostMatchStats ? (
                   <PostMatchStatsOverlay

@@ -97,7 +97,7 @@
       "secondaryLabel": "Ângulo Alternativo de Replay",
       "editorialSensoryHint": {
         "lightColorHex": "#FB7185",
-        "lightPattern": "pulse",
+        "lightPattern": "flash",
         "lightIntensity": 82,
         "targetTemperatureC": 21,
         "acMode": "cool",
@@ -182,7 +182,7 @@
       "secondaryLabel": "Ângulo Alternativo de Replay",
       "editorialSensoryHint": {
         "lightColorHex": "#EF4444",
-        "lightPattern": "pulse",
+        "lightPattern": "flash",
         "lightIntensity": 92,
         "targetTemperatureC": 20,
         "acMode": "cool",
@@ -233,12 +233,12 @@
       "secondaryOffsetSec": 0,
       "secondaryLabel": "Indisponível na Transição",
       "editorialSensoryHint": {
-        "lightColorHex": "#F59E0B",
+        "lightColorHex": "#EF4444",
         "lightPattern": "steady",
-        "lightIntensity": 55,
+        "lightIntensity": 78,
         "targetTemperatureC": 21,
-        "acMode": "eco",
-        "description": "Tom âmbar de alerta preparatório antes do lance decisivo."
+        "acMode": "cool",
+        "description": "Alerta vermelho firme antes do chute decisivo, preparando a sala para a pulsação do gol."
       }
     },
     {

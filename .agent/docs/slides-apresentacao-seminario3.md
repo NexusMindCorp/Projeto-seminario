@@ -94,7 +94,7 @@ flowchart LR
 | Perfil 3 (`420 MB`) · Gol Virada | `1709 ms` | `multiview_uhd` | `full_broadcast_hud` | `#E31B23` · `flash` · `18 °C boost` |
 | Perfil 3 (`32 MB`) · Gol Virada | `1489 ms` | `single_saving` *(corte)* | `compact_card` | **Standby** *(corte por RAM)* |
 
-- **Qualidade:** `tsc`, `vite build` e `oxlint` com **0 erros**; **24/24 testes automatizados** (`node:test`) aprovados.
+- **Qualidade:** `tsc`, `vite build` e `oxlint` com **0 erros**; **27/27 testes automatizados** (`node:test`) aprovados.
 
 ---
 

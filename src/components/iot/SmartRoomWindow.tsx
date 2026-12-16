@@ -68,7 +68,18 @@ export function JanelaSalaInteligente() {
 
   useEffect(() => {
     const unsubscribe = assinarBarramentoSensorial((incoming) => {
-      setMessages((prev) => [incoming, ...prev.slice(0, 14)])
+      setMessages((prev) => {
+        const currentLatest = prev[0]
+        if (
+          currentLatest &&
+          currentLatest.timestampIso === incoming.timestampIso &&
+          currentLatest.sceneId === incoming.sceneId &&
+          currentLatest.profileId === incoming.profileId
+        ) {
+          return prev
+        }
+        return [incoming, ...prev.slice(0, 14)]
+      })
     })
     return unsubscribe
   }, [])
@@ -195,11 +206,11 @@ export function JanelaSalaInteligente() {
             <div
               aria-hidden="true"
               className={`pointer-events-none absolute inset-0 transition-opacity ${
-                lampPattern === 'flash' ? 'duration-75' : 'duration-150'
-              } ${
-                lampPattern === 'flash' || lampPattern === 'pulse'
-                  ? 'animate-pulse'
-                  : ''
+                lampPattern === 'flash'
+                  ? 'animate-led-goal duration-75'
+                  : lampPattern === 'pulse'
+                    ? 'animate-led-breathe duration-150'
+                    : 'duration-150'
               }`}
               style={{
                 background: `radial-gradient(circle at 25% 45%, ${glowStrong} 0%, ${glowSoft} 42%, transparent 75%)`,
@@ -214,9 +225,11 @@ export function JanelaSalaInteligente() {
               <div
                 aria-hidden="true"
                 className={`pointer-events-none absolute inset-0 transition-all ${
-                  lampPattern === 'flash' ? 'duration-75' : 'duration-150'
-                } ${
-                  lampPattern === 'pulse' ? 'animate-pulse' : ''
+                  lampPattern === 'flash'
+                    ? 'animate-led-goal duration-75'
+                    : lampPattern === 'pulse'
+                      ? 'animate-led-breathe duration-150'
+                      : 'duration-150'
                 }`}
                 style={{
                   background: `radial-gradient(circle at 50% 42%, ${beamCore} 0%, ${beamMid} 38%, transparent 72%)`,
@@ -245,7 +258,11 @@ export function JanelaSalaInteligente() {
                   className={`relative flex size-16 items-center justify-center rounded-full border-2 transition-all ${
                     lampPattern === 'flash' ? 'duration-75' : 'duration-150'
                   } ${
-                    isActive && lampPattern === 'pulse' ? 'animate-pulse' : ''
+                    isActive && lampPattern === 'flash'
+                      ? 'animate-led-goal'
+                      : isActive && lampPattern === 'pulse'
+                        ? 'animate-led-breathe'
+                        : ''
                   }`}
                   style={{
                     backgroundColor: isActive
@@ -312,7 +329,7 @@ export function JanelaSalaInteligente() {
               <div className="mt-3 w-full px-1">
                 <div className="relative h-2 w-full rounded-full border border-white/10 bg-[#0B0F17]">
                   <div
-                    className={`h-full rounded-full transition-all duration-500 ${
+                    className={`h-full rounded-full transition-all duration-150 ${
                       isActive
                         ? 'bg-gradient-to-r from-sky-400 via-cyan-400 to-amber-400 opacity-90'
                         : 'bg-slate-700 opacity-30'
@@ -322,7 +339,7 @@ export function JanelaSalaInteligente() {
                   {isActive && (
                     <span
                       aria-hidden="true"
-                      className="absolute top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#131A26] bg-slate-100 shadow transition-all duration-500"
+                      className="absolute top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#131A26] bg-slate-100 shadow transition-all duration-150"
                       style={{ left: `${acPositionPct}%` }}
                     />
                   )}

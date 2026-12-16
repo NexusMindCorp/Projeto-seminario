@@ -364,9 +364,11 @@ export function useTransmissaoAdaptativa() {
   }, [profileId, effectiveCapabilities, capabilitiesStatus, forceFallback])
 
   const prefetchSceneEvent = useCallback(
-    (targetScene: BroadcastSceneEvent) => {
+    async (
+      targetScene: BroadcastSceneEvent,
+    ): Promise<OrchestrationPlan | null> => {
       if (capabilitiesStatus !== 'ready' || !effectiveCapabilities) {
-        return
+        return null
       }
       const cacheKey = buildOrchestrationCacheKey(
         profileId,
@@ -374,16 +376,18 @@ export function useTransmissaoAdaptativa() {
         targetScene.id,
         forceFallback,
       )
-      if (
-        planCacheRef.current.has(cacheKey) ||
-        prefetchPromisesRef.current.has(cacheKey)
-      ) {
-        return
+      const cached = planCacheRef.current.get(cacheKey)
+      if (cached) {
+        return cached
+      }
+      const existingPromise = prefetchPromisesRef.current.get(cacheKey)
+      if (existingPromise) {
+        return await existingPromise.catch(() => null)
       }
 
       const controller = prefetchAbortControllerRef.current
       if (!controller || controller.signal.aborted) {
-        return
+        return null
       }
 
       const promise = solicitarPlanoOrquestracao(
@@ -412,6 +416,7 @@ export function useTransmissaoAdaptativa() {
       // Evita unhandled rejection caso o prefetch seja oportunístico em background
       void promise.catch(() => {})
       prefetchPromisesRef.current.set(cacheKey, promise)
+      return await promise.catch(() => null)
     },
     [capabilitiesStatus, effectiveCapabilities, forceFallback, profileId],
   )
@@ -420,46 +425,61 @@ export function useTransmissaoAdaptativa() {
     (sceneId: string) => {
       const target = manifest.scenes.find((scene) => scene.id === sceneId)
       if (target) {
-        prefetchSceneEvent(target)
+        void prefetchSceneEvent(target)
       }
     },
     [manifest.scenes, prefetchSceneEvent],
   )
 
-  // 2c. Prefetch preditivo ~6.5s antes da transição de cena durante reprodução ativa
+  // 2c. Lookahead sequencial em cadeia (+1 e +2) assim que a cena atual estabiliza, evitando rajada 429 e cobrindo latências altas da LLM
   useEffect(() => {
     if (
-      !isPlaying ||
       capabilitiesStatus !== 'ready' ||
-      !effectiveCapabilities
+      !effectiveCapabilities ||
+      orchestrationStatus !== 'ready' ||
+      !isPlanSynced
     ) {
       return
     }
 
-    const remainingSec = activeScene.endTimeSec - currentTimeSec
-    if (remainingSec > 6.5 || remainingSec <= 0) {
-      return
-    }
-
+    let cancelled = false
     const currentIndex = manifest.scenes.findIndex(
-      (scene) => scene.id === activeScene.id,
+      (scene) => scene.id === activeSceneId,
     )
     if (currentIndex < 0) {
       return
     }
 
-    const nextScene = manifest.scenes[currentIndex + 1]
-    if (!nextScene) {
-      return
+    const warmAheadSequentially = async () => {
+      const nextScene = manifest.scenes[currentIndex + 1]
+      if (!nextScene) {
+        return
+      }
+      await prefetchSceneEvent(nextScene)
+      if (cancelled) {
+        return
+      }
+
+      const secondNextScene = manifest.scenes[currentIndex + 2]
+      if (
+        secondNextScene &&
+        (isPlaying || effectiveCapabilities.sensoryEffectTypes.length > 0)
+      ) {
+        await prefetchSceneEvent(secondNextScene)
+      }
     }
 
-    prefetchSceneEvent(nextScene)
+    void warmAheadSequentially()
+    return () => {
+      cancelled = true
+    }
   }, [
     isPlaying,
     capabilitiesStatus,
     effectiveCapabilities,
-    activeScene,
-    currentTimeSec,
+    orchestrationStatus,
+    isPlanSynced,
+    activeSceneId,
     manifest.scenes,
     prefetchSceneEvent,
   ])

@@ -48,6 +48,8 @@
 | **Feat `3.8`:** Integridade Pós-Jogo por Perfil e Resumo IA da Partida (Avançado) | Gabriel Lineker | Concluído | Nível 2 | [`.agent/features/feat-stats-perfil-e-resumo-ia.md`](features/feat-stats-perfil-e-resumo-ia.md) |
 | **Feat `3.9`:** Estilização Broadcast Studio Dark Mode e Ergonomia UI/UX | Gabriel Lineker | Concluído | Nível 1 | [`.agent/features/feat-estilizacao-broadcast-studio.md`](features/feat-estilizacao-broadcast-studio.md) |
 | **Fix `3.10`:** Sincronia Imediata IoT (Prefetch Compartilhado 6.5s e Resposta Rápida) | Gabriel Lineker | Concluído | Nível 2 | [`.agent/features/fix-sincronia-iot-prefetch.md`](features/fix-sincronia-iot-prefetch.md) |
+| **Feat `3.11`:** Sincronismo LED IoT (Vermelho Firme no Ataque → Pulso no Gol) | Gabriel Lineker | Concluído | Nível 2 | [`.agent/features/feat-efeito-led-ataque-e-gol.md`](features/feat-efeito-led-ataque-e-gol.md) |
+| **Fix `3.12`:** Lookahead em Cadeia, Barramento Resiliente e Testes de Sincronia IoT | Gabriel Lineker | Concluído | Nível 2 | [`.agent/features/fix-sincronia-luzes-e-testes.md`](features/fix-sincronia-luzes-e-testes.md) |
 
 ---
 

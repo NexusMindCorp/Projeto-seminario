@@ -52,6 +52,8 @@
 | `3.8` | Integridade Pós-Jogo por Perfil e Resumo IA da Partida (Avançado) | Gabriel Lineker | `Concluído` | `2026-12-16` | [`feat-stats-perfil-e-resumo-ia.md`](../features/feat-stats-perfil-e-resumo-ia.md) |
 | `3.9` | Estilização Broadcast Studio Dark Mode e Ergonomia UI/UX | Gabriel Lineker | `Concluído` | `2026-12-16` | [`feat-estilizacao-broadcast-studio.md`](../features/feat-estilizacao-broadcast-studio.md) |
 | `3.10` | Sincronia Imediata IoT (Prefetch Compartilhado 6.5s e Resposta Rápida) | Gabriel Lineker | `Concluído` | `2026-12-16` | [`fix-sincronia-iot-prefetch.md`](../features/fix-sincronia-iot-prefetch.md) |
+| `3.11` | Sincronismo LED IoT (Vermelho Firme no Ataque → Pulso no Gol) | Gabriel Lineker | `Concluído` | `2026-12-16` | [`feat-efeito-led-ataque-e-gol.md`](../features/feat-efeito-led-ataque-e-gol.md) |
+| `3.12` | Lookahead em Cadeia, Barramento Resiliente e Testes de Sincronia IoT | Gabriel Lineker | `Concluído` | `2026-12-16` | [`fix-sincronia-luzes-e-testes.md`](../features/fix-sincronia-luzes-e-testes.md) |
 
 ---
 
@@ -269,3 +271,12 @@ Para garantir independência total entre a Fase 1 e a Fase 2, os módulos abaixo
 #### Subfase 3.10 — Sincronia Imediata IoT (Prefetch Compartilhado 6.5s e Resposta Rápida)
 - [x] Ampliar *lookahead* para `6,5 s`, reaproveitar *promises* de *prefetch* em voo em `useAdaptiveBroadcast.ts` e pré-aquecer cena alvo no hover/foco dos atalhos em `BroadcastWorkbench.tsx`.
 - [x] Reduzir latência visual de transição (`duration-75` em `flash`, `duration-150` normal) em `SmartRoomWindow.tsx`.
+
+#### Subfase 3.11 — Sincronismo LED IoT (Vermelho Firme no Ataque → Pulso no Gol)
+- [x] Adicionar `@keyframes led-goal-pulse` (`0.68s`) e `led-ambient-breathe` (`1.6s`) em `src/index.css` e aplicá-los ao núcleo, feixe e halo em `SmartRoomWindow.tsx`.
+- [x] Alinhar `scene-07` (`attack_buildup`) para `#EF4444` `steady` em `broadcast-metadata.json` e orientar vermelho firme no ataque → pulsação no gol no prompt de `orchestratorEngine.ts`.
+
+#### Subfase 3.12 — Lookahead em Cadeia, Barramento Resiliente e Testes de Sincronia IoT
+- [x] Substituir janela tardia por *lookahead* sequencial em cadeia (`+1` e `+2` após cena ativa estabilizar) em `useAdaptiveBroadcast.ts` e conectar pré-aquecimento + `onSeeked` nos marcadores de gol de `VideoLayer.tsx`.
+- [x] Adicionar escuta complementar via `storage` no `sensoryBusService.ts`, deduplicação + `duration-150` na barra térmica da `SmartRoomWindow.tsx` e `lightPattern: "flash"` nos 3 gols de fallback em `broadcast-metadata.json`.
+- [x] Adicionar testes RBT Nível 2 cobrindo progressão ataque → gol, barramento sensorial multi-canal e consistência dos 3 gols.
