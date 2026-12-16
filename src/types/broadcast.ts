@@ -71,6 +71,36 @@ export interface BroadcastQuickJump {
   sceneId: string
 }
 
+export interface MatchStatRow {
+  label: string
+  homeValue: string
+  awayValue: string
+}
+
+export interface PlayerPerformanceNote {
+  player: string
+  rating: string
+  note: string
+}
+
+export interface PostMatchAiReview {
+  headline: string
+  summary: string
+  highlights: string[]
+  topPerformers: PlayerPerformanceNote[]
+}
+
+export interface FinalMatchSummary {
+  homeTeam: string
+  awayTeam: string
+  homeScore: number
+  awayScore: number
+  venueDate: string
+  goalsSummary: string
+  stats: MatchStatRow[]
+  aiMatchReview: PostMatchAiReview
+}
+
 export interface BroadcastManifest {
   matchTitle: string
   competition: string
@@ -78,4 +108,5 @@ export interface BroadcastManifest {
   fallbackVideo: BroadcastVideoSource
   quickJumps: BroadcastQuickJump[]
   scenes: BroadcastSceneEvent[]
+  finalMatchSummary: FinalMatchSummary
 }

@@ -33,12 +33,16 @@ export interface VideoLayerProps {
   isPlaying: boolean
   swappedAngles: boolean
   replayAngleIndex?: number
+  hudVisible?: boolean
+  onToggleHud?: () => void
   onTimeUpdate: (timeSec: number) => void
   onLoadedMetadata: (durationSec: number) => void
   onPlayStateChange: (playing: boolean) => void
+  onEnded?: () => void
   onTogglePlayPause: () => void
   onSwapAngles: () => void
   onCycleReplayAngle?: () => void
+  postMatchOverlay?: ReactNode
   children?: ReactNode
 }
 
@@ -59,12 +63,16 @@ export function CamadaVideo({
   isPlaying,
   swappedAngles,
   replayAngleIndex = 0,
+  hudVisible,
+  onToggleHud,
   onTimeUpdate,
   onLoadedMetadata,
   onPlayStateChange,
+  onEnded,
   onTogglePlayPause,
   onSwapAngles,
   onCycleReplayAngle,
+  postMatchOverlay,
   children,
 }: VideoLayerProps) {
   const secondaryVideoRef = useRef<HTMLVideoElement | null>(null)
@@ -73,7 +81,11 @@ export function CamadaVideo({
   const [useFallbackMedia, setUseFallbackMedia] = useState(false)
   const [mediaUnavailable, setMediaUnavailable] = useState(false)
   const [isMuted, setIsMuted] = useState(false)
-  const [hudVisible, setHudVisible] = useState(true)
+  const [localHudVisible, setLocalHudVisible] = useState(true)
+
+  const effectiveHudVisible = hudVisible ?? localHudVisible
+  const handleToggleHud =
+    onToggleHud ?? (() => setLocalHudVisible((prev) => !prev))
 
   const activeSource = useFallbackMedia
     ? manifest.fallbackVideo
@@ -411,11 +423,11 @@ export function CamadaVideo({
           )}
           <button
             type="button"
-            onClick={() => setHudVisible((prev) => !prev)}
-            aria-pressed={!hudVisible}
+            onClick={handleToggleHud}
+            aria-pressed={!effectiveHudVisible}
             className="inline-flex items-center gap-1 rounded border border-zinc-700 bg-zinc-800/80 px-2 py-0.5 text-[11px] font-medium text-zinc-200 transition hover:border-zinc-500 hover:bg-zinc-700 focus-visible:outline-2 focus-visible:outline-sky-400"
           >
-            {hudVisible ? (
+            {effectiveHudVisible ? (
               <>
                 <EyeOff className="size-3" />
                 Ocultar HUD
@@ -435,115 +447,125 @@ export function CamadaVideo({
       </div>
 
       {/* Palco principal (16:9 no modo único/PiP ou Estúdio Multiview UHD sem corte) */}
-      {mediaUnavailable ? (
-        <div className="relative aspect-video w-full bg-black">
-          <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center">
-            <div className="rounded-full border border-amber-500/40 bg-amber-500/10 p-3 text-amber-400">
-              <AlertTriangle className="size-6" />
-            </div>
-            <div className="max-w-md space-y-1">
-              <h3 className="text-sm font-semibold text-zinc-100">
-                Mídia local (.mp4) não encontrada em{' '}
-                <code className="font-mono text-amber-300">public/videos/</code>
-              </h3>
-              <p className="text-xs leading-relaxed text-zinc-400">
-                Posicione os arquivos{' '}
-                <code className="font-mono text-zinc-300">
-                  {manifest.primaryVideo.src}
-                </code>{' '}
-                ou{' '}
-                <code className="font-mono text-zinc-300">
-                  {manifest.fallbackVideo.src}
-                </code>{' '}
-                para reprodução real. A orquestração da IA e os metadados
-                continuam operacionais via linha do tempo abaixo.
-              </p>
-            </div>
-          </div>
-
-          {hudVisible && (
-            <div className="pointer-events-none absolute inset-0 z-10">
-              {children}
-            </div>
-          )}
-        </div>
-      ) : (
-        <div
-          className={
-            isMultiview
-              ? 'grid grid-cols-1 items-center gap-2 bg-zinc-950 p-2 md:grid-cols-[2.1fr_1fr]'
-              : 'relative aspect-video w-full bg-black'
-          }
-        >
-          {/* Player 1 — Sinal Principal (mantido montado ao alternar foco) */}
-          <div className={primarySlotClassName}>
-            <video
-              ref={primaryVideoRef}
-              src={activeSource.src}
-              muted={primaryMuted}
-              playsInline
-              preload="metadata"
-              onError={handleVideoError}
-              onLoadedMetadata={(e) => {
-                const dur = e.currentTarget.duration
-                if (Number.isFinite(dur) && dur > 0) {
-                  onLoadedMetadata(dur)
-                }
-              }}
-              onTimeUpdate={(e) => onTimeUpdate(e.currentTarget.currentTime)}
-              onPlay={() => onPlayStateChange(true)}
-              onPause={() => onPlayStateChange(false)}
-              onEnded={() => onPlayStateChange(false)}
-              className="h-full w-full object-contain"
-            />
-
-            <div className="pointer-events-none absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 rounded bg-black/75 px-2 py-0.5 font-mono text-[10px] font-medium text-zinc-100 backdrop-blur-xs">
-              <Film className="size-3 text-sky-400" />
-              {isMultiview
-                ? swappedAngles
-                  ? 'CAM 1 · SINAL PRINCIPAL'
-                  : 'SINAL PRINCIPAL · AO VIVO'
-                : `SINAL PRINCIPAL · ${activeSource.resolution}`}
-            </div>
-          </div>
-
-          {/* Player 2 — Sincronizado (PiP HD ou Multiview Split UHD, mantido montado ao alternar foco) */}
-          {showSecondaryPlayer && (
-            <div className={secondarySlotClassName}>
-              <video
-                ref={secondaryVideoRef}
-                src={activeScene.secondaryVideoSrc ?? activeSource.src}
-                loop={Boolean(activeScene.secondaryVideoSrc)}
-                muted={secondaryMuted}
-                playsInline
-                preload="auto"
-                className="h-full w-full object-contain"
-              />
-              <div className="pointer-events-none absolute top-1.5 left-1.5 inline-flex items-center gap-1 rounded bg-black/80 px-1.5 py-0.5 font-mono text-[10px] font-medium text-emerald-300">
-                <Layers className="size-2.5" />
-                {isMultiview
-                  ? activeAngle && angles
-                    ? `UHD CAM 2 · ${safeAngleIndex + 1}/${angles.length} ${activeAngle.label}`
-                    : `UHD CAM 2 · ${activeScene.secondaryLabel}`
-                  : `PiP HD · ${activeScene.secondaryLabel}`}
+      <div className="relative">
+        {mediaUnavailable ? (
+          <div className="relative aspect-video w-full bg-black">
+            <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center">
+              <div className="rounded-full border border-amber-500/40 bg-amber-500/10 p-3 text-amber-400">
+                <AlertTriangle className="size-6" />
+              </div>
+              <div className="max-w-md space-y-1">
+                <h3 className="text-sm font-semibold text-zinc-100">
+                  Mídia local (.mp4) não encontrada em{' '}
+                  <code className="font-mono text-amber-300">public/videos/</code>
+                </h3>
+                <p className="text-xs leading-relaxed text-zinc-400">
+                  Posicione os arquivos{' '}
+                  <code className="font-mono text-zinc-300">
+                    {manifest.primaryVideo.src}
+                  </code>{' '}
+                  ou{' '}
+                  <code className="font-mono text-zinc-300">
+                    {manifest.fallbackVideo.src}
+                  </code>{' '}
+                  para reprodução real. A orquestração da IA e os metadados
+                  continuam operacionais via linha do tempo abaixo.
+                </p>
               </div>
             </div>
-          )}
 
-          {/* Camada displayLayers[graphics] sempre sobre o vídeo em foco 16:9 */}
-          {hudVisible && (
-            <div
-              className={
-                isMultiview
-                  ? 'pointer-events-none relative z-10 col-start-1 row-start-1 aspect-video w-full md:col-start-1 md:row-start-1'
-                  : 'pointer-events-none absolute inset-0 z-10'
-              }
-            >
-              {children}
+            {effectiveHudVisible && (
+              <div className="pointer-events-none absolute inset-0 z-10">
+                {children}
+              </div>
+            )}
+          </div>
+        ) : (
+          <div
+            className={
+              isMultiview
+                ? 'grid grid-cols-1 items-center gap-2 bg-zinc-950 p-2 md:grid-cols-[2.1fr_1fr]'
+                : 'relative aspect-video w-full bg-black'
+            }
+          >
+            {/* Player 1 — Sinal Principal (mantido montado ao alternar foco) */}
+            <div className={primarySlotClassName}>
+              <video
+                ref={primaryVideoRef}
+                src={activeSource.src}
+                muted={primaryMuted}
+                playsInline
+                preload="metadata"
+                onError={handleVideoError}
+                onLoadedMetadata={(e) => {
+                  const dur = e.currentTarget.duration
+                  if (Number.isFinite(dur) && dur > 0) {
+                    onLoadedMetadata(dur)
+                  }
+                }}
+                onTimeUpdate={(e) => onTimeUpdate(e.currentTarget.currentTime)}
+                onPlay={() => onPlayStateChange(true)}
+                onPause={() => onPlayStateChange(false)}
+                onEnded={() => {
+                  if (onEnded) {
+                    onEnded()
+                  } else {
+                    onPlayStateChange(false)
+                  }
+                }}
+                className="h-full w-full object-contain"
+              />
+
+              <div className="pointer-events-none absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 rounded bg-black/75 px-2 py-0.5 font-mono text-[10px] font-medium text-zinc-100 backdrop-blur-xs">
+                <Film className="size-3 text-sky-400" />
+                {isMultiview
+                  ? swappedAngles
+                    ? 'CAM 1 · SINAL PRINCIPAL'
+                    : 'SINAL PRINCIPAL · AO VIVO'
+                  : `SINAL PRINCIPAL · ${activeSource.resolution}`}
+              </div>
             </div>
-          )}
-        </div>
-      )}
+
+            {/* Player 2 — Sincronizado (PiP HD ou Multiview Split UHD, mantido montado ao alternar foco) */}
+            {showSecondaryPlayer && (
+              <div className={secondarySlotClassName}>
+                <video
+                  ref={secondaryVideoRef}
+                  src={activeScene.secondaryVideoSrc ?? activeSource.src}
+                  loop={Boolean(activeScene.secondaryVideoSrc)}
+                  muted={secondaryMuted}
+                  playsInline
+                  preload="auto"
+                  className="h-full w-full object-contain"
+                />
+                <div className="pointer-events-none absolute top-1.5 left-1.5 inline-flex items-center gap-1 rounded bg-black/80 px-1.5 py-0.5 font-mono text-[10px] font-medium text-emerald-300">
+                  <Layers className="size-2.5" />
+                  {isMultiview
+                    ? activeAngle && angles
+                      ? `UHD CAM 2 · ${safeAngleIndex + 1}/${angles.length} ${activeAngle.label}`
+                      : `UHD CAM 2 · ${activeScene.secondaryLabel}`
+                    : `PiP HD · ${activeScene.secondaryLabel}`}
+                </div>
+              </div>
+            )}
+
+            {/* Camada displayLayers[graphics] sempre sobre o vídeo em foco 16:9 */}
+            {effectiveHudVisible && (
+              <div
+                className={
+                  isMultiview
+                    ? 'pointer-events-none relative z-10 col-start-1 row-start-1 aspect-video w-full md:col-start-1 md:row-start-1'
+                    : 'pointer-events-none absolute inset-0 z-10'
+                }
+              >
+                {children}
+              </div>
+            )}
+          </div>
+        )}
+
+        {postMatchOverlay}
+      </div>
 
       {/* Controles de transporte da transmissão */}
       <div className="flex flex-wrap items-center gap-3 border-t border-zinc-800 bg-zinc-900/90 px-3.5 py-2.5">

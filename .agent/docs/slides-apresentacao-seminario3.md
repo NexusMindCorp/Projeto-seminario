@@ -76,7 +76,7 @@ flowchart LR
 - **Roteiro na tela (`/` + `/?view=iot` lado a lado):**
   1. **Perfil 1 (Limitado, 38 MB):** Stream único econômico + Card leve + IoT em Standby.
   2. **Perfil 2 (Médio, 95 MB · `HD=1`):** `PiP HD` com **1 replay contínuo** do gol + **`Alternar Foco`** (troca destaque visual mantendo o **áudio sempre na transmissão principal**).
-  3. **Perfil 3 (Avançado, 420 MB · `UHD1=2`):** Contraste *Jogo Normal* (`58s`, tela única `16:9` limpa `single_saving`, sem janelinha atrasada) → clicar em *Disparar Momento do Gol (Virada)* (`119s`) ativa **Multiview Split UHD** (`Replay Multi-Ângulo (3 câmeras)`) + HUD completo + `flash` `#E31B23` + `18 °C boost`; **`Alternar Foco` / `Gesto`** trocam a janela em destaque enquanto **`Alternar Ângulo` / `Voz`** ciclam os **3 ângulos reais do gol (`1/3 → 2/3 → 3/3`)**, mantendo o **áudio sempre na transmissão principal** (e com botão **`Ocultar HUD`**).
+  3. **Perfil 3 (Avançado, 420 MB · `UHD1=2`):** Contraste *Jogo Normal* (`58s`, tela única `16:9` limpa `single_saving`, sem janelinha atrasada) → clicar em *Disparar Momento do Gol (Virada)* (`119s`) ativa **Multiview Split UHD** (`Replay Multi-Ângulo (3 câmeras)`) + HUD completo + `flash` `#E31B23` + `18 °C boost`; **`Alternar Foco` / `Gesto`** trocam a janela em destaque enquanto **`Alternar Ângulo` / `Voz`** ciclam os **3 ângulos reais do gol (`1/3 → 2/3 → 3/3`)**, mantendo o **áudio sempre na transmissão principal**, com controle sincronizado **`Ocultar/Exibir HUD`** via **Voz/Gestos** (ou barra da TV) e exibição automática da **tabela pós-jogo** ao término do vídeo (no **Perfil Avançado**, mostra todas as **7 estatísticas oficiais** e oferece o botão **`Ver Resumo IA da Partida`** com análise pós-jogo pré-sintetizada simulada, destaques e notas de jogadores).
   4. **Slider de Memória (`420 MB` → `32 MB`):** IA corta vídeo extra, HUD pesado e LEDs/ar-condicionado para proteger o receptor.
   5. **Inspetor JSON + Contingência:** comprovação ao vivo de `editorialSensoryHintSentToLlm: false`.
 
@@ -94,16 +94,17 @@ flowchart LR
 | Perfil 3 (`420 MB`) · Gol Virada | `1709 ms` | `multiview_uhd` | `full_broadcast_hud` | `#E31B23` · `flash` · `18 °C boost` |
 | Perfil 3 (`32 MB`) · Gol Virada | `1489 ms` | `single_saving` *(corte)* | `compact_card` | **Standby** *(corte por RAM)* |
 
-- **Qualidade:** `tsc`, `vite build` e `oxlint` com **0 erros**; **23/23 testes automatizados** (`node:test`) aprovados.
+- **Qualidade:** `tsc`, `vite build` e `oxlint` com **0 erros**; **24/24 testes automatizados** (`node:test`) aprovados.
 
 ---
 
 ## Slide 9 — Transparência: O que é Real vs. Simulado/Mockado
 - **Implementação Real:**
-  - Reprodução HTML5 real (1 ou 2 `<video>` sincronizados), banco de metadados da emissora, inferência real via Google Gemini *Structured Outputs* (e backup Ollama), validação de contrato ABNT NBR 25608 (`Accept-Version: 2.0` / erro `107`) e mensageria cross-window via `BroadcastChannel`.
+  - Reprodução HTML5 real (1 ou 2 `<video>` sincronizados), banco de metadados da emissora com as 7 estatísticas reais oficiais pós-jogo, inferência real via Google Gemini *Structured Outputs* (e backup Ollama), validação de contrato ABNT NBR 25608 (`Accept-Version: 2.0` / erro `107`) e mensageria cross-window via `BroadcastChannel`.
 - **Simulado / Limitações da PoC:**
   - Receptor TV 3.0 e slider de memória mockados em middleware Node local;
   - Clipes `.mp4` locais pré-cortados para os ângulos alternativos dos gols e reaproveitamento do sinal principal nos blocos de replay (sem HLS/DASH multi-bitrate nem *upscaling* 4K/8K);
+  - Botão **`Ver Resumo IA da Partida`** (disponível no **Perfil Avançado** junto às 7 estatísticas pós-jogo): exibe análise pós-jogo pré-sintetizada simulada (`aiMatchReview`, com destaques e notas de jogadores), sem chamada extra de LLM;
   - Comandos de Voz/Gestos acionados por botões simulados e atuadores IoT virtuais em janela separada (`/?view=iot`).
 
 ---

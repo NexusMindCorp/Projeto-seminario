@@ -44,6 +44,8 @@
 | **Fix `3.4`:** Redesign Funcional do Multiview UHD e Alternância de Foco | Gabriel Lineker | Concluído | Nível 1 | [`.agent/features/fix-multiview-uhd-foco.md`](features/fix-multiview-uhd-foco.md) |
 | **Fix `3.5`:** Replays Reais por Gol, Remoção Pré-Gol e HUD Limpo Ocultável | Gabriel Lineker | Concluído | Nível 2 | [`.agent/features/fix-replays-reais-e-hud-limpo.md`](features/fix-replays-reais-e-hud-limpo.md) |
 | **Fix `3.6`:** Replays Encadeados Multi-Ângulo, Áudio Fixo, Retorno Foco e IoT | Gabriel Lineker | Concluído | Nível 2 | [`.agent/features/fix-replays-encadeados-foco-iot.md`](features/fix-replays-encadeados-foco-iot.md) |
+| **Feat `3.7`:** HUD via Voz/Gestos e Tabela Pós-Jogo de Estatísticas Reais | Gabriel Lineker | Concluído | Nível 2 | [`.agent/features/feat-hud-multimodal-e-estatisticas-finais.md`](features/feat-hud-multimodal-e-estatisticas-finais.md) |
+| **Feat `3.8`:** Integridade Pós-Jogo por Perfil e Resumo IA da Partida (Avançado) | Gabriel Lineker | Concluído | Nível 2 | [`.agent/features/feat-stats-perfil-e-resumo-ia.md`](features/feat-stats-perfil-e-resumo-ia.md) |
 
 ---
 

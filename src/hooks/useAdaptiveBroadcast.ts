@@ -82,7 +82,11 @@ export function useTransmissaoAdaptativa() {
     null,
   )
   const [plan, setPlan] = useState<OrchestrationPlan | null>(null)
-  const [planSceneId, setPlanSceneId] = useState<string | null>(null)
+  const [planMeta, setPlanMeta] = useState<{
+    sceneId: string
+    profileId: ReceiverProfileId
+    memoryMb: number
+  } | null>(null)
   const [orchestrationStatus, setOrchestrationStatus] = useState<
     'loading' | 'ready' | 'error'
   >('loading')
@@ -100,6 +104,8 @@ export function useTransmissaoAdaptativa() {
     sceneId: string
     index: number
   }>({ sceneId: '', index: 0 })
+  const [hudVisible, setHudVisible] = useState(true)
+  const [showPostMatchStats, setShowPostMatchStats] = useState(false)
   const [lastMultimodalAction, setLastMultimodalAction] =
     useState<MultimodalActionFeedback | null>(null)
 
@@ -164,7 +170,14 @@ export function useTransmissaoAdaptativa() {
 
   const isBusy =
     capabilitiesStatus === 'loading' || orchestrationStatus === 'loading'
-  const isPlanSynced = plan !== null && planSceneId === activeScene.id
+  const isPlanSynced =
+    plan !== null &&
+    planMeta !== null &&
+    planMeta.sceneId === activeScene.id &&
+    planMeta.profileId === profileId &&
+    (effectiveCapabilities
+      ? planMeta.memoryMb === effectiveCapabilities.availableVolatileMemory
+      : true)
 
   // 1. Consulta GET /tv3/platform-capabilities ao trocar de perfil ou retry
   useEffect(() => {
@@ -214,7 +227,11 @@ export function useTransmissaoAdaptativa() {
 
     const applyPlan = (nextPlan: OrchestrationPlan) => {
       setPlan(nextPlan)
-      setPlanSceneId(activeScene.id)
+      setPlanMeta({
+        sceneId: activeScene.id,
+        profileId,
+        memoryMb: effectiveCapabilities.availableVolatileMemory,
+      })
       setOrchestrationStatus('ready')
       setOrchestrationError(null)
       if (!nextPlan.secondaryVideoEnabled) {
@@ -457,7 +474,36 @@ export function useTransmissaoAdaptativa() {
       }
     }
     setCurrentTimeSec(safeTarget)
+    setShowPostMatchStats(false)
   }, [])
+
+  const toggleHud = useCallback(() => {
+    setHudVisible((prev) => !prev)
+  }, [])
+
+  const handleVideoEnded = useCallback(() => {
+    setIsPlaying(false)
+    setShowPostMatchStats(true)
+  }, [])
+
+  const dismissPostMatchStats = useCallback(() => {
+    setShowPostMatchStats(false)
+  }, [])
+
+  const replayFromStart = useCallback(() => {
+    setShowPostMatchStats(false)
+    jumpToTime(0, true)
+  }, [jumpToTime])
+
+  const handleVideoTimeUpdate = useCallback(
+    (timeSec: number) => {
+      setCurrentTimeSec(timeSec)
+      if (timeSec < durationSec - 1.5) {
+        setShowPostMatchStats(false)
+      }
+    },
+    [durationSec],
+  )
 
   const togglePlayPause = useCallback(() => {
     const video = primaryVideoRef.current
@@ -493,7 +539,12 @@ export function useTransmissaoAdaptativa() {
 
   const triggerMultimodalCommand = useCallback(
     (
-      action: 'cycle_angle' | 'swap_focus' | 'jump_goal' | 'toggle_play',
+      action:
+        | 'cycle_angle'
+        | 'swap_focus'
+        | 'toggle_hud'
+        | 'jump_goal'
+        | 'toggle_play',
       channel: 'remote' | 'voice' | 'gesture',
     ) => {
       if (!plan) {
@@ -532,6 +583,10 @@ export function useTransmissaoAdaptativa() {
         } else {
           label = 'Alternar Ângulo (disponível no Multiview durante o gol)'
         }
+      } else if (action === 'toggle_hud') {
+        const nextVisible = !hudVisible
+        setHudVisible(nextVisible)
+        label = nextVisible ? 'Exibir HUD Tático' : 'Ocultar HUD Tático'
       } else if (action === 'jump_goal') {
         const goalJump =
           manifest.quickJumps.find((j) => j.id === 'jump-flamengo-winner') ??
@@ -555,6 +610,7 @@ export function useTransmissaoAdaptativa() {
       activeSceneId,
       activeScene.secondaryAngles,
       replayAngleIndex,
+      hudVisible,
       manifest.quickJumps,
       jumpToTime,
       togglePlayPause,
@@ -600,6 +656,13 @@ export function useTransmissaoAdaptativa() {
     toggleSwapAngles,
     replayAngleIndex,
     cycleReplayAngle,
+    hudVisible,
+    toggleHud,
+    showPostMatchStats,
+    handleVideoEnded,
+    handleVideoTimeUpdate,
+    dismissPostMatchStats,
+    replayFromStart,
     lastMultimodalAction,
     triggerMultimodalCommand,
   }

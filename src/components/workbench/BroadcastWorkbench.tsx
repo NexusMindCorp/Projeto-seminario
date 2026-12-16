@@ -10,6 +10,7 @@ import {
 } from 'lucide-react'
 import { useTransmissaoAdaptativa } from '../../hooks/useAdaptiveBroadcast.ts'
 import { CamadaGrafica } from '../tv/GraphicsLayer.tsx'
+import { PostMatchStatsOverlay } from '../tv/PostMatchStatsOverlay.tsx'
 import { CamadaVideo } from '../tv/VideoLayer.tsx'
 import { InspetorTecnico } from './TechnicalInspector.tsx'
 
@@ -73,12 +74,29 @@ export function BancadaTransmissao() {
             isPlaying={state.isPlaying}
             swappedAngles={state.swappedAngles}
             replayAngleIndex={state.replayAngleIndex}
-            onTimeUpdate={state.setCurrentTimeSec}
+            hudVisible={state.hudVisible}
+            onToggleHud={state.toggleHud}
+            onTimeUpdate={state.handleVideoTimeUpdate}
             onLoadedMetadata={state.setDurationSec}
             onPlayStateChange={state.setIsPlaying}
+            onEnded={state.handleVideoEnded}
             onTogglePlayPause={state.togglePlayPause}
             onSwapAngles={state.toggleSwapAngles}
             onCycleReplayAngle={state.cycleReplayAngle}
+            postMatchOverlay={
+              state.showPostMatchStats ? (
+                <PostMatchStatsOverlay
+                  summary={state.manifest.finalMatchSummary}
+                  graphicsMode={state.plan?.graphicsMode ?? 'compact_card'}
+                  profileId={state.profileId}
+                  availableVolatileMemoryMb={
+                    state.capabilities?.availableVolatileMemory
+                  }
+                  onReplay={state.replayFromStart}
+                  onDismiss={state.dismissPostMatchStats}
+                />
+              ) : null
+            }
           >
             <CamadaGrafica
               activeScene={state.activeScene}
@@ -152,6 +170,15 @@ export function BancadaTransmissao() {
                   >
                     Simular Voz: Ir ao Gol
                   </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      state.triggerMultimodalCommand('toggle_hud', 'voice')
+                    }
+                    className="rounded border border-sky-500/50 bg-sky-500/15 px-2.5 py-1 text-[11px] font-medium text-sky-200 transition hover:bg-sky-500/25 focus-visible:outline-2 focus-visible:outline-sky-400"
+                  >
+                    {`Simular Voz: ${state.hudVisible ? 'Ocultar HUD' : 'Exibir HUD'}`}
+                  </button>
                 </>
               )}
 
@@ -178,11 +205,29 @@ export function BancadaTransmissao() {
                   <button
                     type="button"
                     onClick={() =>
+                      state.triggerMultimodalCommand('toggle_hud', 'voice')
+                    }
+                    className="rounded border border-sky-500/50 bg-sky-500/15 px-2.5 py-1 text-[11px] font-medium text-sky-200 transition hover:bg-sky-500/25 focus-visible:outline-2 focus-visible:outline-sky-400"
+                  >
+                    {`Simular Voz: ${state.hudVisible ? 'Ocultar HUD' : 'Exibir HUD'}`}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
                       state.triggerMultimodalCommand('swap_focus', 'gesture')
                     }
                     className="rounded border border-emerald-500/50 bg-emerald-500/15 px-2.5 py-1 text-[11px] font-medium text-emerald-200 transition hover:bg-emerald-500/25 focus-visible:outline-2 focus-visible:outline-emerald-400"
                   >
                     Simular Gesto: Trocar Foco
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      state.triggerMultimodalCommand('toggle_hud', 'gesture')
+                    }
+                    className="rounded border border-emerald-500/50 bg-emerald-500/15 px-2.5 py-1 text-[11px] font-medium text-emerald-200 transition hover:bg-emerald-500/25 focus-visible:outline-2 focus-visible:outline-emerald-400"
+                  >
+                    Simular Gesto: Alternar HUD
                   </button>
                 </>
               )}

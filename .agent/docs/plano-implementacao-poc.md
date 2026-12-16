@@ -48,6 +48,8 @@
 | `3.4` | Redesign Funcional do Multiview UHD e Alternância de Foco | Gabriel Lineker | `Concluído` | `2026-12-16` | [`fix-multiview-uhd-foco.md`](../features/fix-multiview-uhd-foco.md) |
 | `3.5` | Replays Reais por Gol, Remoção Pré-Gol e HUD Limpo Ocultável | Gabriel Lineker | `Concluído` | `2026-12-16` | [`fix-replays-reais-e-hud-limpo.md`](../features/fix-replays-reais-e-hud-limpo.md) |
 | `3.6` | Replays Encadeados Multi-Ângulo, Áudio Fixo, Retorno Foco e IoT | Gabriel Lineker | `Concluído` | `2026-12-16` | [`fix-replays-encadeados-foco-iot.md`](../features/fix-replays-encadeados-foco-iot.md) |
+| `3.7` | HUD via Voz/Gestos e Tabela Pós-Jogo de Estatísticas Reais | Gabriel Lineker | `Concluído` | `2026-12-16` | [`feat-hud-multimodal-e-estatisticas-finais.md`](../features/feat-hud-multimodal-e-estatisticas-finais.md) |
+| `3.8` | Integridade Pós-Jogo por Perfil e Resumo IA da Partida (Avançado) | Gabriel Lineker | `Concluído` | `2026-12-16` | [`feat-stats-perfil-e-resumo-ia.md`](../features/feat-stats-perfil-e-resumo-ia.md) |
 
 ---
 
@@ -246,3 +248,13 @@ Para garantir independência total entre a Fase 1 e a Fase 2, os módulos abaixo
 - [x] Travar áudio fixo apenas na transmissão principal (`secondaryMuted = true`), eliminar conflito de `loop` nativo + `hard_seek` nos clipes dedicados e adicionar pré-aquecimento dos clipes.
 - [x] Zerar `swappedAngles` e `replayAngleIndex` imediatamente ao trocar `activeScene.id`, e diferenciar `Alternar Foco` (Médio e Avançado) de `Alternar Ângulo` (ciclo dos 3 ângulos reais no Avançado).
 - [x] Padronizar selo do provedor no modo Ativo e adicionar halo luminoso ambiente em `src/components/iot/SmartRoomWindow.tsx`.
+
+#### Subfase 3.7 — HUD via Voz/Gestos e Tabela Pós-Jogo de Estatísticas Reais
+- [x] Centralizar `hudVisible` / `toggleHud` em `useAdaptiveBroadcast.ts` e conectar `Simular Voz: Ocultar/Exibir HUD` e `Simular Gesto: Alternar HUD` mantendo o botão existente na barra da TV.
+- [x] Adicionar estatísticas reais verificadas da Final da Libertadores 2019 em `broadcast-metadata.json` (`finalMatchSummary`) e exibir `PostMatchStatsOverlay` ao finalizar o vídeo (`onEnded`).
+- [x] Atualizar testes (`tests/fase-1.test.ts`), roteiro e slides (`.md`).
+
+#### Subfase 3.8 — Integridade Pós-Jogo por Perfil e Resumo IA da Partida (Avançado)
+- [x] Rastrear `{ sceneId, profileId, memoryMb }` em `isPlanSynced` (`useAdaptiveBroadcast.ts`) e derivar exibição da tabela pós-jogo pelo perfil/memória efetiva (4 linhas no Limitado, 7 no Médio/Avançado).
+- [x] Adicionar `aiMatchReview` em `broadcast-metadata.json` e botão `Ver Resumo IA da Partida` no `PostMatchStatsOverlay` exclusivo do Perfil Avançado (`RAM >= 64 MB`).
+- [x] Atualizar testes (`tests/fase-1.test.ts`), roteiro e slides (`.md`).

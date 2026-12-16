@@ -300,5 +300,81 @@
         "description": "Iluminação dourada comemorativa suave e retorno ao modo econômico."
       }
     }
-  ]
+  ],
+  "finalMatchSummary": {
+    "homeTeam": "Flamengo",
+    "awayTeam": "River Plate",
+    "homeScore": 2,
+    "awayScore": 1,
+    "venueDate": "Lima · 23/11/2019 · Final Única",
+    "goalsSummary": "Gols: Borré (14' RIV) · Gabigol (89', 90+2' FLA)",
+    "stats": [
+      {
+        "label": "Posse de Bola",
+        "homeValue": "61%",
+        "awayValue": "39%"
+      },
+      {
+        "label": "Finalizações Totais",
+        "homeValue": "10",
+        "awayValue": "11"
+      },
+      {
+        "label": "Finalizações no Alvo",
+        "homeValue": "5",
+        "awayValue": "2"
+      },
+      {
+        "label": "Passes (Certos / Total)",
+        "homeValue": "336 / 433 (78%)",
+        "awayValue": "165 / 277 (60%)"
+      },
+      {
+        "label": "Escanteios",
+        "homeValue": "2",
+        "awayValue": "3"
+      },
+      {
+        "label": "Faltas Cometidas",
+        "homeValue": "26",
+        "awayValue": "12"
+      },
+      {
+        "label": "Cartões Vermelhos",
+        "homeValue": "1",
+        "awayValue": "1"
+      }
+    ],
+    "aiMatchReview": {
+      "headline": "Virada Histórica em Lima: Eficiência do Flamengo Supera Pressão Inicial do River",
+      "summary": "O River Plate controlou os espaços na etapa inicial e abriu o placar com Borré (14'). No segundo tempo, o Flamengo assumiu o ritmo (61% de posse e 336 passes certos) e converteu 50% das finalizações no alvo (5 de 10) para virar com dois gols de Gabigol (89' e 90+2').",
+      "highlights": [
+        "Domínio territorial rubro-negro: 61% de posse e 78% de acerto nos passes contra 60% do River.",
+        "Eficiência letal no terço final: 5 finalizações no alvo em 10 chutes (contra 2 em 11 do River).",
+        "Mudança de ritmo decisiva nos acréscimos com Bruno Henrique, Arrascaeta e Diego Ribas participando dos dois gols."
+      ],
+      "topPerformers": [
+        {
+          "player": "Gabigol (FLA)",
+          "rating": "9.4",
+          "note": "Autor dos dois gols da virada (89' e 90+2') e eleito o nome da final."
+        },
+        {
+          "player": "Bruno Henrique (FLA)",
+          "rating": "8.6",
+          "note": "Aceleração constante pela esquerda e jogada que originou o empate."
+        },
+        {
+          "player": "De Arrascaeta (FLA)",
+          "rating": "8.3",
+          "note": "Assistência precisa para Gabigol empatar a partida aos 89'."
+        },
+        {
+          "player": "Rafael Borré (RIV)",
+          "rating": "7.8",
+          "note": "Abriu o placar aos 14' e comandou a pressão ofensiva inicial do River."
+        }
+      ]
+    }
+  }
 }

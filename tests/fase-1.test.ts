@@ -179,6 +179,40 @@ describe('Fase 1 — Curadoria de Mídia e Metadados da Emissora (RBT Nível 2)'
       }
     }
   })
+
+  it('contém resumo pós-jogo com estatísticas reais verificadas e 7 linhas válidas', () => {
+    const manifest = getBroadcastManifest()
+    const summary = manifest.finalMatchSummary
+
+    assert.ok(summary)
+    assert.ok(summary.homeTeam.trim().length > 0)
+    assert.ok(summary.awayTeam.trim().length > 0)
+    assert.equal(summary.homeScore, 2)
+    assert.equal(summary.awayScore, 1)
+    assert.ok(summary.venueDate.trim().length > 0)
+    assert.ok(summary.goalsSummary.trim().length > 0)
+    assert.equal(summary.stats.length, 7)
+
+    for (const row of summary.stats) {
+      assert.ok(row.label.trim().length > 0)
+      assert.ok(row.homeValue.trim().length > 0)
+      assert.ok(row.awayValue.trim().length > 0)
+    }
+
+    assert.ok(summary.aiMatchReview)
+    assert.ok(summary.aiMatchReview.headline.trim().length > 0)
+    assert.ok(summary.aiMatchReview.summary.trim().length > 0)
+    assert.ok(summary.aiMatchReview.highlights.length >= 3)
+    for (const highlight of summary.aiMatchReview.highlights) {
+      assert.ok(highlight.trim().length > 0)
+    }
+    assert.ok(summary.aiMatchReview.topPerformers.length >= 3)
+    for (const performer of summary.aiMatchReview.topPerformers) {
+      assert.ok(performer.player.trim().length > 0)
+      assert.ok(performer.rating.trim().length > 0)
+      assert.ok(performer.note.trim().length > 0)
+    }
+  })
 })
 
 describe('Fase 1 — WebService TV 3.0 GET /tv3/platform-capabilities (RBT Nível 3)', () => {
