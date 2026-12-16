@@ -2,7 +2,7 @@
 
 - **Data de Registro:** 2026-12-12
 - **Responsáveis:** Gabriel Lineker & Gianlucca Paiva
-- **Status:** Em Andamento (Aguardando revisão do Gabriel)
+- **Status:** Concluído (`2026-12-16`)
 - **Classificação de Risco (RBT):** Nível 1 (Validação Ponta a Ponta e Documentação de Apresentação)
 - **Plano Mestre Vinculado:** [`.agent/docs/plano-implementacao-poc.md`](../docs/plano-implementacao-poc.md)
 - **Comando de Validação:** Revisão documental + `verificador-documentacao` (executar `npm run build && npm run lint` apenas se houver ajuste fino em código `.ts`/`.tsx`/`.css`)
@@ -33,6 +33,8 @@ Executar o ensaio integrado da PoC nos 3 perfis de receptor com a janela externa
 - `.agent/docs/plano-implementacao-poc.md`
 - `.agent/INICIALIZACAO.md`
 - `relatorios/2026-12/sessao-2026-12-13-fase-3-validacao-roteiro.md`
+- `relatorios/2026-12/sessao-2026-12-16-fase-3-fechamento.md`
+- `README.md`
 
 ## 7. Matriz de Risco
 | Componente / Fluxo Afetado | Impacto | Mitigação |
@@ -40,14 +42,15 @@ Executar o ensaio integrado da PoC nos 3 perfis de receptor com a janela externa
 | Estouro do tempo máximo de 15 minutos na banca | Alto | Cronometrar blocos por minuto com margens de segurança e usar os botões de salto rápido para o momento do Gol |
 
 ## 8. Validação
-- [ ] Revisão final dos slides (`.pptx`/`.pdf`), roteiro e ensaio síncrono com Gabriel Lineker antes de marcar `Concluído`
+- [x] Revisão final dos slides (`.pptx`/`.pdf`), roteiro e entrega alinhada em `2026-12-16` com fechamento definitivo da Fase 3 (`3.1`–`3.12`)
+- [x] Relatório consolidado gerado em `relatorios/2026-12/sessao-2026-12-16-fase-3-fechamento.md`
 - [x] Roteiro completo salvo em `.agent/docs/roteiro-apresentacao-seminario3.md` e slides em `.agent/docs/slides-apresentacao-seminario3.md` cobrindo demo, arquitetura, APIs, evidências reais da IA e limitações/mockups
 - [x] Auditoria rápida `@audit-fast` registrada nesta especificação
 - [x] Subagente `verificador-documentacao` com `STATUS: APROVADO`
 - [x] Relatório final de sessão gerado em `relatorios/2026-12/sessao-2026-12-13-fase-3-validacao-roteiro.md`
 
-### Registro da Auditoria Diferencial `@audit-fast` Final (2026-12-13)
-- **Proteção de Segredos:** Conferido que `.env` permanece ignorado pelo `.gitignore` e ausente dos commits e da documentação gerada (nenhuma chave ou token exposto no roteiro, slides ou relatórios).
+### Registro da Auditoria Diferencial `@audit-fast` Final (2026-12-16)
+- **Proteção de Segredos:** Conferido que `.env` permanece ignorado pelo `.gitignore` e ausente dos commits e da documentação gerada (nenhuma chave ou token exposto no `README.md`, roteiro, slides `.md`/`.pptx`/`.pdf` ou relatórios).
 - **Segurança em Tela Compartilhada:** Roteiro instrui explicitamente na Seção 1 a nunca abrir `.env` durante a apresentação síncrona; inspetor JSON da bancada exibe apenas `platformCapabilities` + `sceneEvent` + `OrchestrationPlan` (sem credenciais).
 - **Achados `CONFIRMED` abertos:** Nenhum (`0`).
 

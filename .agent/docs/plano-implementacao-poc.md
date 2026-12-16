@@ -41,8 +41,8 @@
 | `2.2` | Runtime de Vídeo Adaptativo e Sincronização Multiview (`displayLayers[video]`) | Gianlucca Paiva | `Concluído` | `2026-12-13` | [`fase-2-orquestracao-ia-ginga-iot.md`](../features/fase-2-orquestracao-ia-ginga-iot.md) |
 | `2.3` | Camada Gráfica Modular (`displayLayers[graphics]`) e Bancada Broadcast | Gianlucca Paiva | `Concluído` | `2026-12-13` | [`fase-2-orquestracao-ia-ginga-iot.md`](../features/fase-2-orquestracao-ia-ginga-iot.md) |
 | `2.4` | Simulador Desacoplado de Atuadores da Sala (`?view=iot` via `BroadcastChannel`) | Gianlucca Paiva | `Concluído` | `2026-12-13` | [`fase-2-orquestracao-ia-ginga-iot.md`](../features/fase-2-orquestracao-ia-ginga-iot.md) |
-| **Fase 3** | **Validação Integrada e Roteiro Cronometrado da Apresentação** | **Gabriel Lineker & Gianlucca Paiva** | `Em Andamento` | — | [`fase-3-validacao-roteiro-apresentacao.md`](../features/fase-3-validacao-roteiro-apresentacao.md) |
-| `3.1` | Ensaio Ponta a Ponta dos 3 Perfis e Roteiro Síncrono (15 min) | Gabriel Lineker & Gianlucca Paiva | `Em Andamento` | — | [`fase-3-validacao-roteiro-apresentacao.md`](../features/fase-3-validacao-roteiro-apresentacao.md) |
+| **Fase 3** | **Validação Integrada e Roteiro Cronometrado da Apresentação** | **Gabriel Lineker & Gianlucca Paiva** | `Concluído` | `2026-12-16` | [`fase-3-validacao-roteiro-apresentacao.md`](../features/fase-3-validacao-roteiro-apresentacao.md) |
+| `3.1` | Ensaio Ponta a Ponta dos 3 Perfis e Roteiro Síncrono (15 min) | Gabriel Lineker & Gianlucca Paiva | `Concluído` | `2026-12-16` | [`fase-3-validacao-roteiro-apresentacao.md`](../features/fase-3-validacao-roteiro-apresentacao.md) |
 | `3.2` | Recalibragem de Timestamps dos Gols e Prefetch Preditivo da IA | Gabriel Lineker | `Concluído` | `2026-12-16` | [`fix-calibragem-gols-prefetch-ia.md`](../features/fix-calibragem-gols-prefetch-ia.md) |
 | `3.3` | Estabilização de Sincronia e Eliminação de Travamentos no 2º Player | Gabriel Lineker | `Concluído` | `2026-12-16` | [`fix-sincronia-replay-segundo-player.md`](../features/fix-sincronia-replay-segundo-player.md) |
 | `3.4` | Redesign Funcional do Multiview UHD e Alternância de Foco | Gabriel Lineker | `Concluído` | `2026-12-16` | [`fix-multiview-uhd-foco.md`](../features/fix-multiview-uhd-foco.md) |
@@ -226,7 +226,7 @@ Para garantir independência total entre a Fase 1 e a Fase 2, os módulos abaixo
   - Passo a passo exato de tela (o que clicar e o que apontar na UI em cada minuto);
   - Explicação objetiva da arquitetura, API ABNT NBR 25608:2025, lógica modular ("quebra-cabeça") com Google Gemini Structured Outputs e `BroadcastChannel`;
   - Transparência explícita exigida pelo enunciado sobre o que é real (fluxos de vídeo, metadados da emissora e inferência da IA) versus o que é simulado/mockado (endpoint de hardware do receptor, captura física multimodal e atuadores IoT).
-- [ ] Revisão conjunta do roteiro/slides e ensaio cronometrado com Gabriel Lineker para fechamento definitivo da Fase 3.
+- [x] Revisão dos slides (`.md`, `.pptx`, `.pdf`), roteiro, alinhamento final do `README.md` e relatório consolidado de fechamento da Fase 3 (`2026-12-16`).
 
 #### Subfase 3.2 — Recalibragem de Timestamps dos Gols e Prefetch Preditivo da IA
 - [x] Recalibrar [`src/data/broadcast-metadata.json`](../../src/data/broadcast-metadata.json) (`scene-02`: `10s`, `scene-05`: `67s`, `scene-08`: `119s`, `scene-09`: `153s` e `quickJumps`).

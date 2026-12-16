@@ -18,10 +18,11 @@ A aplicação executa em **processo único** via Vite (`npm run dev`), sem banco
    - **Camada 2 (`alt_llm`):** Provedor alternativo compatível com OpenAI Chat Completions (ex.: Ollama local `qwen2.5:3b`).
    - **Camada 3 (`deterministic_fallback`):** Motor determinístico instantâneo em TypeScript caso nenhuma LLM esteja disponível.
 3. **Máquina Ginga-HTML5 (`src/components/tv/` + `src/components/workbench/`):**
-   - `CamadaVideo`: adaptação real de `.mp4` locais em `single_saving` (1 player), `pip_hd` (2 players sincronizados) ou `multiview_uhd` (Split/Dual).
-   - `CamadaGrafica`: HUD tático e módulo multimodal condicional (`remote_only`, `voice`, `voice_and_gesture`).
-   - `InspetorTecnico`: troca dos 3 perfis normativos, slider dinâmico de memória volátil (`24–512 MB`) e inspeção Entrada → JSON da IA.
-4. **Sala Inteligente IoT Desacoplada (`/?view=iot` — `src/components/iot/SmartRoomWindow.tsx`):** janela externa sincronizada via `BroadcastChannel('tv3-sensory-bus')` simulando Lâmpada RGB e Ar-Condicionado.
+   - `CamadaVideo`: adaptação real de `.mp4` locais em `single_saving` (1 player), `pip_hd` (2 players sincronizados com clipes reais de replay sem áudio) ou `multiview_uhd` (Split/Dual 16:9 com alternância de foco e 3 ângulos reais nos gols), além do painel pós-jogo com as 7 estatísticas oficiais (`finalMatchSummary`) e resumo IA simulado (`aiMatchReview`) no Perfil Avançado.
+   - `useTransmissaoAdaptativa`: *lookahead* sequencial em cadeia (`+1` → `+2`), pré-aquecimento no *hover*/foco dos atalhos/marcadores e retorno automático de foco/ângulo entre cenas.
+   - `CamadaGrafica`: *Broadcast Scorebug* adaptativo, HUD ocultável por botão/voz/gesto e módulo multimodal condicional (`remote_only`, `voice`, `voice_and_gesture`).
+   - `InspetorTecnico`: troca dos 3 perfis normativos, abas `Decisão IA` | `Hardware ABNT`, slider dinâmico de memória volátil (`24–512 MB`) e inspeção Entrada → JSON da IA.
+4. **Sala Inteligente IoT Desacoplada (`/?view=iot` — `src/components/iot/SmartRoomWindow.tsx`):** janela externa sincronizada em tempo real via `BroadcastChannel('tv3-sensory-bus')` + escuta complementar `storage`, simulando Lâmpada RGB (vermelho firme `steady` no ataque → pulso `flash` no gol) e Ar-Condicionado.
 
 ---
 
@@ -29,7 +30,7 @@ A aplicação executa em **processo único** via Vite (`npm run dev`), sem banco
 
 - **Frontend:** React `19.3.1`, TypeScript `~7.0.2`, Vite `8.4.0`, Tailwind CSS `^4.3.5`, shadcn/ui `^4.24.1` (`@base-ui/react`, `lucide-react`)
 - **IA (Node Middleware):** `@google/genai` `^3.9.0`
-- **Qualidade & Testes:** `oxlint` `1.94.0`, `node:test` (`tests/*.test.ts`)
+- **Qualidade & Testes:** `oxlint` `1.94.0`, `node:test` (`27/27` testes em 8 suítes em `tests/*.test.ts`)
 
 ---
 

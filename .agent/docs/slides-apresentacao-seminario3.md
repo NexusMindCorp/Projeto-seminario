@@ -68,7 +68,7 @@ flowchart LR
 - **Camada 1 (`gemini_live`):** `gemini-3.5-flash-lite` com 1 retry rápido (`600 ms`) contra picos `503 UNAVAILABLE`.
 - **Camada 2 (`alt_llm`):** Ollama local (`qwen2.5:3b`) auto-iniciado no `npm run dev` (`garantirOllamaLocalAtivo`).
 - **Camada 3 (`deterministic_fallback`):** `montarPlanoDeterministico` instantâneo (`~1 ms`) se nenhuma LLM responder.
-- **Componentes principais em português:** `BancadaTransmissao`, `useTransmissaoAdaptativa`, `CamadaVideo`, `CamadaGrafica`, `InspetorTecnico`, `JanelaSalaInteligente`.
+- **Componentes principais em português:** `BancadaTransmissao`, `useTransmissaoAdaptativa` (*lookahead* sequencial em cadeia `+1` → `+2`), `CamadaVideo`, `CamadaGrafica`, `InspetorTecnico`, `JanelaSalaInteligente` (`BroadcastChannel` + `storage`).
 
 ---
 
@@ -76,7 +76,7 @@ flowchart LR
 - **Roteiro na tela (`/` + `/?view=iot` lado a lado):**
   1. **Perfil 1 (Limitado, 38 MB):** Stream único econômico + Card leve + IoT em Standby.
   2. **Perfil 2 (Médio, 95 MB · `HD=1`):** `PiP HD` com **1 replay contínuo** do gol + **`Alternar Foco`** (troca destaque visual mantendo o **áudio sempre na transmissão principal**).
-  3. **Perfil 3 (Avançado, 420 MB · `UHD1=2`):** Contraste *Jogo Normal* (`58s`, tela única `16:9` limpa `single_saving`, sem janelinha atrasada) → clicar em *Disparar Momento do Gol (Virada)* (`119s`) ativa **Multiview Split UHD** (`Ângulo Alternativo de Replay`) + HUD completo + `flash` `#E31B23` + `18 °C boost`; **`Alternar Foco` / `Gesto`** trocam a janela em destaque enquanto **`Alternar Ângulo` / `Voz`** ciclam os **3 ângulos reais do gol (`1/3 → 2/3 → 3/3`)**, mantendo o **áudio sempre na transmissão principal**, com controle sincronizado **`Ocultar/Exibir HUD`** via **Voz/Gestos** (ou barra da TV) e exibição automática da **tabela pós-jogo** ao término do vídeo (no **Perfil Avançado**, mostra todas as **7 estatísticas oficiais** e oferece o botão **`Ver Resumo IA da Partida`** com análise pós-jogo pré-sintetizada simulada, destaques e notas de jogadores).
+  3. **Perfil 3 (Avançado, 420 MB · `UHD1=2`):** Contraste *Jogo Normal* (`58s`, tela única `16:9` limpa `single_saving`, sem janelinha atrasada) → **Ataque/Pressão** (`111s`, LED vermelho firme `#EF4444 steady`) → clicar em *Disparar Momento do Gol (Virada)* (`119s`) aciona **Multiview Split UHD** (`Ângulo Alternativo de Replay`) + HUD completo + **LED pulsando (`flash`)** + `18 °C boost`; **`Alternar Foco` / `Gesto`** trocam a janela em destaque enquanto **`Alternar Ângulo` / `Voz`** ciclam os **3 ângulos reais do gol (`1/3 → 2/3 → 3/3`)**, mantendo o **áudio sempre na transmissão principal**, com controle sincronizado **`Ocultar/Exibir HUD`** via **Voz/Gestos** (ou barra da TV) e exibição automática da **tabela pós-jogo** ao término do vídeo (no **Perfil Avançado**, mostra todas as **7 estatísticas oficiais** e oferece o botão **`Ver Resumo IA da Partida`** com análise pós-jogo pré-sintetizada simulada, destaques e notas de jogadores).
   4. **Slider de Memória (`420 MB` → `32 MB`):** IA corta vídeo extra, HUD pesado e LEDs/ar-condicionado para proteger o receptor.
   5. **Inspetor JSON + Contingência:** comprovação ao vivo de `editorialSensoryHintSentToLlm: false`.
 
@@ -94,7 +94,7 @@ flowchart LR
 | Perfil 3 (`420 MB`) · Gol Virada | `1709 ms` | `multiview_uhd` | `full_broadcast_hud` | `#E31B23` · `flash` · `18 °C boost` |
 | Perfil 3 (`32 MB`) · Gol Virada | `1489 ms` | `single_saving` *(corte)* | `compact_card` | **Standby** *(corte por RAM)* |
 
-- **Qualidade:** `tsc`, `vite build` e `oxlint` com **0 erros**; **27/27 testes automatizados** (`node:test`) aprovados.
+- **Qualidade (`2026-12-16`):** `tsc`, `vite build` e `oxlint` com **0 erros**; **27/27 testes automatizados** (`node:test`, 8 suítes) aprovados; progressão ataque (`#EF4444 steady`) → gol (`flash` nos 3 gols) validada no Gemini Live e no fallback.
 
 ---
 
