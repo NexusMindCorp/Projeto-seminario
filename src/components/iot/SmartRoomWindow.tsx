@@ -1,5 +1,6 @@
 import {
   AirVent,
+  ChevronDown,
   Lightbulb,
   PowerOff,
   Radio,
@@ -29,18 +30,18 @@ function formatarSeloProvedor(source: SensoryBusMessage['providerSource']): {
 } {
   if (source === 'gemini_live') {
     return {
-      label: 'GEMINI LIVE',
+      label: 'Gemini Live',
       className: 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300',
     }
   }
   if (source === 'alt_llm') {
     return {
-      label: 'ALT LLM',
+      label: 'Alt LLM',
       className: 'border-sky-500/40 bg-sky-500/15 text-sky-300',
     }
   }
   return {
-    label: 'CONTINGÊNCIA',
+    label: 'Contingência',
     className: 'border-amber-500/40 bg-amber-500/15 text-amber-300',
   }
 }
@@ -82,36 +83,42 @@ export function JanelaSalaInteligente() {
   const lampPattern = isActive && latest ? latest.payload.lightPattern : 'steady'
   const acTemp = isActive && latest ? latest.payload.targetTemperatureC : 23
   const acMode = isActive && latest ? latest.payload.acMode : 'eco'
+  const acPositionPct = Math.max(0, Math.min(100, ((acTemp - 16) / 14) * 100))
   const providerBadge = latest
     ? formatarSeloProvedor(latest.providerSource)
     : null
   const glowStrong = aplicarAlphaHex(lampColor, lampIntensity, 28)
   const glowSoft = aplicarAlphaHex(lampColor, lampIntensity, 14)
+  const beamCore = aplicarAlphaHex(lampColor, lampIntensity, 46)
+  const beamMid = aplicarAlphaHex(lampColor, lampIntensity, 18)
   const borderGlow = aplicarAlphaHex(lampColor, lampIntensity, 40)
 
   return (
-    <div className="min-h-screen bg-zinc-950 p-4 text-zinc-100">
+    <div className="min-h-screen bg-[#0B0F17] p-4 text-slate-100">
       <div className="mx-auto flex max-w-md flex-col gap-4">
         {/* Cabeçalho da Janela Externa */}
-        <header className="rounded-xl border border-zinc-800 bg-zinc-900/80 p-3.5">
+        <header className="rounded-xl border border-white/10 bg-[#131A26] p-3.5">
           <div className="flex items-center justify-between gap-2">
             <div>
-              <h1 className="text-sm font-semibold text-zinc-100">
-                Sala Inteligente · Atuadores IoT
+              <h1 className="text-sm font-semibold text-slate-100">
+                Sala inteligente — Atuadores IoT
               </h1>
-              <p className="mt-0.5 font-mono text-[10px] text-zinc-400">
-                Canal: BroadcastChannel(&apos;{SENSORY_BUS_CHANNEL_NAME}&apos;)
+              <p className="mt-0.5 text-[11px] text-slate-400">
+                Canal:{' '}
+                <span className="font-mono">
+                  BroadcastChannel(&apos;{SENSORY_BUS_CHANNEL_NAME}&apos;)
+                </span>
               </p>
             </div>
             <span
-              className={`inline-flex items-center gap-1.5 rounded border px-2 py-0.5 font-mono text-[10px] font-semibold ${
+              className={`inline-flex items-center gap-1.5 rounded border px-2 py-0.5 text-[11px] font-medium ${
                 channelSupported
                   ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
-                  : 'border-red-500/40 bg-red-500/15 text-red-300'
+                  : 'border-rose-500/40 bg-rose-500/15 text-rose-300'
               }`}
             >
               <Radio className="size-3" />
-              {channelSupported ? 'ESCUTANDO' : 'INDISPONÍVEL'}
+              {channelSupported ? 'Escutando' : 'Indisponível'}
             </span>
           </div>
         </header>
@@ -119,14 +126,14 @@ export function JanelaSalaInteligente() {
         {/* Banner de Estado (Empty / Standby / Ativo) */}
         <section
           aria-live="polite"
-          className={`rounded-xl border p-3 text-xs ${
+          className={`rounded-xl border p-3.5 text-xs ${
             isActive
-              ? 'border-emerald-500/50 bg-emerald-950/30 text-emerald-100'
-              : 'border-zinc-800 bg-zinc-900/60 text-zinc-300'
+              ? 'border-emerald-500/45 bg-emerald-950/30 text-emerald-100'
+              : 'border-white/10 bg-[#131A26] text-slate-300'
           }`}
         >
           {!latest ? (
-            <div className="flex items-center gap-2 text-zinc-400">
+            <div className="flex items-center gap-2 text-slate-400">
               <PowerOff className="size-4 shrink-0" />
               <span>
                 Aguardando comando da janela principal do Receptor TV 3.0.
@@ -134,33 +141,35 @@ export function JanelaSalaInteligente() {
             </div>
           ) : isActive && providerBadge ? (
             <div className="space-y-1">
-              <div className="flex items-center justify-between gap-2 font-mono text-[10px] text-emerald-300">
-                <span>MÓDULO SENSORIAL ATIVO ({latest.profileId.toUpperCase()})</span>
+              <div className="flex items-center justify-between gap-2 text-[11px] text-emerald-300">
+                <span className="font-medium">
+                  Módulo sensorial ativo ({latest.profileId})
+                </span>
                 <span
-                  className={`rounded border px-1.5 py-0.5 text-[9px] font-semibold ${providerBadge.className}`}
+                  className={`rounded border px-1.5 py-0.5 text-[10px] font-medium ${providerBadge.className}`}
                 >
                   {providerBadge.label}
                 </span>
               </div>
-              <p className="font-semibold text-zinc-100">{latest.sceneTitle}</p>
+              <p className="font-semibold text-slate-100">{latest.sceneTitle}</p>
               <p className="text-[11px] text-emerald-200/80">
                 {latest.payload.reason}
               </p>
             </div>
           ) : providerBadge ? (
             <div className="space-y-1">
-              <div className="flex items-center justify-between gap-2 font-mono text-[10px]">
-                <span className="inline-flex items-center gap-1.5 text-amber-300">
+              <div className="flex items-center justify-between gap-2 text-[11px]">
+                <span className="inline-flex items-center gap-1.5 font-medium text-amber-300">
                   <PowerOff className="size-3.5" />
-                  STANDBY ({latest.profileId.toUpperCase()})
+                  Standby ({latest.profileId})
                 </span>
                 <span
-                  className={`rounded border px-1.5 py-0.5 text-[9px] font-semibold ${providerBadge.className}`}
+                  className={`rounded border px-1.5 py-0.5 text-[10px] font-medium ${providerBadge.className}`}
                 >
                   {providerBadge.label}
                 </span>
               </div>
-              <p className="text-[11px] text-zinc-400">
+              <p className="text-[11px] text-slate-400">
                 {latest.payload.reason}
               </p>
             </div>
@@ -170,7 +179,7 @@ export function JanelaSalaInteligente() {
         {/* Grid dos 2 Atuadores Físicos Simulados */}
         <section
           aria-label="Estado dos atuadores da sala"
-          className="relative grid grid-cols-2 gap-3 overflow-hidden rounded-2xl border border-zinc-800/80 bg-zinc-950/60 p-2 transition-all duration-500"
+          className="relative grid grid-cols-2 gap-3 overflow-hidden rounded-2xl border border-white/10 bg-[#0E141F] p-2.5 transition-all duration-500"
           style={
             isActive
               ? {
@@ -194,57 +203,88 @@ export function JanelaSalaInteligente() {
             />
           )}
 
-          {/* Atuador 1: Lâmpada Inteligente RGB */}
-          <div className="relative z-10 flex flex-col items-center justify-between rounded-xl border border-zinc-800 bg-zinc-900/85 p-4 text-center">
-            <span className="font-mono text-[10px] font-semibold text-zinc-400 uppercase">
+          {/* Atuador 1: Luminária Inteligente RGB */}
+          <div className="relative z-10 flex flex-col items-center justify-between overflow-hidden rounded-xl border border-white/10 bg-[#131A26] p-4 text-center">
+            {/* Feixe radial interno da luminária proporcional à intensidade */}
+            {isActive && (
+              <div
+                aria-hidden="true"
+                className={`pointer-events-none absolute inset-0 transition-all duration-500 ${
+                  lampPattern === 'pulse' ? 'animate-pulse' : ''
+                }`}
+                style={{
+                  background: `radial-gradient(circle at 50% 42%, ${beamCore} 0%, ${beamMid} 38%, transparent 72%)`,
+                }}
+              />
+            )}
+
+            <span className="relative z-10 text-xs font-semibold text-slate-300">
               Lâmpada RGB
             </span>
 
-            <div className="relative my-4 flex size-20 items-center justify-center">
-              {isActive && lampPattern === 'flash' && (
-                <span
-                  className="absolute inset-0 animate-ping rounded-full opacity-35"
-                  style={{ backgroundColor: lampColor }}
-                />
-              )}
+            {/* Visual de luminária/arandela com cúpula e anel luminoso */}
+            <div className="relative z-10 my-4 flex flex-col items-center">
               <div
-                className={`relative flex size-16 items-center justify-center rounded-full border transition-all duration-300 ${
-                  isActive && lampPattern === 'pulse' ? 'animate-pulse' : ''
-                }`}
-                style={{
-                  backgroundColor: isActive ? `${lampColor}33` : '#18181b',
-                  borderColor: isActive ? lampColor : '#3f3f46',
-                  boxShadow: isActive
-                    ? `0 0 28px ${lampColor}88`
-                    : 'none',
-                }}
-              >
-                <Lightbulb
-                  className="size-7 transition-colors"
-                  style={{ color: isActive ? lampColor : '#71717a' }}
-                />
+                aria-hidden="true"
+                className="h-2 w-8 rounded-t-md border border-b-0 border-white/15 bg-[#1B2434]"
+              />
+              <div className="relative flex size-20 items-center justify-center">
+                {isActive && lampPattern === 'flash' && (
+                  <span
+                    className="absolute inset-0 animate-ping rounded-full opacity-35"
+                    style={{ backgroundColor: lampColor }}
+                  />
+                )}
+                <div
+                  className={`relative flex size-16 items-center justify-center rounded-full border-2 transition-all duration-300 ${
+                    isActive && lampPattern === 'pulse' ? 'animate-pulse' : ''
+                  }`}
+                  style={{
+                    backgroundColor: isActive
+                      ? aplicarAlphaHex(lampColor, lampIntensity, 22)
+                      : '#1B2434',
+                    borderColor: isActive ? lampColor : 'rgba(255,255,255,0.14)',
+                    boxShadow: isActive
+                      ? `0 0 ${Math.round(12 + (lampIntensity / 100) * 22)}px ${aplicarAlphaHex(lampColor, lampIntensity, 60)}, inset 0 0 12px ${aplicarAlphaHex(lampColor, lampIntensity, 35)}`
+                      : 'none',
+                  }}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-1.5 rounded-full border"
+                    style={{
+                      borderColor: isActive
+                        ? aplicarAlphaHex(lampColor, lampIntensity, 45)
+                        : 'rgba(255,255,255,0.06)',
+                    }}
+                  />
+                  <Lightbulb
+                    className="relative size-6 transition-colors"
+                    style={{ color: isActive ? lampColor : '#64748b' }}
+                  />
+                </div>
               </div>
             </div>
 
-            <div className="space-y-0.5 font-mono text-[11px] tabular-nums">
-              <div className="font-semibold text-zinc-100">
-                {isActive ? lampColor : 'STANDBY'}
+            <div className="relative z-10 space-y-1">
+              <div className="font-mono text-xs font-semibold text-slate-100">
+                {isActive ? lampColor : 'Standby'}
               </div>
-              <div className="text-[10px] text-zinc-400">
+              <div className="font-mono text-[11px] tabular-nums text-slate-400">
                 {isActive
-                  ? `${lampPattern.toUpperCase()} · ${lampIntensity}%`
-                  : '0% · Desligada'}
+                  ? `${lampPattern} | ${lampIntensity}%`
+                  : '0% | Desligada'}
               </div>
             </div>
           </div>
 
-          {/* Atuador 2: Ar-Condicionado Smart */}
-          <div className="relative z-10 flex flex-col items-center justify-between rounded-xl border border-zinc-800 bg-zinc-900/85 p-4 text-center">
-            <span className="font-mono text-[10px] font-semibold text-zinc-400 uppercase">
-              Ar-Condicionado
+          {/* Atuador 2: Ar-Condicionado Smart + Barra Térmica */}
+          <div className="relative z-10 flex flex-col items-center justify-between rounded-xl border border-white/10 bg-[#131A26] p-4 text-center">
+            <span className="text-xs font-semibold text-slate-300">
+              Ar-condicionado
             </span>
 
-            <div className="my-4 flex flex-col items-center">
+            <div className="my-3 flex w-full flex-col items-center">
               <AirVent
                 className={`size-8 transition-colors ${
                   isActive
@@ -253,109 +293,145 @@ export function JanelaSalaInteligente() {
                       : acMode === 'cool'
                         ? 'text-cyan-400'
                         : 'text-emerald-400'
-                    : 'text-zinc-600'
+                    : 'text-slate-500'
                 }`}
               />
-              <span className="mt-2 font-mono text-2xl font-bold tabular-nums text-zinc-100">
-                {isActive ? `${acTemp}°C` : '--°C'}
+              <span className="mt-2 font-mono text-2xl font-bold tabular-nums text-slate-100">
+                {isActive ? `${acTemp} °C` : '-- °C'}
               </span>
+
+              {/* Barra visual de escala térmica (16 °C – 30 °C) */}
+              <div className="mt-3 w-full px-1">
+                <div className="relative h-2 w-full rounded-full border border-white/10 bg-[#0B0F17]">
+                  <div
+                    className={`h-full rounded-full transition-all duration-500 ${
+                      isActive
+                        ? 'bg-gradient-to-r from-sky-400 via-cyan-400 to-amber-400 opacity-90'
+                        : 'bg-slate-700 opacity-30'
+                    }`}
+                    style={{ width: `${isActive ? acPositionPct : 0}%` }}
+                  />
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#131A26] bg-slate-100 shadow transition-all duration-500"
+                      style={{ left: `${acPositionPct}%` }}
+                    />
+                  )}
+                </div>
+                <div className="mt-1 flex justify-between font-mono text-[10px] tabular-nums text-slate-400">
+                  <span>16 °C</span>
+                  <span>30 °C</span>
+                </div>
+              </div>
             </div>
 
-            <div className="space-y-0.5 font-mono text-[11px]">
+            <div className="pt-1">
               <span
-                className={`inline-block rounded px-2 py-0.5 text-[10px] font-semibold uppercase ${
+                className={`inline-block rounded border px-2.5 py-0.5 text-[11px] font-medium ${
                   isActive
                     ? acMode === 'boost'
-                      ? 'bg-sky-500/20 text-sky-300'
+                      ? 'border-sky-400/40 bg-sky-500/20 text-sky-300'
                       : acMode === 'cool'
-                        ? 'bg-cyan-500/20 text-cyan-300'
-                        : 'bg-emerald-500/20 text-emerald-300'
-                    : 'bg-zinc-800 text-zinc-500'
+                        ? 'border-cyan-400/40 bg-cyan-500/20 text-cyan-300'
+                        : 'border-emerald-400/40 bg-emerald-500/20 text-emerald-300'
+                    : 'border-white/10 bg-[#1B2434] text-slate-400'
                 }`}
               >
-                {isActive ? `MODO ${acMode}` : 'STANDBY'}
+                {isActive ? `Modo ${acMode}` : 'Standby'}
               </span>
             </div>
           </div>
         </section>
 
-        {/* Log Cronológico das Mensagens JSON */}
-        <section className="rounded-xl border border-zinc-800 bg-zinc-900/70 p-3.5">
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold text-zinc-300 uppercase">
+        {/* Log Cronológico Colapsável das Mensagens JSON */}
+        <details className="group rounded-xl border border-white/10 bg-[#131A26] p-3.5">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-xs font-semibold text-slate-200 select-none focus-visible:outline-2 focus-visible:outline-sky-400">
+            <span className="inline-flex items-center gap-1.5">
               <Terminal className="size-3.5 text-sky-400" />
-              Log JSON Recebido ({messages.length})
-            </h2>
+              Log JSON recebido
+              <span className="rounded-full border border-white/10 bg-[#1B2434] px-2 py-0.5 font-mono text-[10px] tabular-nums text-sky-300">
+                {messages.length}
+              </span>
+            </span>
+            <ChevronDown className="size-4 text-slate-400 transition-transform group-open:rotate-180" />
+          </summary>
+
+          <div className="mt-3 border-t border-white/10 pt-3">
             {messages.length > 0 && (
-              <button
-                type="button"
-                onClick={() => setMessages([])}
-                className="inline-flex items-center gap-1 rounded border border-zinc-700 bg-zinc-800 px-2 py-0.5 text-[10px] text-zinc-300 hover:bg-zinc-700"
-              >
-                <Trash2 className="size-2.5" />
-                Limpar
-              </button>
+              <div className="mb-2.5 flex justify-end">
+                <button
+                  type="button"
+                  onClick={() => setMessages([])}
+                  className="inline-flex items-center gap-1 rounded border border-white/10 bg-[#1B2434] px-2.5 py-1 text-[11px] font-medium text-slate-200 transition hover:border-white/20 hover:bg-[#232E42] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-sky-400"
+                >
+                  <Trash2 className="size-3" />
+                  Limpar
+                </button>
+              </div>
+            )}
+
+            {messages.length === 0 ? (
+              <p className="text-xs text-slate-400">
+                Nenhuma mensagem JSON recebida no barramento ainda. Selecione o{' '}
+                <strong className="text-slate-200">Perfil 3 (Avançado)</strong>{' '}
+                na janela da TV para disparar eventos sensoriais.
+              </p>
+            ) : (
+              <div className="max-h-[260px] space-y-2 overflow-y-auto pr-1">
+                {messages.map((msg, index) => {
+                  const msgProviderBadge = formatarSeloProvedor(
+                    msg.providerSource,
+                  )
+                  return (
+                    <div
+                      key={`${msg.timestampIso}-${index}`}
+                      className="rounded-lg border border-white/10 bg-[#0B0F17] p-2.5"
+                    >
+                      <div className="mb-1.5 flex flex-wrap items-center justify-between gap-1 text-[11px] text-slate-400">
+                        <div className="flex items-center gap-1.5">
+                          <span
+                            className={`font-mono font-semibold ${
+                              msg.type === 'SENSORY_UPDATE'
+                                ? 'text-emerald-400'
+                                : 'text-amber-400'
+                            }`}
+                          >
+                            {msg.type} ({msg.profileId})
+                          </span>
+                          <span
+                            className={`rounded border px-1.5 py-0.5 text-[10px] font-medium ${msgProviderBadge.className}`}
+                          >
+                            {msgProviderBadge.label}
+                          </span>
+                        </div>
+                        <span className="font-mono tabular-nums">
+                          {formatarHorario(msg.timestampIso)}
+                        </span>
+                      </div>
+                      <pre className="overflow-x-auto font-mono text-[10px] leading-relaxed text-slate-300">
+                        {JSON.stringify(
+                          {
+                            providerSource: msg.providerSource,
+                            sceneId: msg.sceneId,
+                            enabled: msg.payload.enabled,
+                            lightColorHex: msg.payload.lightColorHex,
+                            lightPattern: msg.payload.lightPattern,
+                            lightIntensity: msg.payload.lightIntensity,
+                            targetTemperatureC: msg.payload.targetTemperatureC,
+                            acMode: msg.payload.acMode,
+                          },
+                          null,
+                          2,
+                        )}
+                      </pre>
+                    </div>
+                  )
+                })}
+              </div>
             )}
           </div>
-
-          {messages.length === 0 ? (
-            <p className="mt-2.5 text-xs text-zinc-500">
-              Nenhuma mensagem JSON recebida no barramento ainda. Selecione o{' '}
-              <strong className="text-zinc-300">Perfil 3 (Avançado)</strong> na
-              janela da TV para disparar eventos sensoriais.
-            </p>
-          ) : (
-            <div className="mt-2.5 max-h-[260px] space-y-2 overflow-y-auto pr-1">
-              {messages.map((msg, index) => {
-                const providerBadge = formatarSeloProvedor(msg.providerSource)
-                return (
-                <div
-                  key={`${msg.timestampIso}-${index}`}
-                  className="rounded-lg border border-zinc-800 bg-zinc-950 p-2"
-                >
-                  <div className="mb-1 flex flex-wrap items-center justify-between gap-1 font-mono text-[10px] text-zinc-400">
-                    <div className="flex items-center gap-1.5">
-                      <span
-                        className={
-                          msg.type === 'SENSORY_UPDATE'
-                            ? 'font-semibold text-emerald-400'
-                            : 'font-semibold text-amber-400'
-                        }
-                      >
-                        {msg.type} · {msg.profileId.toUpperCase()}
-                      </span>
-                      <span
-                        className={`rounded border px-1 py-0.2 text-[9px] font-semibold ${providerBadge.className}`}
-                      >
-                        {providerBadge.label}
-                      </span>
-                    </div>
-                    <span className="tabular-nums">
-                      {formatarHorario(msg.timestampIso)}
-                    </span>
-                  </div>
-                  <pre className="overflow-x-auto font-mono text-[10px] leading-relaxed text-zinc-300">
-                    {JSON.stringify(
-                      {
-                        providerSource: msg.providerSource,
-                        sceneId: msg.sceneId,
-                        enabled: msg.payload.enabled,
-                        lightColorHex: msg.payload.lightColorHex,
-                        lightPattern: msg.payload.lightPattern,
-                        lightIntensity: msg.payload.lightIntensity,
-                        targetTemperatureC: msg.payload.targetTemperatureC,
-                        acMode: msg.payload.acMode,
-                      },
-                      null,
-                      2,
-                    )}
-                  </pre>
-                </div>
-                )
-              })}
-            </div>
-          )}
-        </section>
+        </details>
       </div>
     </div>
   )

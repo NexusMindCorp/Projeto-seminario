@@ -46,6 +46,7 @@
 | **Fix `3.6`:** Replays Encadeados Multi-Ângulo, Áudio Fixo, Retorno Foco e IoT | Gabriel Lineker | Concluído | Nível 2 | [`.agent/features/fix-replays-encadeados-foco-iot.md`](features/fix-replays-encadeados-foco-iot.md) |
 | **Feat `3.7`:** HUD via Voz/Gestos e Tabela Pós-Jogo de Estatísticas Reais | Gabriel Lineker | Concluído | Nível 2 | [`.agent/features/feat-hud-multimodal-e-estatisticas-finais.md`](features/feat-hud-multimodal-e-estatisticas-finais.md) |
 | **Feat `3.8`:** Integridade Pós-Jogo por Perfil e Resumo IA da Partida (Avançado) | Gabriel Lineker | Concluído | Nível 2 | [`.agent/features/feat-stats-perfil-e-resumo-ia.md`](features/feat-stats-perfil-e-resumo-ia.md) |
+| **Feat `3.9`:** Estilização Broadcast Studio Dark Mode e Ergonomia UI/UX | Gabriel Lineker | Concluído | Nível 1 | [`.agent/features/feat-estilizacao-broadcast-studio.md`](features/feat-estilizacao-broadcast-studio.md) |
 
 ---
 

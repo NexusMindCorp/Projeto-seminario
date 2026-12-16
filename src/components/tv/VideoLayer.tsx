@@ -354,48 +354,53 @@ export function CamadaVideo({
     setIsMuted((prev) => !prev)
   }
 
+  const goalMarkers = manifest.scenes.filter(
+    (scene) => scene.eventType === 'goal_climax',
+  )
+  const safeDuration = Math.max(1, durationSec)
+
   const layoutBadge =
     videoLayout === 'multiview_uhd'
       ? showSecondaryPlayer
-        ? 'MULTIVIEW SPLIT UHD · 2 PLAYERS'
-        : 'UHD PRINCIPAL · CENA SEM 2ª CÂMERA'
+        ? 'Multiview Split UHD (2 players)'
+        : 'UHD principal (cena sem 2ª câmera)'
       : videoLayout === 'pip_hd'
         ? showSecondaryPlayer
-          ? 'PICTURE-IN-PICTURE HD · 2 PLAYERS'
-          : 'HD PRINCIPAL · CENA SEM 2ª CÂMERA'
-        : 'STREAM ÚNICO ECONÔMICO · 1 PLAYER'
+          ? 'Picture-in-Picture HD (2 players)'
+          : 'HD principal (cena sem 2ª câmera)'
+        : 'Stream único econômico (1 player)'
 
   const primarySlotClassName = isMultiview
     ? swappedAngles
-      ? 'col-start-1 row-start-2 md:col-start-2 md:row-start-1 relative aspect-video w-full overflow-hidden rounded-lg border border-emerald-500/40 bg-black'
-      : 'col-start-1 row-start-1 md:col-start-1 md:row-start-1 relative aspect-video w-full overflow-hidden rounded-lg border border-sky-500/50 bg-black'
+      ? 'col-start-1 row-start-2 md:col-start-2 md:row-start-1 relative aspect-video w-full overflow-hidden rounded-lg border border-emerald-400/35 bg-[#090D14]'
+      : 'col-start-1 row-start-1 md:col-start-1 md:row-start-1 relative aspect-video w-full overflow-hidden rounded-lg border border-sky-400/40 bg-[#090D14]'
     : isPip && swappedAngles
-      ? 'absolute right-3 bottom-3 z-20 aspect-video w-[34%] max-w-[260px] min-w-[160px] overflow-hidden rounded-lg border border-sky-400/70 bg-black shadow-2xl'
-      : 'relative h-full w-full overflow-hidden bg-black'
+      ? 'absolute right-3 bottom-3 z-20 aspect-video w-[34%] max-w-[260px] min-w-[160px] overflow-hidden rounded-lg border border-sky-400/50 bg-[#090D14] shadow-2xl'
+      : 'relative h-full w-full overflow-hidden bg-[#090D14]'
 
   const secondarySlotClassName = isMultiview
     ? swappedAngles
-      ? 'col-start-1 row-start-1 md:col-start-1 md:row-start-1 relative aspect-video w-full overflow-hidden rounded-lg border border-sky-500/50 bg-black'
-      : 'col-start-1 row-start-2 md:col-start-2 md:row-start-1 relative aspect-video w-full overflow-hidden rounded-lg border border-emerald-500/40 bg-black'
+      ? 'col-start-1 row-start-1 md:col-start-1 md:row-start-1 relative aspect-video w-full overflow-hidden rounded-lg border border-sky-400/40 bg-[#090D14]'
+      : 'col-start-1 row-start-2 md:col-start-2 md:row-start-1 relative aspect-video w-full overflow-hidden rounded-lg border border-emerald-400/35 bg-[#090D14]'
     : isPip
       ? swappedAngles
-        ? 'relative h-full w-full overflow-hidden bg-black'
-        : 'absolute right-3 bottom-3 z-20 aspect-video w-[34%] max-w-[260px] min-w-[160px] overflow-hidden rounded-lg border border-sky-400/70 bg-black shadow-2xl'
+        ? 'relative h-full w-full overflow-hidden bg-[#090D14]'
+        : 'absolute right-3 bottom-3 z-20 aspect-video w-[34%] max-w-[260px] min-w-[160px] overflow-hidden rounded-lg border border-sky-400/50 bg-[#090D14] shadow-2xl'
       : 'hidden'
 
   return (
     <section
       aria-label="Receptor TV 3.0 — Camada de Vídeo e Gráficos"
-      className="relative overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950 shadow-2xl"
+      className="relative overflow-hidden rounded-xl border border-white/10 bg-[#0D131F] shadow-2xl"
     >
       {/* Barra superior de telemetria da tela do receptor */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800/90 bg-zinc-900/80 px-3.5 py-2 text-xs">
-        <div className="flex items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded bg-emerald-500/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-emerald-400">
-            <span className="size-1.5 rounded-full bg-emerald-400" />
-            DISPLAY LAYERS · VIDEO + GRAPHICS
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#131A26]/95 px-3.5 py-2 text-xs">
+        <div className="flex items-center gap-2.5">
+          <span className="inline-flex items-center gap-1.5 rounded-md border border-emerald-400/25 bg-emerald-500/12 px-2 py-0.5 text-[11px] font-semibold text-emerald-300">
+            <span className="size-1.5 animate-pulse rounded-full bg-emerald-400" />
+            TV 3.0
           </span>
-          <span className="font-mono text-[11px] text-zinc-400">
+          <span className="text-[11px] font-medium text-slate-400">
             {layoutBadge}
           </span>
         </div>
@@ -405,27 +410,27 @@ export function CamadaVideo({
             <button
               type="button"
               onClick={onSwapAngles}
-              className="inline-flex items-center gap-1 rounded border border-zinc-700 bg-zinc-800/80 px-2 py-0.5 text-[11px] font-medium text-zinc-200 transition hover:border-zinc-500 hover:bg-zinc-700 focus-visible:outline-2 focus-visible:outline-sky-400"
+              className="inline-flex items-center gap-1 rounded-md border border-white/10 bg-[#1B2434] px-2.5 py-1 text-[11px] font-medium text-slate-200 transition hover:border-sky-400/40 hover:bg-[#232F44] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-sky-400"
             >
               <ArrowLeftRight className="size-3" />
-              Alternar Foco
+              Alternar foco
             </button>
           )}
           {isMultiview && hasMultipleAngles && angles && onCycleReplayAngle && (
             <button
               type="button"
               onClick={onCycleReplayAngle}
-              className="inline-flex items-center gap-1 rounded border border-emerald-500/40 bg-emerald-950/60 px-2 py-0.5 text-[11px] font-medium tabular-nums text-emerald-200 transition hover:border-emerald-400 hover:bg-emerald-900/60 focus-visible:outline-2 focus-visible:outline-emerald-400"
+              className="inline-flex items-center gap-1 rounded-md border border-emerald-400/35 bg-emerald-500/15 px-2.5 py-1 text-[11px] font-medium tabular-nums text-emerald-200 transition hover:border-emerald-400/60 hover:bg-emerald-500/25 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-sky-400"
             >
               <Camera className="size-3" />
-              {`Alternar Ângulo (${safeAngleIndex + 1}/${angles.length})`}
+              {`Alternar ângulo (${safeAngleIndex + 1}/${angles.length})`}
             </button>
           )}
           <button
             type="button"
             onClick={handleToggleHud}
             aria-pressed={!effectiveHudVisible}
-            className="inline-flex items-center gap-1 rounded border border-zinc-700 bg-zinc-800/80 px-2 py-0.5 text-[11px] font-medium text-zinc-200 transition hover:border-zinc-500 hover:bg-zinc-700 focus-visible:outline-2 focus-visible:outline-sky-400"
+            className="inline-flex items-center gap-1 rounded-md border border-white/10 bg-[#1B2434] px-2.5 py-1 text-[11px] font-medium text-slate-200 transition hover:border-sky-400/40 hover:bg-[#232F44] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-sky-400"
           >
             {effectiveHudVisible ? (
               <>
@@ -439,9 +444,15 @@ export function CamadaVideo({
               </>
             )}
           </button>
-          <span className="font-mono text-[11px] tabular-nums text-zinc-400">
-            {activeSource.resolution} · {formatarTimecode(currentTimeSec)} /{' '}
-            {formatarTimecode(durationSec)}
+          <span className="inline-flex items-center gap-2 font-mono text-[11px] tabular-nums text-slate-400">
+            <span>{activeSource.resolution}</span>
+            <span aria-hidden="true" className="text-slate-600">
+              |
+            </span>
+            <span>
+              {formatarTimecode(currentTimeSec)} /{' '}
+              {formatarTimecode(durationSec)}
+            </span>
           </span>
         </div>
       </div>
@@ -449,23 +460,23 @@ export function CamadaVideo({
       {/* Palco principal (16:9 no modo único/PiP ou Estúdio Multiview UHD sem corte) */}
       <div className="relative">
         {mediaUnavailable ? (
-          <div className="relative aspect-video w-full bg-black">
+          <div className="relative aspect-video w-full bg-[#090D14]">
             <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center">
-              <div className="rounded-full border border-amber-500/40 bg-amber-500/10 p-3 text-amber-400">
+              <div className="rounded-full border border-amber-400/35 bg-amber-500/10 p-3 text-amber-400">
                 <AlertTriangle className="size-6" />
               </div>
               <div className="max-w-md space-y-1">
-                <h3 className="text-sm font-semibold text-zinc-100">
+                <h3 className="text-sm font-semibold text-slate-100">
                   Mídia local (.mp4) não encontrada em{' '}
                   <code className="font-mono text-amber-300">public/videos/</code>
                 </h3>
-                <p className="text-xs leading-relaxed text-zinc-400">
+                <p className="text-xs leading-relaxed text-slate-400">
                   Posicione os arquivos{' '}
-                  <code className="font-mono text-zinc-300">
+                  <code className="font-mono text-slate-300">
                     {manifest.primaryVideo.src}
                   </code>{' '}
                   ou{' '}
-                  <code className="font-mono text-zinc-300">
+                  <code className="font-mono text-slate-300">
                     {manifest.fallbackVideo.src}
                   </code>{' '}
                   para reprodução real. A orquestração da IA e os metadados
@@ -484,8 +495,8 @@ export function CamadaVideo({
           <div
             className={
               isMultiview
-                ? 'grid grid-cols-1 items-center gap-2 bg-zinc-950 p-2 md:grid-cols-[2.1fr_1fr]'
-                : 'relative aspect-video w-full bg-black'
+                ? 'grid grid-cols-1 items-center gap-2 bg-[#0B0F17] p-2 md:grid-cols-[2.1fr_1fr]'
+                : 'relative aspect-video w-full bg-[#090D14]'
             }
           >
             {/* Player 1 — Sinal Principal (mantido montado ao alternar foco) */}
@@ -516,13 +527,22 @@ export function CamadaVideo({
                 className="h-full w-full object-contain"
               />
 
-              <div className="pointer-events-none absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 rounded bg-black/75 px-2 py-0.5 font-mono text-[10px] font-medium text-zinc-100 backdrop-blur-xs">
+              <div className="pointer-events-none absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-[#0B0F17]/80 px-2 py-0.5 text-[10px] font-medium text-slate-100 backdrop-blur-xs">
                 <Film className="size-3 text-sky-400" />
-                {isMultiview
-                  ? swappedAngles
-                    ? 'CAM 1 · SINAL PRINCIPAL'
-                    : 'SINAL PRINCIPAL · AO VIVO'
-                  : `SINAL PRINCIPAL · ${activeSource.resolution}`}
+                {isMultiview ? (
+                  swappedAngles ? (
+                    'Cam 1 — Sinal principal'
+                  ) : (
+                    'Sinal principal (Ao vivo)'
+                  )
+                ) : (
+                  <>
+                    <span>Sinal principal</span>
+                    <span className="font-mono tabular-nums text-slate-300">
+                      {activeSource.resolution}
+                    </span>
+                  </>
+                )}
               </div>
             </div>
 
@@ -538,13 +558,13 @@ export function CamadaVideo({
                   preload="auto"
                   className="h-full w-full object-contain"
                 />
-                <div className="pointer-events-none absolute top-1.5 left-1.5 inline-flex items-center gap-1 rounded bg-black/80 px-1.5 py-0.5 font-mono text-[10px] font-medium text-emerald-300">
+                <div className="pointer-events-none absolute top-1.5 left-1.5 inline-flex items-center gap-1 rounded-md border border-white/10 bg-[#0B0F17]/80 px-1.5 py-0.5 text-[10px] font-medium text-emerald-300 backdrop-blur-xs">
                   <Layers className="size-2.5" />
                   {isMultiview
                     ? activeAngle && angles
-                      ? `UHD CAM 2 · ${safeAngleIndex + 1}/${angles.length} ${activeAngle.label}`
-                      : `UHD CAM 2 · ${activeScene.secondaryLabel}`
-                    : `PiP HD · ${activeScene.secondaryLabel}`}
+                      ? `UHD Cam 2 (${safeAngleIndex + 1}/${angles.length}) — ${activeAngle.label}`
+                      : `UHD Cam 2 — ${activeScene.secondaryLabel}`
+                    : `PiP HD — ${activeScene.secondaryLabel}`}
                 </div>
               </div>
             )}
@@ -568,12 +588,12 @@ export function CamadaVideo({
       </div>
 
       {/* Controles de transporte da transmissão */}
-      <div className="flex flex-wrap items-center gap-3 border-t border-zinc-800 bg-zinc-900/90 px-3.5 py-2.5">
+      <div className="flex flex-wrap items-center gap-3 border-t border-white/10 bg-[#131A26]/95 px-3.5 py-2.5">
         <button
           type="button"
           onClick={onTogglePlayPause}
           aria-label={isPlaying ? 'Pausar vídeo' : 'Reproduzir vídeo'}
-          className="inline-flex size-8 items-center justify-center rounded-md border border-zinc-700 bg-zinc-800 text-zinc-100 transition hover:border-sky-500 hover:bg-zinc-700 focus-visible:outline-2 focus-visible:outline-sky-400"
+          className="inline-flex size-8 items-center justify-center rounded-md border border-white/10 bg-[#1B2434] text-slate-100 transition hover:border-sky-400/50 hover:bg-[#232F44] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-sky-400"
         >
           {isPlaying ? (
             <Pause className="size-4" />
@@ -586,30 +606,87 @@ export function CamadaVideo({
           type="button"
           onClick={toggleMute}
           aria-label={isMuted ? 'Ativar áudio' : 'Silenciar áudio'}
-          className="inline-flex size-8 items-center justify-center rounded-md border border-zinc-700 bg-zinc-800 text-zinc-200 transition hover:border-zinc-500 hover:bg-zinc-700 focus-visible:outline-2 focus-visible:outline-sky-400"
+          className="inline-flex size-8 items-center justify-center rounded-md border border-white/10 bg-[#1B2434] text-slate-200 transition hover:border-sky-400/50 hover:bg-[#232F44] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-sky-400"
         >
           {isMuted ? (
-            <VolumeX className="size-4 text-zinc-400" />
+            <VolumeX className="size-4 text-slate-400" />
           ) : (
             <Volume2 className="size-4" />
           )}
         </button>
 
         <div className="flex min-w-[180px] flex-1 items-center gap-2.5">
-          <span className="font-mono text-xs tabular-nums text-zinc-300">
+          <span className="font-mono text-xs tabular-nums text-slate-300">
             {formatarTimecode(currentTimeSec)}
           </span>
-          <input
-            type="range"
-            min={0}
-            max={Math.max(1, Math.floor(durationSec))}
-            step={1}
-            value={Math.min(Math.floor(currentTimeSec), Math.floor(durationSec))}
-            onChange={handleSeekBar}
-            aria-label="Linha do tempo da transmissão"
-            className="h-1.5 w-full cursor-pointer accent-sky-400"
-          />
-          <span className="font-mono text-xs tabular-nums text-zinc-500">
+          <div className="relative flex flex-1 flex-col justify-center">
+            {goalMarkers.length > 0 && (
+              <div className="relative mb-0.5 h-2 w-full">
+                {goalMarkers.map((scene) => {
+                  const leftPercent = Math.min(
+                    99,
+                    Math.max(1, (scene.startTimeSec / safeDuration) * 100),
+                  )
+                  return (
+                    <button
+                      key={scene.id}
+                      type="button"
+                      title={`${scene.title} (${formatarTimecode(scene.startTimeSec)})`}
+                      aria-label={`Ir para ${scene.title} em ${formatarTimecode(scene.startTimeSec)}`}
+                      onClick={() => {
+                        const video = primaryVideoRef.current
+                        if (video) {
+                          video.currentTime = scene.startTimeSec
+                        }
+                        onTimeUpdate(scene.startTimeSec)
+                      }}
+                      style={{ left: `${leftPercent}%` }}
+                      className="absolute top-0 h-2 w-1.5 -translate-x-1/2 cursor-pointer rounded-full bg-rose-500/85 ring-1 ring-rose-300/60 transition hover:scale-125 hover:bg-rose-400 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-sky-400"
+                    />
+                  )
+                })}
+              </div>
+            )}
+
+            <div className="relative flex items-center">
+              {goalMarkers.length > 0 && (
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-1/2 h-3 -translate-y-1/2"
+                >
+                  {goalMarkers.map((scene) => {
+                    const leftPercent = Math.min(
+                      99,
+                      Math.max(1, (scene.startTimeSec / safeDuration) * 100),
+                    )
+                    return (
+                      <span
+                        key={scene.id}
+                        title={scene.title}
+                        style={{ left: `${leftPercent}%` }}
+                        className="absolute top-0 h-3 w-0.5 -translate-x-1/2 rounded-full bg-rose-500/85 ring-1 ring-rose-300/60"
+                      />
+                    )
+                  })}
+                </div>
+              )}
+
+              <input
+                type="range"
+                min={0}
+                max={Math.max(1, Math.floor(durationSec))}
+                step={1}
+                value={Math.min(
+                  Math.floor(currentTimeSec),
+                  Math.floor(durationSec),
+                )}
+                onChange={handleSeekBar}
+                aria-label="Linha do tempo da transmissão"
+                className="relative z-10 h-1.5 w-full cursor-pointer accent-sky-400 focus-visible:outline-2 focus-visible:outline-sky-400"
+              />
+            </div>
+          </div>
+          <span className="font-mono text-xs tabular-nums text-slate-500">
             {formatarTimecode(durationSec)}
           </span>
         </div>

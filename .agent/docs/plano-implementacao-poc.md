@@ -50,6 +50,7 @@
 | `3.6` | Replays Encadeados Multi-Ângulo, Áudio Fixo, Retorno Foco e IoT | Gabriel Lineker | `Concluído` | `2026-12-16` | [`fix-replays-encadeados-foco-iot.md`](../features/fix-replays-encadeados-foco-iot.md) |
 | `3.7` | HUD via Voz/Gestos e Tabela Pós-Jogo de Estatísticas Reais | Gabriel Lineker | `Concluído` | `2026-12-16` | [`feat-hud-multimodal-e-estatisticas-finais.md`](../features/feat-hud-multimodal-e-estatisticas-finais.md) |
 | `3.8` | Integridade Pós-Jogo por Perfil e Resumo IA da Partida (Avançado) | Gabriel Lineker | `Concluído` | `2026-12-16` | [`feat-stats-perfil-e-resumo-ia.md`](../features/feat-stats-perfil-e-resumo-ia.md) |
+| `3.9` | Estilização Broadcast Studio Dark Mode e Ergonomia UI/UX | Gabriel Lineker | `Concluído` | `2026-12-16` | [`feat-estilizacao-broadcast-studio.md`](../features/feat-estilizacao-broadcast-studio.md) |
 
 ---
 
@@ -258,3 +259,8 @@ Para garantir independência total entre a Fase 1 e a Fase 2, os módulos abaixo
 - [x] Rastrear `{ sceneId, profileId, memoryMb }` em `isPlanSynced` (`useAdaptiveBroadcast.ts`) e derivar exibição da tabela pós-jogo pelo perfil/memória efetiva (4 linhas no Limitado, 7 no Médio/Avançado).
 - [x] Adicionar `aiMatchReview` em `broadcast-metadata.json` e botão `Ver Resumo IA da Partida` no `PostMatchStatsOverlay` exclusivo do Perfil Avançado (`RAM >= 64 MB`).
 - [x] Atualizar testes (`tests/fase-1.test.ts`), roteiro e slides (`.md`).
+
+#### Subfase 3.9 — Estilização Broadcast Studio Dark Mode e Ergonomia UI/UX
+- [x] Aplicar paleta tonal grafite de estúdio (`#0B0F17` / `#131A26` / `#1B2434`) e tipografia em Sentence Case mantendo `tabular-nums` apenas em telemetria.
+- [x] Adicionar marcadores de gol (`10s`, `67s`, `119s`) na timeline de `VideoLayer.tsx`, transformar `GraphicsLayer.tsx` em *Broadcast Scorebug* compacto e harmonizar `PostMatchStatsOverlay.tsx` + `BroadcastWorkbench.tsx`.
+- [x] Agrupar `TechnicalInspector.tsx` em abas compactas (`Decisão IA` | `Hardware ABNT`) com switches táteis e refinar luminária/termostato + log colapsável em `SmartRoomWindow.tsx`.
